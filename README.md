@@ -8,6 +8,10 @@ Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **33 b�
 - `004_queries.sql`: 12 câu truy vấn báo cáo nghiệp vụ (`Q1`–`Q12`).
 - `005_auth_procedures.sql`: 6 Stored Procedures xử lý tạo Admin, quản lý tài khoản nhân viên và đăng nhập **100% trực tiếp trên MySQL**.
 - `TESTING.md`: tài liệu kiểm thử **100% bằng lệnh SQL thuần trên MySQL** theo đúng trình tự nghiệp vụ (tạo Admin → Admin tạo nhân viên → Login → Quản lý nhà hàng → Full `Q1`–`Q12`).
+- `ER_DIAGRAM.md` kèm 3 bộ lược đồ chuẩn **1 mặt A4 dọc**:
+  - `01_erd.png` / `01_erd.svg`: Lược đồ **ER / ERD** (33 thực thể, khóa chính/khóa ngoại/khóa duy nhất & 51 quan hệ).
+  - `02_logic.png` / `02_logic.svg`: Lược đồ **Logic** (đầy đủ thuộc tính nghiệp vụ, `PK`/`FK`/`UK`).
+  - `03_db_implemented.png` / `03_db_implemented.svg`: Lược đồ **DB được Implement trên MySQL** (33 bảng, 295 cột vật lý kèm kiểu dữ liệu MySQL, 51 khóa ngoại).
 
 Quy ước chung:
 - Khóa chính `id` kiểu `varchar(512)` (hỗ trợ UUID hoặc mã chuỗi minh họa).
