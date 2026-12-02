@@ -1,6 +1,6 @@
-# CƠ SỞ DỮ LIỆU QUẢN LÝ NHÀ HÀNG (BẢN TỐI GIẢN CHO BÀI TẬP LỚN)
+# CƠ SỞ DỮ LIỆU HỆ THỐNG QUẢN LÝ NHÀ HÀNG
 
-Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **33 bảng vật lý**, **51 khóa ngoại**, toàn bộ dùng `InnoDB` và `utf8mb4_bin`.
+Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **33 bảng vật lý**, **51 khóa ngoại**, **6 Stored Procedures**, toàn bộ dùng `InnoDB` và `utf8mb4_bin`.
 
 - `001_tables.sql`: định nghĩa 33 bảng (cột, khóa chính, khóa duy nhất, chỉ mục).
 - `002_foreign_keys.sql`: 51 khóa ngoại liên kết các bảng với quy tắc `ON DELETE` (`CASCADE` / `RESTRICT` / `SET NULL`) và `ON UPDATE CASCADE`.
@@ -8,11 +8,12 @@ Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **33 b�
 - `004_queries.sql`: 12 câu truy vấn báo cáo & kiểm thử điển hình (hóa đơn, bếp KDS, doanh thu, định lượng, cảnh báo tồn kho, kết ca, chấm công).
 - `005_auth_procedures.sql`: 6 Stored Procedures xử lý đăng nhập, khởi tạo Admin và quản lý tài khoản nhân viên **100% trực tiếp trên MySQL**.
 - `TESTING.md`: kịch bản kiểm thử **100% bằng lệnh SQL thuần trên MySQL** từ đầu đến cuối (tạo DB, tạo Admin, đăng nhập, phân quyền, vận hành và 12 báo cáo).
+- `FULL_TESTS_AND_QUERIES.md`: tổng hợp nguyên văn toàn bộ câu lệnh SQL kiểm thử cho 33 bảng hiện tại, 6 Stored Procedures, luồng nghiệp vụ và 12 truy vấn báo cáo `Q1`–`Q12`.
 
 Quy ước chung:
-- Khóa chính `id` kiểu `varchar(512)` (dễ dùng UUID hoặc mã chuỗi minh họa).
+- Khóa chính `id` kiểu `varchar(512)` (hỗ trợ UUID hoặc mã chuỗi minh họa).
 - Dấu thời gian chuẩn `row_created_at`, `row_updated_at`; xóa mềm bằng `deleted_at` ở các bảng danh mục/chính.
-- Thiết kế đạt chuẩn 3NF, không dùng bảng thuộc tính động EAV (`__attrs`), không dùng bảng mảng trung gian trùng lặp khóa ngoại (`cha__con`), không lưu nhị phân `LONGBLOB` trong DB.
+- Thiết kế đạt chuẩn 3NF, phân tách rõ ràng quan hệ 1–N và N–N, ảnh món ăn lưu đường dẫn qua `image_url`.
 
 | Nhóm | Nội dung | Số bảng |
 | --- | --- | ---: |
@@ -30,7 +31,7 @@ Quy ước chung:
 
 Quản lý tài khoản nhân viên, vai trò sử dụng, lịch phân ca và chấm công vào/ra.
 
-1. **`user_role`**: Vai trò hệ thống (Quản lý, Thu ngân, Phục vụ, Bếp).
+1. **`user_role`**: Vai trò hệ thống (Admin, Quản lý, Thu ngân, Phục vụ, Đầu bếp).
 2. **`user`**: Tài khoản đăng nhập kiêm hồ sơ nhân viên (`employee_number`, `login`, `password`, họ tên, liên hệ, `user_role`, ca mặc định `user_shift`, ngày vào làm, trạng thái).
 3. **`shift`**: Danh mục ca làm chuẩn (`name`, `start_time`, `end_time`, `ends_next_day`).
 4. **`scheduled_shift`**: Lịch phân công ca làm cho từng nhân viên theo ngày (`user`, `shift`, `work_date`, `start_at`, `end_at`, `status`).
