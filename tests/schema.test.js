@@ -2,71 +2,50 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
-const EXPECTED_TABLES = 176;
-const EXPECTED_FOREIGN_KEYS = 391; // 322 lệnh ALTER + 69 khóa ngoại khai báo trong CREATE TABLE
+const EXPECTED_TABLES = 33;
+const EXPECTED_FOREIGN_KEYS = 51;
 
 const REMOVED_TABLES = [
-  // khách hàng & hội viên
-  'customer', 'customer_address', 'customer__addresses', 'customer__tags',
-  // khuyến mãi, mã giảm giá, quà tặng
-  'coupon', 'coupon__valid_days', 'coupon_redemption',
-  'discount', 'discount__applicable_floors', 'discount__schedules', 'discount_reason',
-  'order_coupon', 'order_discount', 'order_discount__order_items', 'order_discount__attrs',
-  'order__order_discounts', 'payment_type__discounts',
-  'role_discount_policy', 'role_discount_policy__allowed_categories',
-  'kitchen_complimentary_item',
-  // audit & log
-  'audit_log', 'audit_log__actor_roles', 'audit_log__changed_fields', 'audit_log__attrs',
-  'labor_audit_log', 'labor_audit_log__attrs',
-  'security_alert_rules', 'security_alerts', 'security_alerts__actor_roles', 'security_alerts__attrs',
-  'tracking', 'tracking__attrs', 'notes',
-  'buffet_consumption_log', 'buffet_waste_log',
-  'buffet_menu', 'buffet_menu_item', 'buffet_session', 'buffet_guest_count',
-  'buffet_production_batch', 'buffet_stock_snapshot',
-  // đồng bộ online/offline
-  'sync_accepted_operation', 'sync_branch', 'sync_catalog_down_cursor', 'sync_cloud_cursor',
-  'sync_conflict', 'sync_cursor', 'sync_event', 'sync_event__attrs', 'sync_event_seq',
-  'sync_number_counter', 'sync_number_reservation', 'sync_terminal', 'sync_terminal__attrs',
-  'catalog_branch_override', 'catalog_branch_override__attrs',
-  'catalog_release', 'catalog_release__branch_ids', 'catalog_release__tables',
-  // thuế
-  'tax', 'order_tax', 'order__order_taxes', 'order_item__taxes',
-  'menu_menu_item__taxes', 'menu_menu_item_tax',
-  // liên kết tài khoản / tích hợp
-  'integration_entity_mapping', 'integration_entity_mapping__attrs',
-  'integration_execution_history', 'integration_execution_history__attrs',
-  'integration_installed_provider', 'integration_oauth_credential', 'integration_oauth_state',
-  'integration_order_fiscal', 'integration_order_fiscal__attrs',
-  'integration_provider', 'integration_provider__attrs', 'integration_provider_certificate',
-  'integration_provider_config', 'integration_provider_config__attrs',
-  'integration_provider_health', 'integration_provider_health__attrs',
-  'integration_provider_secret', 'integration_provider_webhook',
-  'integration_provider_webhook__attrs', 'integration_queue', 'integration_queue__attrs',
-  'integration_queue_attempt', 'integration_schedule', 'integration_sync_failure',
-  'integration_sync_run',
-  // cấu hình phụ thu không còn đường dẫn tới đơn
-  'extra', 'extra__tables', 'extra__order_types', 'extra__payment_types',
-  'extras', 'extras__order_types', 'extras__payment_types', 'extras__tables', 'extras__attrs',
-  // bảng không còn cột nghiệp vụ / danh sách chi nhánh không có bảng chi nhánh
-  'self_order_checkout', 'user__branch_ids',
+  // Kế toán kép
+  'account', 'account_group', 'account_journal_entry', 'account_journal_line', 'cost_center',
+  // Nhân sự, nghỉ phép & tính lương phức tạp
+  'department', 'position', 'employee', 'employee_assignment_history', 'employee_document',
+  'employee_pay_profile', 'employee_performance_note', 'schedule_template', 'work_schedule',
+  'shift_swap_request', 'time_entry_break', 'leave_type', 'leave_balance', 'leave_request',
+  'public_holiday', 'payroll_period', 'payroll_run', 'payroll_snapshot',
+  'labor_adjustment', 'labor_cost_event', 'labor_pay_rule', 'labor_policy',
+  // Đối soát bếp, sơ chế & quy trình nhiều tầng
+  'kitchen_reconciliation', 'kitchen_reconciliation_item', 'kitchen_reconciliation_revision',
+  'kitchen_staff_meal', 'kitchen_stock_count', 'kitchen_waste',
+  'production_batch', 'production_batch_input', 'production_batch_output',
+  'recipe', 'recipe_item', 'recipe_output', 'workflow', 'workflow_stage', 'order_item_kitchen',
+  // Kho đa chứng từ & đa kho/kệ
+  'inventory_store', 'inventory_location', 'inventory_ledger', 'inventory_item_group',
+  'inventory_purchase_order', 'inventory_purchase_payment', 'inventory_purchase_return',
+  'inventory_issue_return', 'inventory_item_waste', 'inventory_adjustment', 'stock_transfer',
+  // Hạ tầng kỹ thuật, thiết bị & bảng phụ ORM
+  '_schema_migration', 'revoked_session', 'auth_permission', 'setting', 'document',
+  'printer', 'order_print', 'order_meta', 'order_number_seq', 'order_merge', 'order_split',
+  'order_extras', 'payment_type_gateway_config', 'payment_webhook', 'self_order_table',
+  'order__items', 'order__payments', 'menu__items', 'modifier_group__modifiers',
+  'menu_item__attrs', 'employee__attrs',
 ];
 
 const REMOVED_COLUMNS = [
-  'tax', 'tax_mode', 'tax_amount', 'tax_rate', 'taxable',
-  'coupon', 'customer', 'discount', 'discount_type', 'discount_amount',
-  'discount_rate', 'discount_manager', 'has_discount',
-  'allocated_discount', 'allocated_tax',
-  'branch_id', 'complimentary_qty', 'entered_complimentary_qty',
-  'journal_template_id', 'posting_rule_id', 'issue_return',
+  'in', 'out', 'entered_price', 'entered_quantity', 'entered_uom',
+  'photo', 'dish_photo', 'gateway_config', 'gateway_config_encrypted',
 ];
 
 const CORE_TABLES = [
-  'order', 'order_item', 'order_payment', 'order_refund', 'order_void',
-  'menu', 'menu_item', 'menu_menu_item', 'category', 'modifier', 'recipe',
-  'floor', 'floor_table', 'kitchen', 'workflow', 'workflow_stage',
-  'inventory_item', 'inventory_purchase', 'inventory_purchase_item', 'inventory_ledger',
-  'employee', 'shift', 'scheduled_shift', 'time_entry', 'payroll_run',
-  'payment_type', 'day_closing', 'user', 'setting',
+  'user_role', 'user', 'shift', 'scheduled_shift', 'time_entry',
+  'floor', 'floor_table', 'order_type',
+  'category', 'kitchen', 'menu_item', 'menu', 'menu_menu_item',
+  'modifier_group', 'modifier', 'menu_item_modifier_group', 'menu_item_recipe',
+  'order', 'order_item', 'order_item_modifier', 'payment_type', 'order_payment',
+  'order_void', 'order_refund',
+  'inventory_category', 'inventory_uom', 'inventory_supplier', 'inventory_item',
+  'inventory_purchase', 'inventory_purchase_item', 'inventory_issue', 'inventory_issue_item',
+  'day_closing',
 ];
 
 let pool;
@@ -82,7 +61,7 @@ after(async () => {
   await dropDatabase('schema');
 });
 
-test('nạp đủ số bảng mong đợi', async () => {
+test('nạp đủ 33 bảng mong đợi', async () => {
   const [rows] = await pool.query(
     `SELECT COUNT(*) AS total FROM information_schema.tables
      WHERE table_schema = ? AND table_type = 'BASE TABLE'`,
@@ -91,7 +70,7 @@ test('nạp đủ số bảng mong đợi', async () => {
   assert.equal(rows[0].total, EXPECTED_TABLES);
 });
 
-test('đủ số khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
+test('đủ 51 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
   const [rows] = await pool.query(
     `SELECT COUNT(*) AS total FROM information_schema.table_constraints
      WHERE table_schema = ? AND constraint_type = 'FOREIGN KEY'`,
@@ -137,7 +116,25 @@ test('mọi bảng đều có khóa chính', async () => {
   assert.deepEqual(rows, []);
 });
 
-test('các bảng của module đã bỏ không còn tồn tại', async () => {
+test('không còn bảng EAV (__attrs) hoặc bảng mảng ORM (*__*)', async () => {
+  const [rows] = await pool.query(
+    `SELECT table_name FROM information_schema.tables
+     WHERE table_schema = ? AND table_name LIKE '%\\_\\_%'`,
+    [dbName],
+  );
+  assert.deepEqual(rows, []);
+});
+
+test('không còn cột longblob lưu nhị phân trong DB', async () => {
+  const [rows] = await pool.query(
+    `SELECT table_name, column_name FROM information_schema.columns
+     WHERE table_schema = ? AND data_type = 'longblob'`,
+    [dbName],
+  );
+  assert.deepEqual(rows, []);
+});
+
+test('các bảng phức tạp đã loại bỏ không còn tồn tại', async () => {
   const [rows] = await pool.query(
     `SELECT table_name FROM information_schema.tables
      WHERE table_schema = ? AND table_name IN (?)`,
@@ -146,7 +143,7 @@ test('các bảng của module đã bỏ không còn tồn tại', async () => {
   assert.deepEqual(rows.map((r) => r.table_name), []);
 });
 
-test('các cột thuộc module đã bỏ không còn tồn tại', async () => {
+test('các cột dư thừa / từ khóa SQL đã loại bỏ không còn tồn tại', async () => {
   const [rows] = await pool.query(
     `SELECT table_name, column_name FROM information_schema.columns
      WHERE table_schema = ? AND column_name IN (?)`,
@@ -155,20 +152,22 @@ test('các cột thuộc module đã bỏ không còn tồn tại', async () => 
   assert.deepEqual(rows, []);
 });
 
-test('các tham chiếu treo đã được nối khóa ngoại', async () => {
+test('các quan hệ khóa ngoại mới đã được nối chuẩn xác', async () => {
   const [rows] = await pool.query(
     `SELECT table_name, column_name, referenced_table_name
      FROM information_schema.key_column_usage
      WHERE table_schema = ? AND referenced_table_name IS NOT NULL
-       AND ((table_name = 'employee' AND column_name = 'user')
-         OR (table_name = 'self_order_table' AND column_name = 'table')
-         OR (table_name = 'inventory_item' AND column_name = 'uom'))`,
+       AND ((table_name = 'order_payment' AND column_name = 'order')
+         OR (table_name = 'menu_menu_item' AND column_name = 'menu')
+         OR (table_name = 'modifier' AND column_name = 'modifier_group')
+         OR (table_name = 'menu_item_modifier_group' AND column_name = 'menu_item')
+         OR (table_name = 'order_item_modifier' AND column_name = 'modifier'))`,
     [dbName],
   );
-  assert.equal(rows.length, 3);
+  assert.equal(rows.length, 5);
 });
 
-test('các bảng lõi của quản lý nhà hàng vẫn còn', async () => {
+test('đủ toàn bộ 33 bảng lõi của quản lý nhà hàng', async () => {
   const [rows] = await pool.query(
     `SELECT table_name FROM information_schema.tables
      WHERE table_schema = ? AND table_name IN (?)`,

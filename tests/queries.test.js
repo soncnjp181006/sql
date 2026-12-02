@@ -16,32 +16,78 @@ after(async () => {
   await dropDatabase('queries');
 });
 
-test('thực đơn, danh mục và sơ đồ bàn', async () => {
+test('nhân sự, vai trò, ca làm và chấm công', async () => {
+  await pool.query('INSERT INTO user_role (id, name) VALUES (?, ?)', ['role-waiter', 'Phục vụ']);
+  await pool.query(
+    'INSERT INTO shift (id, name, start_time, end_time) VALUES (?, ?, ?, ?)',
+    ['shift-morning', 'Ca sáng', '07:00:00', '15:00:00'],
+  );
+  await pool.query(
+    `INSERT INTO \`user\` (id, employee_number, login, password, first_name, last_name, user_role, user_shift)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    ['user-1', 'NV-001', 'an.nguyen', 'hash', 'An', 'Nguyễn', 'role-waiter', 'shift-morning'],
+  );
+  await pool.query(
+    `INSERT INTO scheduled_shift (id, user, shift, work_date, start_at, end_at, status)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    ['ss-1', 'user-1', 'shift-morning', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'scheduled'],
+  );
+  await pool.query(
+    `INSERT INTO time_entry (id, user, scheduled_shift, clock_in, clock_out, status)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    ['te-1', 'user-1', 'ss-1', '2026-12-03 07:02:00', '2026-12-03 15:00:00', 'approved'],
+  );
+
+  const [rows] = await pool.query(
+    `SELECT u.login, r.name AS role_name, s.name AS shift_name, te.status
+     FROM \`user\` u
+     JOIN user_role r ON r.id = u.user_role
+     JOIN time_entry te ON te.user = u.id
+     JOIN scheduled_shift ss ON ss.id = te.scheduled_shift
+     JOIN shift s ON s.id = ss.shift
+     WHERE u.id = ?`,
+    ['user-1'],
+  );
+  assert.deepEqual(rows[0], {
+    login: 'an.nguyen',
+    role_name: 'Phục vụ',
+    shift_name: 'Ca sáng',
+    status: 'approved',
+  });
+});
+
+test('thực đơn, món ăn, tùy chọn và sơ đồ bàn', async () => {
   await pool.query('INSERT INTO `floor` (id, name, priority) VALUES (?, ?, ?)', [
     'floor-1', 'Tầng 1', 1,
   ]);
   await pool.query(
-    'INSERT INTO floor_table (id, `floor`, name, capacity) VALUES (?, ?, ?, ?)',
-    ['table-1', 'floor-1', 'Bàn 01', 4],
+    'INSERT INTO floor_table (id, `floor`, name, capacity, qr_token) VALUES (?, ?, ?, ?, ?)',
+    ['table-1', 'floor-1', 'Bàn 01', 4, 'QR-T01'],
   );
+  await pool.query('INSERT INTO order_type (id, name) VALUES (?, ?)', ['ot-dinein', 'Tại bàn']);
+  await pool.query('INSERT INTO kitchen (id, name) VALUES (?, ?)', ['k-1', 'Bếp nóng']);
   await pool.query('INSERT INTO category (id, name) VALUES (?, ?)', ['cat-1', 'Món chính']);
   await pool.query(
-    'INSERT INTO menu_item (id, name, price, number) VALUES (?, ?, ?, ?)',
-    ['mi-1', 'Phở bò', 45000, 'MI-001'],
+    `INSERT INTO menu_item (id, name, category, kitchen, price, number)
+     VALUES (?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?)`,
+    ['mi-1', 'Phở bò', 'cat-1', 'k-1', 45000, 'MI-001',
+      'mi-2', 'Trà đá', 'cat-1', 'k-1', 5000, 'MI-002'],
   );
-  await pool.query(
-    'INSERT INTO menu_item (id, name, price, number) VALUES (?, ?, ?, ?)',
-    ['mi-2', 'Trà đá', 5000, 'MI-002'],
-  );
-  await pool.query('INSERT INTO menu_item__categories (parent_id, ord, ref_id) VALUES (?, ?, ?)', [
-    'mi-1', 0, 'cat-1',
-  ]);
   await pool.query('INSERT INTO menu (id, name, active) VALUES (?, ?, ?)', [
     'menu-1', 'Thực đơn trưa', 1,
   ]);
   await pool.query(
-    'INSERT INTO menu_menu_item (id, menu_item, price, active) VALUES (?, ?, ?, ?)',
-    ['mmi-1', 'mi-1', 45000, 1],
+    'INSERT INTO menu_menu_item (id, menu, menu_item, price, active) VALUES (?, ?, ?, ?, ?)',
+    ['mmi-1', 'menu-1', 'mi-1', 45000, 1],
+  );
+  await pool.query('INSERT INTO modifier_group (id, name) VALUES (?, ?)', ['mg-1', 'Topping thêm']);
+  await pool.query(
+    'INSERT INTO modifier (id, modifier_group, name, price) VALUES (?, ?, ?, ?)',
+    ['mod-1', 'mg-1', 'Thêm trứng chần', 10000],
+  );
+  await pool.query(
+    'INSERT INTO menu_item_modifier_group (id, menu_item, modifier_group, is_required) VALUES (?, ?, ?, ?)',
+    ['mimg-1', 'mi-1', 'mg-1', 0],
   );
 
   const [tables] = await pool.query(
@@ -57,35 +103,42 @@ test('thực đơn, danh mục và sơ đồ bàn', async () => {
     `SELECT mi.name, mmi.price
      FROM menu_menu_item mmi
      JOIN menu_item mi ON mi.id = mmi.menu_item
-     JOIN menu m ON m.id = ? 
-     WHERE mmi.active = 1
-     ORDER BY mmi.price DESC`,
+     JOIN menu m ON m.id = mmi.menu
+     WHERE m.id = ? AND mmi.active = 1`,
     ['menu-1'],
   );
   assert.deepEqual(items, [{ name: 'Phở bò', price: 45000 }]);
 });
 
-test('đơn hàng, món trong đơn và thanh toán', async () => {
+test('đơn hàng, tùy chọn món, trạng thái bếp và thanh toán', async () => {
   await pool.query(
-    'INSERT INTO `order` (id, status, covers, `table`, created_at) VALUES (?, ?, ?, ?, NOW(3))',
-    ['order-1', 'open', 2, 'table-1'],
+    'INSERT INTO `order` (id, order_number, status, covers, `table`, order_type, user) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    ['order-1', 'ORD-001', 'open', 2, 'table-1', 'ot-dinein', 'user-1'],
   );
   await pool.query(
-    `INSERT INTO order_item (id, \`order\`, item, quantity, price, workflow_status)
-     VALUES (?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?)`,
-    ['oi-1', 'order-1', 'mi-1', 2, 45000, 'pending',
-      'oi-2', 'order-1', 'mi-2', 1, 5000, 'pending'],
+    `INSERT INTO order_item (id, \`order\`, item, kitchen, quantity, price, kitchen_status)
+     VALUES (?, ?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?, ?)`,
+    ['oi-1', 'order-1', 'mi-1', 'k-1', 2, 45000, 'pending',
+      'oi-2', 'order-1', 'mi-2', 'k-1', 1, 5000, 'pending'],
+  );
+  await pool.query(
+    'INSERT INTO order_item_modifier (id, order_item, modifier, price) VALUES (?, ?, ?, ?)',
+    ['oim-1', 'oi-1', 'mod-1', 10000],
+  );
+  await pool.query(
+    "UPDATE order_item SET kitchen_status = 'ready', prepared_by = ?, completed_at = NOW(3) WHERE id = ?",
+    ['user-1', 'oi-1'],
   );
   await pool.query('INSERT INTO payment_type (id, name, type) VALUES (?, ?, ?)', [
     'pt-cash', 'Tiền mặt', 'cash',
   ]);
   await pool.query(
-    'INSERT INTO order_payment (id, payment_type, amount, payable) VALUES (?, ?, ?, ?)',
-    ['op-1', 'pt-cash', 95000, 95000],
+    'INSERT INTO order_payment (id, `order`, payment_type, amount) VALUES (?, ?, ?, ?)',
+    ['op-1', 'order-1', 'pt-cash', 105000],
   );
 
   const [totals] = await pool.query(
-    `SELECT o.id, COUNT(oi.id) AS line_count, SUM(oi.quantity * oi.price) AS total
+    `SELECT o.id, COUNT(oi.id) AS line_count, SUM(oi.quantity * oi.price) AS items_total
      FROM \`order\` o
      JOIN order_item oi ON oi.\`order\` = o.id
      WHERE o.id = ?
@@ -93,52 +146,30 @@ test('đơn hàng, món trong đơn và thanh toán', async () => {
     ['order-1'],
   );
   assert.equal(totals[0].line_count, 2);
-  assert.equal(Number(totals[0].total), 95000);
+  assert.equal(Number(totals[0].items_total), 95000);
 
   const [paid] = await pool.query(
-    `SELECT op.payment_type, SUM(op.amount) AS paid
+    `SELECT op.\`order\`, SUM(op.amount) AS paid
      FROM order_payment op
      JOIN payment_type pt ON pt.id = op.payment_type
-     WHERE pt.type = 'cash'
-     GROUP BY op.payment_type`,
+     WHERE op.\`order\` = ? AND pt.type = 'cash'
+     GROUP BY op.\`order\``,
+    ['order-1'],
   );
-  assert.equal(Number(paid[0].paid), 95000);
-});
+  assert.equal(Number(paid[0].paid), 105000);
 
-test('luồng bếp: trạm chế biến cập nhật trạng thái món', async () => {
-  await pool.query('INSERT INTO kitchen (id, name) VALUES (?, ?)', ['k-1', 'Bếp nóng']);
-  await pool.query('INSERT INTO workflow (id, name) VALUES (?, ?)', ['wf-1', 'Quy trình chuẩn']);
-  await pool.query(
-    'INSERT INTO workflow_stage (id, workflow, kitchen, name, sequence) VALUES (?, ?, ?, ?, ?)',
-    ['ws-1', 'wf-1', 'k-1', 'Đang nấu', 2],
-  );
-  await pool.query(
-    `INSERT INTO order_item_kitchen (id, order_item, kitchen, workflow, stage, status)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-    ['oik-1', 'oi-1', 'k-1', 'wf-1', 'ws-1', 'pending'],
-  );
-  await pool.query(
-    "UPDATE order_item_kitchen SET status = 'done', completed_at = NOW(3) WHERE id = ?",
-    ['oik-1'],
-  );
-
-  const [statuses] = await pool.query(
-    `SELECT k.name AS kitchen_name, oik.status, COUNT(*) AS total
-     FROM order_item_kitchen oik
-     JOIN kitchen k ON k.id = oik.kitchen
-     WHERE oik.order_item = ?
-     GROUP BY k.name, oik.status`,
+  const [kitchenRows] = await pool.query(
+    `SELECT k.name AS kitchen_name, oi.kitchen_status
+     FROM order_item oi
+     JOIN kitchen k ON k.id = oi.kitchen
+     WHERE oi.id = ?`,
     ['oi-1'],
   );
-  assert.deepEqual(statuses, [{ kitchen_name: 'Bếp nóng', status: 'done', total: 1 }]);
+  assert.deepEqual(kitchenRows[0], { kitchen_name: 'Bếp nóng', kitchen_status: 'ready' });
 });
 
-test('kho: phiếu nhập hàng và sổ kho', async () => {
-  await pool.query('INSERT INTO inventory_store (id, name) VALUES (?, ?)', ['store-1', 'Kho trung tâm']);
-  await pool.query(
-    'INSERT INTO inventory_location (id, name, linked_store) VALUES (?, ?, ?)',
-    ['loc-1', 'Kệ A1', 'store-1'],
-  );
+test('kho: định lượng món, phiếu nhập hàng và phiếu xuất bếp', async () => {
+  await pool.query('INSERT INTO inventory_category (id, name) VALUES (?, ?)', ['icat-1', 'Thịt tươi']);
   await pool.query('INSERT INTO inventory_supplier (id, name, phone) VALUES (?, ?, ?)', [
     'sup-1', 'Công ty Thực phẩm Sạch', '0909123456',
   ]);
@@ -146,29 +177,38 @@ test('kho: phiếu nhập hàng và sổ kho', async () => {
     'INSERT INTO inventory_uom (id, code, name, base_factor) VALUES (?, ?, ?, ?)',
     ['uom-kg', 'kg', 'Kilôgam', 1],
   );
-  await pool.query('INSERT INTO inventory_item (id, name, price, uom) VALUES (?, ?, ?, ?)', [
-    'inv-1', 'Thịt bò', 250000, 'uom-kg',
-  ]);
   await pool.query(
-    `INSERT INTO inventory_purchase (id, store, location, supplier, status, created_at)
-     VALUES (?, ?, ?, ?, ?, NOW(3))`,
-    ['pur-1', 'store-1', 'loc-1', 'sup-1', 'posted'],
+    'INSERT INTO inventory_item (id, code, name, category, uom, stock_quantity, average_price) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    ['inv-1', 'NL-001', 'Thịt bò', 'icat-1', 'uom-kg', 10, 250000],
   );
   await pool.query(
-    `INSERT INTO inventory_purchase_item (id, purchase, item, quantity, price, total_inventory_cost)
+    'INSERT INTO menu_item_recipe (id, menu_item, item, quantity) VALUES (?, ?, ?, ?)',
+    ['mir-1', 'mi-1', 'inv-1', 0.15],
+  );
+  await pool.query(
+    `INSERT INTO inventory_purchase (id, invoice_number, supplier, created_by, status, total_amount)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    ['pur-1', 'PN-001', 'sup-1', 'user-1', 'posted', 2500000],
+  );
+  await pool.query(
+    `INSERT INTO inventory_purchase_item (id, purchase, item, quantity, unit_price, total_cost)
      VALUES (?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?)`,
     ['pi-1', 'pur-1', 'inv-1', 6, 250000, 1500000,
       'pi-2', 'pur-1', 'inv-1', 4, 250000, 1000000],
   );
   await pool.query(
-    `INSERT INTO inventory_ledger
-       (id, inventory_item, inventory_location, quantity_change, unit_cost, reference_type, reference_id, ledger_key)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    ['led-1', 'inv-1', 'loc-1', 10, 250000, 'purchase', 'pur-1', 'purchase:pur-1:inv-1'],
+    `INSERT INTO inventory_issue (id, issue_number, issue_type, kitchen, created_by, status)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+    ['iss-1', 'PX-001', 'kitchen', 'k-1', 'user-1', 'posted'],
+  );
+  await pool.query(
+    `INSERT INTO inventory_issue_item (id, issue, item, quantity, unit_cost)
+     VALUES (?, ?, ?, ?, ?)`,
+    ['ii-1', 'iss-1', 'inv-1', 2, 250000],
   );
 
   const [rows] = await pool.query(
-    `SELECT ii.name, SUM(ipi.quantity) AS quantity, SUM(ipi.total_inventory_cost) AS amount
+    `SELECT ii.name, SUM(ipi.quantity) AS quantity, SUM(ipi.total_cost) AS amount
      FROM inventory_purchase_item ipi
      JOIN inventory_item ii ON ii.id = ipi.item
      JOIN inventory_purchase ip ON ip.id = ipi.purchase
@@ -178,19 +218,13 @@ test('kho: phiếu nhập hàng và sổ kho', async () => {
   );
   assert.equal(Number(rows[0].quantity), 10);
   assert.equal(Number(rows[0].amount), 2500000);
-
-  const [ledger] = await pool.query(
-    'SELECT quantity_change FROM inventory_ledger WHERE reference_id = ?',
-    ['pur-1'],
-  );
-  assert.equal(Number(ledger[0].quantity_change), 10);
 });
 
 test('kết ca tính đúng số dư cuối ngày', async () => {
   await pool.query(
-    `INSERT INTO day_closing (id, status, opening_balance, total_cash, total_other_payments, closed_at)
-     VALUES (?, ?, ?, ?, ?, NOW(3))`,
-    ['dc-1', 'closed', 100000, 95000, 50000],
+    `INSERT INTO day_closing (id, opened_by, closed_by, status, opening_balance, total_cash, total_other_payments, closed_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, NOW(3))`,
+    ['dc-1', 'user-1', 'user-1', 'closed', 100000, 95000, 50000],
   );
 
   const [rows] = await pool.query(
@@ -212,14 +246,13 @@ test('giữ nguyên tiếng Việt và ký tự UTF-8', async () => {
     ['mi-utf8'],
   );
   assert.equal(rows[0].name, name);
-  // MySQL đếm theo ký tự (code point), JS .length đếm theo UTF-16 code unit nên emoji là 2.
   assert.equal(Number(rows[0].len), [...name].length);
 });
 
 test('khóa ngoại chặn dữ liệu mồ côi', async () => {
   await assert.rejects(
-    pool.query("INSERT INTO order_item (id, `order`) VALUES (?, ?)", [
-      'oi-orphan', 'order-khong-ton-tai',
+    pool.query('INSERT INTO order_item (id, `order`, item) VALUES (?, ?, ?)', [
+      'oi-orphan', 'order-khong-ton-tai', 'mi-1',
     ]),
     /foreign key constraint/i,
   );
@@ -239,6 +272,7 @@ test('transaction tự rollback khi có lỗi', async () => {
 });
 
 test('bảng đã bỏ không còn truy vấn được', async () => {
-  await assert.rejects(pool.query('SELECT * FROM customer'), /doesn't exist/i);
-  await assert.rejects(pool.query('SELECT * FROM tax'), /doesn't exist/i);
+  await assert.rejects(pool.query('SELECT * FROM account'), /doesn't exist/i);
+  await assert.rejects(pool.query('SELECT * FROM payroll_snapshot'), /doesn't exist/i);
+  await assert.rejects(pool.query('SELECT * FROM order__items'), /doesn't exist/i);
 });
