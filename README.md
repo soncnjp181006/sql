@@ -1,17 +1,17 @@
 # CƠ SỞ DỮ LIỆU QUẢN LÝ NHÀ HÀNG
 
-Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **187 bảng vật lý**, **400 khóa ngoại**, toàn bộ dùng `InnoDB` và `utf8mb4_bin`.
+Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **176 bảng vật lý**, **391 khóa ngoại**, toàn bộ dùng `InnoDB` và `utf8mb4_bin`.
 
-- `001_tables.sql`: định nghĩa 187 bảng (cột, khóa chính, chỉ mục, khóa ngoại nội bảng).
-- `002_foreign_keys.sql`: 323 khóa ngoại bổ sung, áp dụng sau khi tạo bảng.
+- `001_tables.sql`: định nghĩa 176 bảng (cột, khóa chính, chỉ mục, khóa ngoại nội bảng).
+- `002_foreign_keys.sql`: 322 khóa ngoại bổ sung, áp dụng sau khi tạo bảng.
 
 Quy ước: khóa chính `id` kiểu `varchar(512)`; bảng nối/bảng con của trường mảng đặt tên `cha__con` (`order__items`); bảng `__attrs` lưu thuộc tính mở rộng dạng khóa–giá trị; mọi bảng có `row_created_at`/`row_updated_at`; nghiệp vụ dùng `status` kèm dấu thời gian thay cho xóa cứng, xóa mềm dùng `deleted_at`.
 
 | Domain | Nội dung | Bảng logic | Bảng vật lý |
 | --- | --- | --- | --- |
-| 1 | Hệ thống, Người dùng & Phân quyền | 7 | 11 |
+| 1 | Hệ thống, Người dùng & Phân quyền | 7 | 10 |
 | 2 | Thực đơn, Món ăn, Tùy chọn & Công thức | 9 | 19 |
-| 3 | Bàn ăn, Khu vực, Phụ thu & Tự gọi món | 6 | 17 |
+| 3 | Bàn ăn, Khu vực & Tự gọi món | 4 | 7 |
 | 4 | Đơn hàng, Thanh toán, Hủy/Gộp/Tách & In ấn | 14 | 28 |
 | 5 | Bếp, Chế biến & Kiểm kê | 8 | 17 |
 | 6 | Kho, Mua hàng, Nhà cung cấp & Luân chuyển | 17 | 49 |
@@ -25,8 +25,8 @@ Quy ước: khóa chính `id` kiểu `varchar(512)`; bảng nối/bảng con c�
 Quản lý tài khoản đăng nhập, vai trò, cấu hình hệ thống và tệp đính kèm dùng chung.
 
 **user**
-- Bảng vật lý MySQL: `user`, `user__roles`, `user__branch_ids`
-- Mô tả nghiệp vụ: Tài khoản nhân viên đăng nhập hệ thống, gắn vai trò chính, ca làm mặc định và danh sách chi nhánh được phép truy cập.
+- Bảng vật lý MySQL: `user`, `user__roles`
+- Mô tả nghiệp vụ: Tài khoản nhân viên đăng nhập hệ thống, gắn vai trò chính và ca làm mặc định.
 - Truy vấn tiêu biểu: `SELECT u.login, r.name AS role FROM user u LEFT JOIN user_role r ON r.id = u.user_role WHERE u.deleted_at IS NULL;`
 
 **user_role**
@@ -46,8 +46,8 @@ Quản lý tài khoản đăng nhập, vai trò, cấu hình hệ thống và t�
 
 **auth_permission**
 - Bảng vật lý MySQL: `auth_permission`
-- Mô tả nghiệp vụ: Mã quyền dùng cho các bước phê duyệt như duyệt nghỉ phép, duyệt đổi ca.
-- Truy vấn tiêu biểu: `SELECT id FROM auth_permission;`
+- Mô tả nghiệp vụ: Mã quyền và tên quyền dùng cho các bước phê duyệt như duyệt nghỉ phép, duyệt đổi ca.
+- Truy vấn tiêu biểu: `SELECT code, name FROM auth_permission;`
 
 **document**
 - Bảng vật lý MySQL: `document`
@@ -77,7 +77,7 @@ Cấu trúc thực đơn nhiều tầng: danh mục → món → tùy chọn →
 
 **menu**
 - Bảng vật lý MySQL: `menu`, `menu__items`
-- Mô tả nghiệp vụ: Thực đơn áp dụng theo khung giờ hoặc theo chi nhánh, kèm danh sách món thuộc thực đơn.
+- Mô tả nghiệp vụ: Thực đơn áp dụng theo khung giờ, kèm danh sách món thuộc thực đơn.
 - Truy vấn tiêu biểu: `SELECT id, name, start_from, end_time FROM menu WHERE active = 1;`
 
 **menu_menu_item**
@@ -112,9 +112,9 @@ Cấu trúc thực đơn nhiều tầng: danh mục → món → tùy chọn →
 
 ---
 
-## Domain 3: Bàn ăn, Khu vực, Phụ thu & Tự gọi món (6 Bảng Logic)
+## Domain 3: Bàn ăn, Khu vực & Tự gọi món (4 Bảng Logic)
 
-Sơ đồ mặt bằng, loại đơn, phụ thu theo phạm vi và kênh khách tự phục vụ.
+Sơ đồ mặt bằng, loại đơn và kênh khách tự phục vụ.
 
 **floor**
 - Bảng vật lý MySQL: `floor`
@@ -131,19 +131,10 @@ Sơ đồ mặt bằng, loại đơn, phụ thu theo phạm vi và kênh khách 
 - Mô tả nghiệp vụ: Loại đơn phục vụ: tại chỗ, mang đi, giao hàng.
 - Truy vấn tiêu biểu: `SELECT id, name FROM order_type WHERE deleted_at IS NULL;`
 
-**extra**
-- Bảng vật lý MySQL: `extra`, `extra__tables`, `extra__order_types`, `extra__payment_types`
-- Mô tả nghiệp vụ: Phụ thu theo giá trị cố định, kèm phạm vi áp dụng theo bàn, loại đơn hoặc hình thức thanh toán.
-- Truy vấn tiêu biểu: `SELECT id, name, value FROM extra WHERE apply_to_all = 1;`
 
-**extras**
-- Bảng vật lý MySQL: `extras`, `extras__tables`, `extras__order_types`, `extras__payment_types`, `extras__attrs`
-- Mô tả nghiệp vụ: Cấu hình phụ thu chi tiết hơn (tên, giá trị, thuộc tính mở rộng) và phạm vi áp dụng tương ứng.
-- Truy vấn tiêu biểu: `SELECT id, name FROM extras WHERE apply_to_all = 1;`
-
-**self_order_table / self_order_checkout**
-- Bảng vật lý MySQL: `self_order_table`, `self_order_checkout`
-- Mô tả nghiệp vụ: Token/QR gắn với bàn để khách tự gọi món và phiên tự thanh toán tại bàn.
+**self_order_table**
+- Bảng vật lý MySQL: `self_order_table`
+- Mô tả nghiệp vụ: Token/QR gắn với bàn (`table` tham chiếu `floor_table`) để khách tự gọi món.
 - Truy vấn tiêu biểu: `SELECT t.token, ft.name AS table_name FROM self_order_table t JOIN floor_table ft ON ft.id = t.table;`
 
 ---
@@ -277,7 +268,7 @@ Nghiệp vụ kho: danh mục hàng hóa, nhập – xuất – hủy – trả,
 
 **inventory_item**
 - Bảng vật lý MySQL: `inventory_item`, `inventory_item__item_types`, `inventory_item__locations`, `inventory_item__stores`, `inventory_item__suppliers`, `inventory_item__attrs`
-- Mô tả nghiệp vụ: Mặt hàng trong kho: mã, tên, đơn vị tính, giá, giá vốn bình quân, loại hàng và phạm vi kho/vị trí/nhà cung cấp.
+- Mô tả nghiệp vụ: Mặt hàng trong kho: mã, tên, đơn vị tính (tham chiếu `inventory_uom`), giá, giá vốn bình quân, loại hàng và phạm vi kho/vị trí/nhà cung cấp.
 - Truy vấn tiêu biểu: `SELECT id, name, price, average_price FROM inventory_item ORDER BY name;`
 
 **inventory_category**
@@ -378,7 +369,7 @@ Hồ sơ nhân viên, xếp ca, chấm công và tính lương theo chính sách
 
 **employee**
 - Bảng vật lý MySQL: `employee`, `employee__attrs`
-- Mô tả nghiệp vụ: Hồ sơ nhân viên: mã nhân viên, họ tên, chức danh, phòng ban, ngày vào làm, trạng thái làm việc.
+- Mô tả nghiệp vụ: Hồ sơ nhân viên: mã nhân viên, họ tên, chức danh, phòng ban, ngày vào làm, trạng thái làm việc, gắn tài khoản đăng nhập qua `user`.
 - Truy vấn tiêu biểu: `SELECT employee_number, first_name, last_name FROM employee WHERE employment_status = 'active';`
 
 **employee_assignment_history**

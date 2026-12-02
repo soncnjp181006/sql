@@ -1,4 +1,5 @@
--- Cơ sở dữ liệu cho bài tập lớn: Quản lý nhà hàng
+SET NAMES utf8mb4;
+
 SET NAMES utf8mb4;
 
 CREATE TABLE `_schema_migration` (
@@ -11,6 +12,7 @@ CREATE TABLE `_schema_migration` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `_schema_migration__schema_migration_name` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `account` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -32,6 +34,7 @@ CREATE TABLE `account` (
   KEY `account_parent_idx` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `account_group` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `code` varchar(255) COLLATE utf8mb4_bin NULL,
@@ -48,6 +51,7 @@ CREATE TABLE `account_group` (
   UNIQUE KEY `account_group_account_group_code_store_unique` (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `account_journal_entry` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `created_at` datetime(3) NULL,
@@ -57,12 +61,10 @@ CREATE TABLE `account_journal_entry` (
   `generated_at` datetime(3) NULL,
   `generated_by` text COLLATE utf8mb4_bin NULL,
   `idempotency_key` varchar(255) COLLATE utf8mb4_bin NULL,
-  `journal_template_id` text COLLATE utf8mb4_bin NULL,
   `memo` text COLLATE utf8mb4_bin NULL,
   `origin_event` text COLLATE utf8mb4_bin NULL,
   `origin_module` text COLLATE utf8mb4_bin NULL,
   `origin_record_id` text COLLATE utf8mb4_bin NULL,
-  `posting_rule_id` text COLLATE utf8mb4_bin NULL,
   `source_id` text COLLATE utf8mb4_bin NULL,
   `source_module` text COLLATE utf8mb4_bin NULL,
   `status` varchar(255) COLLATE utf8mb4_bin NULL DEFAULT 'draft',
@@ -77,6 +79,7 @@ CREATE TABLE `account_journal_entry` (
   KEY `account_journal_entry_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `account_journal_entry__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -86,6 +89,7 @@ CREATE TABLE `account_journal_entry__documents` (
   CONSTRAINT `account_journal_entry__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `account_journal_entry` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `account_journal_entry__lines` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -94,6 +98,7 @@ CREATE TABLE `account_journal_entry__lines` (
   KEY `account_journal_entry__lines_ref_idx` (`ref_id`),
   CONSTRAINT `account_journal_entry__lines_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `account_journal_entry` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `account_journal_line` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -110,17 +115,19 @@ CREATE TABLE `account_journal_line` (
   KEY `account_journal_line_ajl_entry` (`entry`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `auth_permission` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-  `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-  PRIMARY KEY (`id`)
+  `code` varchar(255) COLLATE utf8mb4_bin NULL,
+  `name` text COLLATE utf8mb4_bin NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `auth_permission_code_unique` (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `category` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `background` text COLLATE utf8mb4_bin NULL,
-  `branch_id` text COLLATE utf8mb4_bin NULL,
   `color` text COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `name` text COLLATE utf8mb4_bin NULL,
@@ -132,6 +139,7 @@ CREATE TABLE `category` (
   PRIMARY KEY (`id`),
   KEY `category_parent_idx` (`parent`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `cost_center` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -145,6 +153,7 @@ CREATE TABLE `cost_center` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `cost_center_cc_code` (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `day_closing` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -176,6 +185,7 @@ CREATE TABLE `day_closing` (
   KEY `day_closing_opened_by_idx` (`opened_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `day_closing__batch_totals` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -185,6 +195,7 @@ CREATE TABLE `day_closing__batch_totals` (
   CONSTRAINT `day_closing__batch_totals_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `day_closing` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `day_closing__expenses_data` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -193,6 +204,7 @@ CREATE TABLE `day_closing__expenses_data` (
   KEY `day_closing__expenses_data_parent_idx` (`parent_id`),
   CONSTRAINT `day_closing__expenses_data_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `day_closing` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `day_closing__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -204,6 +216,7 @@ CREATE TABLE `day_closing__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `day_closing__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `day_closing` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `department` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -218,6 +231,7 @@ CREATE TABLE `department` (
   UNIQUE KEY `department_dept_code` (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `document` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `content` longblob NULL,
@@ -229,6 +243,7 @@ CREATE TABLE `document` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `employee` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -260,6 +275,7 @@ CREATE TABLE `employee` (
   KEY `employee_position_idx` (`position`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `employee__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -270,6 +286,7 @@ CREATE TABLE `employee__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `employee__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `employee` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `employee_assignment_history` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -294,6 +311,7 @@ CREATE TABLE `employee_assignment_history` (
   KEY `employee_assignment_history_position_idx` (`position`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `employee_document` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `category` text COLLATE utf8mb4_bin NULL,
@@ -310,6 +328,7 @@ CREATE TABLE `employee_document` (
   KEY `employee_document_document_idx` (`document`),
   KEY `employee_document_uploaded_by_idx` (`uploaded_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `employee_pay_profile` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -340,6 +359,7 @@ CREATE TABLE `employee_pay_profile` (
   KEY `employee_pay_profile_weekend_policy_idx` (`weekend_policy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `employee_pay_profile__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -350,6 +370,7 @@ CREATE TABLE `employee_pay_profile__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `employee_pay_profile__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `employee_pay_profile` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `employee_performance_note` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -368,90 +389,6 @@ CREATE TABLE `employee_performance_note` (
   KEY `employee_performance_note_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE `extra` (
-  `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `branch_id` text COLLATE utf8mb4_bin NULL,
-  `name` text COLLATE utf8mb4_bin NULL,
-  `value` bigint NULL,
-  `apply_to_all` tinyint(1) NULL,
-  `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-  `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extra__tables` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `ord` int NOT NULL,
-  `value_text` varchar(512) COLLATE utf8mb4_bin NULL,
-  PRIMARY KEY (`parent_id`, `ord`),
-  KEY `extra__tables_parent_idx` (`parent_id`),
-  CONSTRAINT `extra__tables_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `extra` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extra__order_types` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `ord` int NOT NULL,
-  `value_text` varchar(512) COLLATE utf8mb4_bin NULL,
-  PRIMARY KEY (`parent_id`, `ord`),
-  KEY `extra__order_types_parent_idx` (`parent_id`),
-  CONSTRAINT `extra__order_types_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `extra` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extra__payment_types` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `ord` int NOT NULL,
-  `value_text` varchar(512) COLLATE utf8mb4_bin NULL,
-  PRIMARY KEY (`parent_id`, `ord`),
-  KEY `extra__payment_types_parent_idx` (`parent_id`),
-  CONSTRAINT `extra__payment_types_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `extra` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extras` (
-  `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `apply_to_all` tinyint(1) NULL,
-  `name` text COLLATE utf8mb4_bin NULL,
-  `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-  `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extras__order_types` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `ord` int NOT NULL,
-  `ref_id` varchar(512) COLLATE utf8mb4_bin NULL,
-  PRIMARY KEY (`parent_id`, `ord`),
-  KEY `extras__order_types_ref_idx` (`ref_id`),
-  CONSTRAINT `extras__order_types_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `extras` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extras__payment_types` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `ord` int NOT NULL,
-  `ref_id` varchar(512) COLLATE utf8mb4_bin NULL,
-  PRIMARY KEY (`parent_id`, `ord`),
-  KEY `extras__payment_types_ref_idx` (`ref_id`),
-  CONSTRAINT `extras__payment_types_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `extras` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extras__tables` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `ord` int NOT NULL,
-  `ref_id` varchar(512) COLLATE utf8mb4_bin NULL,
-  PRIMARY KEY (`parent_id`, `ord`),
-  KEY `extras__tables_ref_idx` (`ref_id`),
-  CONSTRAINT `extras__tables_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `extras` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
-
-CREATE TABLE `extras__attrs` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
-  `kind` varchar(16) COLLATE utf8mb4_bin NOT NULL,
-  `value_text` longtext COLLATE utf8mb4_bin NULL,
-  `value_number` double NULL,
-  `value_bool` tinyint(1) NULL,
-  PRIMARY KEY (`parent_id`, `path`),
-  CONSTRAINT `extras__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `extras` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `floor` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -464,6 +401,7 @@ CREATE TABLE `floor` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `floor_table` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -493,6 +431,7 @@ CREATE TABLE `floor_table` (
   KEY `floor_table_floor_idx` (`floor`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `floor_table__categories` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -501,6 +440,7 @@ CREATE TABLE `floor_table__categories` (
   KEY `floor_table__categories_ref_idx` (`ref_id`),
   CONSTRAINT `floor_table__categories_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `floor_table` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `floor_table__order_types` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -511,6 +451,7 @@ CREATE TABLE `floor_table__order_types` (
   CONSTRAINT `floor_table__order_types_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `floor_table` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `floor_table__payment_types` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -519,6 +460,7 @@ CREATE TABLE `floor_table__payment_types` (
   KEY `floor_table__payment_types_ref_idx` (`ref_id`),
   CONSTRAINT `floor_table__payment_types_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `floor_table` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_adjustment` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -553,6 +495,7 @@ CREATE TABLE `inventory_adjustment` (
   KEY `inventory_adjustment_voided_by_idx` (`voided_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_adjustment__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -561,6 +504,7 @@ CREATE TABLE `inventory_adjustment__items` (
   KEY `inventory_adjustment__items_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_adjustment__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_adjustment` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_adjustment_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -584,6 +528,7 @@ CREATE TABLE `inventory_adjustment_item` (
   KEY `inventory_adjustment_item_store_idx` (`store`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_category` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `name` text COLLATE utf8mb4_bin NULL,
@@ -592,6 +537,7 @@ CREATE TABLE `inventory_category` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_issue` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -634,6 +580,7 @@ CREATE TABLE `inventory_issue` (
   KEY `inventory_issue_voided_by_idx` (`voided_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_issue__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -643,6 +590,7 @@ CREATE TABLE `inventory_issue__documents` (
   CONSTRAINT `inventory_issue__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_issue` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_issue__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -651,6 +599,7 @@ CREATE TABLE `inventory_issue__items` (
   KEY `inventory_issue__items_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_issue__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_issue` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_issue_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -674,6 +623,7 @@ CREATE TABLE `inventory_issue_item` (
   KEY `inventory_issue_item_location_idx` (`location`),
   KEY `inventory_issue_item_store_idx` (`store`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_issue_return` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -713,6 +663,7 @@ CREATE TABLE `inventory_issue_return` (
   KEY `inventory_issue_return_voided_by_idx` (`voided_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_issue_return__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -721,6 +672,7 @@ CREATE TABLE `inventory_issue_return__documents` (
   KEY `inventory_issue_return__documents_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_issue_return__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_issue_return` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_issue_return__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -731,11 +683,11 @@ CREATE TABLE `inventory_issue_return__items` (
   CONSTRAINT `inventory_issue_return__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_issue_return` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_issue_return_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `comments` text COLLATE utf8mb4_bin NULL,
   `inventory_issue_return` varchar(512) COLLATE utf8mb4_bin NULL,
-  `issue_return` varchar(512) COLLATE utf8mb4_bin NULL,
   `issued` double NULL,
   `issued_item` varchar(512) COLLATE utf8mb4_bin NULL,
   `item` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -749,13 +701,13 @@ CREATE TABLE `inventory_issue_return_item` (
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
-  KEY `inventory_issue_return_item_iiri_issue_return` (`issue_return`),
   KEY `inventory_issue_return_item_iiri_item` (`item`),
   KEY `inventory_issue_return_item_inventory_issue_return_idx` (`inventory_issue_return`),
   KEY `inventory_issue_return_item_issued_item_idx` (`issued_item`),
   KEY `inventory_issue_return_item_location_idx` (`location`),
   KEY `inventory_issue_return_item_store_idx` (`store`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -765,12 +717,13 @@ CREATE TABLE `inventory_item` (
   `code` text COLLATE utf8mb4_bin NULL,
   `name` text COLLATE utf8mb4_bin NULL,
   `price` double NULL,
-  `uom` text COLLATE utf8mb4_bin NULL,
+  `uom` varchar(512) COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   KEY `inventory_item_category_idx` (`category`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_item__item_types` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -781,6 +734,7 @@ CREATE TABLE `inventory_item__item_types` (
   CONSTRAINT `inventory_item__item_types_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_item__locations` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -789,6 +743,7 @@ CREATE TABLE `inventory_item__locations` (
   KEY `inventory_item__locations_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_item__locations_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_item__stores` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -799,6 +754,7 @@ CREATE TABLE `inventory_item__stores` (
   CONSTRAINT `inventory_item__stores_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_item__suppliers` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -807,6 +763,7 @@ CREATE TABLE `inventory_item__suppliers` (
   KEY `inventory_item__suppliers_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_item__suppliers_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_item__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -819,6 +776,7 @@ CREATE TABLE `inventory_item__attrs` (
   CONSTRAINT `inventory_item__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_item_group` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `base_quantity` double NULL,
@@ -829,6 +787,7 @@ CREATE TABLE `inventory_item_group` (
   KEY `inventory_item_group_main_item_idx` (`main_item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_item_group__sub_items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -837,6 +796,7 @@ CREATE TABLE `inventory_item_group__sub_items` (
   KEY `inventory_item_group__sub_items_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_item_group__sub_items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item_group` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_item_group_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -847,6 +807,7 @@ CREATE TABLE `inventory_item_group_item` (
   PRIMARY KEY (`id`),
   KEY `inventory_item_group_item_item_idx` (`item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_item_waste` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -880,6 +841,7 @@ CREATE TABLE `inventory_item_waste` (
   KEY `inventory_item_waste_voided_by_idx` (`voided_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_item_waste__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -889,6 +851,7 @@ CREATE TABLE `inventory_item_waste__documents` (
   CONSTRAINT `inventory_item_waste__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item_waste` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_item_waste__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -897,6 +860,7 @@ CREATE TABLE `inventory_item_waste__items` (
   KEY `inventory_item_waste__items_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_item_waste__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item_waste` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_item_waste_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -924,6 +888,7 @@ CREATE TABLE `inventory_item_waste_item` (
   KEY `inventory_item_waste_item_store_idx` (`store`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_item_waste_item__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -932,6 +897,7 @@ CREATE TABLE `inventory_item_waste_item__documents` (
   KEY `inventory_item_waste_item__documents_parent_idx` (`parent_id`),
   CONSTRAINT `inventory_item_waste_item__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_item_waste_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_ledger` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -964,6 +930,7 @@ CREATE TABLE `inventory_ledger` (
   KEY `inventory_ledger_reversal_of_idx` (`reversal_of`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_location` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `created_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -978,6 +945,7 @@ CREATE TABLE `inventory_location` (
   KEY `inventory_location_inventory_location_kitchen` (`linked_kitchen`),
   KEY `inventory_location_inventory_location_store` (`linked_store`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_purchase` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1024,6 +992,7 @@ CREATE TABLE `inventory_purchase` (
   KEY `inventory_purchase_voided_by_idx` (`voided_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1033,6 +1002,7 @@ CREATE TABLE `inventory_purchase__documents` (
   CONSTRAINT `inventory_purchase__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_purchase` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1041,6 +1011,7 @@ CREATE TABLE `inventory_purchase__items` (
   KEY `inventory_purchase__items_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_purchase__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_purchase` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_purchase__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1052,6 +1023,7 @@ CREATE TABLE `inventory_purchase__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `inventory_purchase__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_purchase` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_purchase_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1086,6 +1058,7 @@ CREATE TABLE `inventory_purchase_item` (
   KEY `inventory_purchase_item_supplier_idx` (`supplier`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase_order` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `approved_at` datetime(3) NULL,
@@ -1117,6 +1090,7 @@ CREATE TABLE `inventory_purchase_order` (
   KEY `inventory_purchase_order_submitted_by_idx` (`submitted_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase_order__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1126,6 +1100,7 @@ CREATE TABLE `inventory_purchase_order__documents` (
   CONSTRAINT `inventory_purchase_order__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_purchase_order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase_order__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1134,6 +1109,7 @@ CREATE TABLE `inventory_purchase_order__items` (
   KEY `inventory_purchase_order__items_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_purchase_order__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_purchase_order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_purchase_order_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1153,6 +1129,7 @@ CREATE TABLE `inventory_purchase_order_item` (
   KEY `inventory_purchase_order_item_supplier_idx` (`supplier`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase_payment` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `amount` double NULL,
@@ -1167,6 +1144,7 @@ CREATE TABLE `inventory_purchase_payment` (
   KEY `inventory_purchase_payment_purchase_idx` (`purchase`),
   KEY `inventory_purchase_payment_supplier_idx` (`supplier`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_purchase_return` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1202,6 +1180,7 @@ CREATE TABLE `inventory_purchase_return` (
   KEY `inventory_purchase_return_voided_by_idx` (`voided_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase_return__documents` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1211,6 +1190,7 @@ CREATE TABLE `inventory_purchase_return__documents` (
   CONSTRAINT `inventory_purchase_return__documents_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_purchase_return` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_purchase_return__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1219,6 +1199,7 @@ CREATE TABLE `inventory_purchase_return__items` (
   KEY `inventory_purchase_return__items_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_purchase_return__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_purchase_return` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_purchase_return_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1246,6 +1227,7 @@ CREATE TABLE `inventory_purchase_return_item` (
   KEY `inventory_purchase_return_item_supplier_idx` (`supplier`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_store` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `name` text COLLATE utf8mb4_bin NULL,
@@ -1253,6 +1235,7 @@ CREATE TABLE `inventory_store` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_supplier` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1265,6 +1248,7 @@ CREATE TABLE `inventory_supplier` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_supplier__payments` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1274,6 +1258,7 @@ CREATE TABLE `inventory_supplier__payments` (
   CONSTRAINT `inventory_supplier__payments_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_supplier` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `inventory_supplier__purchases` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1282,6 +1267,7 @@ CREATE TABLE `inventory_supplier__purchases` (
   KEY `inventory_supplier__purchases_ref_idx` (`ref_id`),
   CONSTRAINT `inventory_supplier__purchases_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `inventory_supplier` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `inventory_uom` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1300,6 +1286,7 @@ CREATE TABLE `inventory_uom` (
   KEY `inventory_uom_inventory_uom_sort` (`sort`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `kitchen` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `deleted_at` datetime(3) NULL,
@@ -1310,6 +1297,7 @@ CREATE TABLE `kitchen` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `kitchen__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1319,6 +1307,7 @@ CREATE TABLE `kitchen__items` (
   CONSTRAINT `kitchen__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `kitchen` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `kitchen__printers` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1327,6 +1316,7 @@ CREATE TABLE `kitchen__printers` (
   KEY `kitchen__printers_ref_idx` (`ref_id`),
   CONSTRAINT `kitchen__printers_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `kitchen` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `kitchen_reconciliation` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1355,10 +1345,10 @@ CREATE TABLE `kitchen_reconciliation` (
   KEY `kitchen_reconciliation_verified_by_idx` (`verified_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `kitchen_reconciliation_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `actual_consumption` double NULL DEFAULT 0,
-  `complimentary_qty` double NULL DEFAULT 0,
   `expected_stock` double NULL DEFAULT 0,
   `issued_qty` double NULL DEFAULT 0,
   `item` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -1368,7 +1358,6 @@ CREATE TABLE `kitchen_reconciliation_item` (
   `entered_physical_count` double NULL,
   `entered_waste_qty` double NULL,
   `entered_staff_meal_qty` double NULL,
-  `entered_complimentary_qty` double NULL,
   `posted_to_ledger` tinyint(1) NULL DEFAULT 0,
   `reconciliation` varchar(512) COLLATE utf8mb4_bin NULL,
   `staff_meal_qty` double NULL DEFAULT 0,
@@ -1384,6 +1373,7 @@ CREATE TABLE `kitchen_reconciliation_item` (
   KEY `kitchen_reconciliation_item_item_idx` (`item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `kitchen_reconciliation_revision` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `change_type` text COLLATE utf8mb4_bin NULL,
@@ -1398,6 +1388,7 @@ CREATE TABLE `kitchen_reconciliation_revision` (
   KEY `kitchen_reconciliation_revision_reconciliation_idx` (`reconciliation`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `kitchen_reconciliation_revision__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -1408,6 +1399,7 @@ CREATE TABLE `kitchen_reconciliation_revision__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `kitchen_reconciliation_revision__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `kitchen_reconciliation_revision` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `kitchen_staff_meal` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1429,6 +1421,7 @@ CREATE TABLE `kitchen_staff_meal` (
   KEY `kitchen_staff_meal_reconciliation_idx` (`reconciliation`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `kitchen_stock_count` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `counted_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -1443,6 +1436,7 @@ CREATE TABLE `kitchen_stock_count` (
   KEY `kitchen_stock_count_counted_by_idx` (`counted_by`),
   KEY `kitchen_stock_count_item_idx` (`item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `kitchen_waste` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1461,6 +1455,7 @@ CREATE TABLE `kitchen_waste` (
   KEY `kitchen_waste_ledger_waste_item_idx` (`ledger_waste_item`),
   KEY `kitchen_waste_reconciliation_idx` (`reconciliation`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `labor_adjustment` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1484,6 +1479,7 @@ CREATE TABLE `labor_adjustment` (
   KEY `labor_adjustment_payroll_period_idx` (`payroll_period`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `labor_cost_event` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `consumed_at` datetime(3) NULL,
@@ -1499,6 +1495,7 @@ CREATE TABLE `labor_cost_event` (
   KEY `labor_cost_event_payroll_run_idx` (`payroll_run`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `labor_cost_event__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -1509,6 +1506,7 @@ CREATE TABLE `labor_cost_event__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `labor_cost_event__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `labor_cost_event` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `labor_pay_rule` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1526,6 +1524,7 @@ CREATE TABLE `labor_pay_rule` (
   UNIQUE KEY `labor_pay_rule_lpr_code` (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `labor_pay_rule__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -1536,6 +1535,7 @@ CREATE TABLE `labor_pay_rule__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `labor_pay_rule__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `labor_pay_rule` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `labor_policy` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1550,6 +1550,7 @@ CREATE TABLE `labor_policy` (
   UNIQUE KEY `labor_policy_lp_code` (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `labor_policy__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -1560,6 +1561,7 @@ CREATE TABLE `labor_policy__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `labor_policy__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `labor_policy` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `leave_balance` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1576,6 +1578,7 @@ CREATE TABLE `leave_balance` (
   UNIQUE KEY `leave_balance_lb_employee_type_year` (`employee`(256), `leave_type`(256), `year`),
   KEY `leave_balance_leave_type_idx` (`leave_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `leave_request` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1601,6 +1604,7 @@ CREATE TABLE `leave_request` (
   KEY `leave_request_leave_type_idx` (`leave_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `leave_type` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `accrual_rate` double NULL,
@@ -1617,10 +1621,10 @@ CREATE TABLE `leave_type` (
   UNIQUE KEY `leave_type_lt_code` (`code`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `menu` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `active` tinyint(1) NULL,
-  `branch_id` text COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `end_time` datetime(3) NULL,
   `ends_on_next_day` tinyint(1) NULL,
@@ -1631,6 +1635,7 @@ CREATE TABLE `menu` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `menu__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1640,11 +1645,11 @@ CREATE TABLE `menu__items` (
   CONSTRAINT `menu__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `menu` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `menu_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `allow_half` tinyint(1) NULL,
   `allow_service_charges` double NULL,
-  `branch_id` text COLLATE utf8mb4_bin NULL,
   `cost` double NULL,
   `created_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
   `deleted_at` datetime(3) NULL,
@@ -1664,6 +1669,7 @@ CREATE TABLE `menu_item` (
   KEY `menu_item_workflow_idx` (`workflow`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `menu_item__categories` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1673,6 +1679,7 @@ CREATE TABLE `menu_item__categories` (
   CONSTRAINT `menu_item__categories_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `menu_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `menu_item__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1681,6 +1688,7 @@ CREATE TABLE `menu_item__items` (
   KEY `menu_item__items_ref_idx` (`ref_id`),
   CONSTRAINT `menu_item__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `menu_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `menu_item__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1692,6 +1700,7 @@ CREATE TABLE `menu_item__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `menu_item__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `menu_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `menu_item_modifier_group` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1708,6 +1717,7 @@ CREATE TABLE `menu_item_modifier_group` (
   KEY `menu_item_modifier_group_in_idx` (`in`),
   KEY `menu_item_modifier_group_out_idx` (`out`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `menu_item_recipe` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1726,6 +1736,7 @@ CREATE TABLE `menu_item_recipe` (
   KEY `menu_item_recipe_menu_item_idx` (`menu_item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `menu_menu_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `active` tinyint(1) NULL,
@@ -1738,6 +1749,7 @@ CREATE TABLE `menu_menu_item` (
   KEY `menu_menu_item_menu_item_idx` (`menu_item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `menu_menu_item__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -1749,6 +1761,7 @@ CREATE TABLE `menu_menu_item__attrs` (
   CONSTRAINT `menu_menu_item__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `menu_menu_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `modifier` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `modifier` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -1759,6 +1772,7 @@ CREATE TABLE `modifier` (
   KEY `modifier_modifier_idx` (`modifier`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `modifier__allowed_next_groups` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1767,6 +1781,7 @@ CREATE TABLE `modifier__allowed_next_groups` (
   KEY `modifier__allowed_next_groups_parent_idx` (`parent_id`),
   CONSTRAINT `modifier__allowed_next_groups_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `modifier` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `modifier__next_group_overrides` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1777,10 +1792,10 @@ CREATE TABLE `modifier__next_group_overrides` (
   CONSTRAINT `modifier__next_group_overrides_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `modifier` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `modifier_group` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `background` text COLLATE utf8mb4_bin NULL,
-  `branch_id` text COLLATE utf8mb4_bin NULL,
   `color` text COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `name` text COLLATE utf8mb4_bin NULL,
@@ -1790,6 +1805,7 @@ CREATE TABLE `modifier_group` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `modifier_group__modifiers` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1798,6 +1814,7 @@ CREATE TABLE `modifier_group__modifiers` (
   KEY `modifier_group__modifiers_ref_idx` (`ref_id`),
   CONSTRAINT `modifier_group__modifiers_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `modifier_group` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1834,6 +1851,7 @@ CREATE TABLE `order` (
   KEY `order_cashier_idx` (`cashier`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order__extras` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1842,6 +1860,7 @@ CREATE TABLE `order__extras` (
   KEY `order__extras_ref_idx` (`ref_id`),
   CONSTRAINT `order__extras_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1852,6 +1871,7 @@ CREATE TABLE `order__items` (
   CONSTRAINT `order__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order__payments` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1860,6 +1880,7 @@ CREATE TABLE `order__payments` (
   KEY `order__payments_ref_idx` (`ref_id`),
   CONSTRAINT `order__payments_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order__tags` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1870,6 +1891,7 @@ CREATE TABLE `order__tags` (
   CONSTRAINT `order__tags_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_extras` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `created_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -1879,6 +1901,7 @@ CREATE TABLE `order_extras` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1916,6 +1939,7 @@ CREATE TABLE `order_item` (
   KEY `order_item_workflow_idx` (`workflow`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_item__modifiers` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1924,6 +1948,7 @@ CREATE TABLE `order_item__modifiers` (
   KEY `order_item__modifiers_parent_idx` (`parent_id`),
   CONSTRAINT `order_item__modifiers_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_item_kitchen` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1950,6 +1975,7 @@ CREATE TABLE `order_item_kitchen` (
   KEY `order_item_kitchen_workflow_idx` (`workflow`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_item_kitchen__completed_by` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1958,6 +1984,7 @@ CREATE TABLE `order_item_kitchen__completed_by` (
   KEY `order_item_kitchen__completed_by_ref_idx` (`ref_id`),
   CONSTRAINT `order_item_kitchen__completed_by_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_item_kitchen` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_merge` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1971,6 +1998,7 @@ CREATE TABLE `order_merge` (
   KEY `order_merge_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_merge__old_orders` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -1979,6 +2007,7 @@ CREATE TABLE `order_merge__old_orders` (
   KEY `order_merge__old_orders_ref_idx` (`ref_id`),
   CONSTRAINT `order_merge__old_orders_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_merge` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_merge__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -1991,6 +2020,7 @@ CREATE TABLE `order_merge__attrs` (
   CONSTRAINT `order_merge__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_merge` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_meta` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `name` text COLLATE utf8mb4_bin NULL,
@@ -1998,6 +2028,7 @@ CREATE TABLE `order_meta` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_meta__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2010,6 +2041,7 @@ CREATE TABLE `order_meta__attrs` (
   CONSTRAINT `order_meta__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_meta` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_number_seq` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `value` bigint NULL DEFAULT 0,
@@ -2017,6 +2049,7 @@ CREATE TABLE `order_number_seq` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_payment` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2029,6 +2062,7 @@ CREATE TABLE `order_payment` (
   PRIMARY KEY (`id`),
   KEY `order_payment_payment_type_idx` (`payment_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_print` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2045,6 +2079,7 @@ CREATE TABLE `order_print` (
   KEY `order_print_printed_by_idx` (`printed_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_refund` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `created_at` datetime(3) NULL,
@@ -2060,6 +2095,7 @@ CREATE TABLE `order_refund` (
   KEY `order_refund_manager_idx` (`manager`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_refund__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -2068,6 +2104,7 @@ CREATE TABLE `order_refund__items` (
   KEY `order_refund__items_ref_idx` (`ref_id`),
   CONSTRAINT `order_refund__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_refund` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_split` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2081,6 +2118,7 @@ CREATE TABLE `order_split` (
   KEY `order_split_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_split__new_orders` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -2089,6 +2127,7 @@ CREATE TABLE `order_split__new_orders` (
   KEY `order_split__new_orders_ref_idx` (`ref_id`),
   CONSTRAINT `order_split__new_orders_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_split` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_split__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2101,10 +2140,10 @@ CREATE TABLE `order_split__attrs` (
   CONSTRAINT `order_split__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_split` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_type` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `allow_service_charges` tinyint(1) NULL,
-  `branch_id` text COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `name` text COLLATE utf8mb4_bin NULL,
   `priority` bigint NULL,
@@ -2112,6 +2151,7 @@ CREATE TABLE `order_type` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `order_void` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2131,6 +2171,7 @@ CREATE TABLE `order_void` (
   KEY `order_void_logged_in_user_idx` (`logged_in_user`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `order_void__items` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -2140,9 +2181,9 @@ CREATE TABLE `order_void__items` (
   CONSTRAINT `order_void__items_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `order_void` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `payment_type` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `branch_id` text COLLATE utf8mb4_bin NULL,
   `credentials_updated_at` datetime(3) NULL,
   `deleted_at` datetime(3) NULL,
   `gateway` text COLLATE utf8mb4_bin NULL,
@@ -2158,6 +2199,7 @@ CREATE TABLE `payment_type` (
   KEY `payment_type_gateway_config_idx` (`gateway_config`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `payment_type_gateway_config` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `client_id` text COLLATE utf8mb4_bin NULL,
@@ -2172,6 +2214,7 @@ CREATE TABLE `payment_type_gateway_config` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `payment_webhook` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `created_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -2183,6 +2226,7 @@ CREATE TABLE `payment_webhook` (
   UNIQUE KEY `payment_webhook_payment_webhook_key_gateway` (`key`, `gateway`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `payment_webhook__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -2193,6 +2237,7 @@ CREATE TABLE `payment_webhook__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `payment_webhook__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `payment_webhook` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `payroll_period` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2212,6 +2257,7 @@ CREATE TABLE `payroll_period` (
   KEY `payroll_period_locked_by_idx` (`locked_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `payroll_run` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `approved_at` datetime(3) NULL,
@@ -2229,6 +2275,7 @@ CREATE TABLE `payroll_run` (
   KEY `payroll_run_approved_by_idx` (`approved_by`),
   KEY `payroll_run_generated_by_idx` (`generated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `payroll_snapshot` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2268,6 +2315,7 @@ CREATE TABLE `payroll_snapshot` (
   KEY `payroll_snapshot_pay_profile_id_idx` (`pay_profile_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `payroll_snapshot__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -2278,6 +2326,7 @@ CREATE TABLE `payroll_snapshot__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `payroll_snapshot__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `payroll_snapshot` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `position` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2294,6 +2343,7 @@ CREATE TABLE `position` (
   KEY `position_default_cost_center_idx` (`default_cost_center`),
   KEY `position_department_idx` (`department`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `printer` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2313,6 +2363,7 @@ CREATE TABLE `printer` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `production_batch` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2340,6 +2391,7 @@ CREATE TABLE `production_batch` (
   KEY `production_batch_recipe_idx` (`recipe`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `production_batch_input` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `batch` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -2357,6 +2409,7 @@ CREATE TABLE `production_batch_input` (
   KEY `production_batch_input_location_idx` (`location`),
   KEY `production_batch_input_store_idx` (`store`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `production_batch_output` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2380,6 +2433,7 @@ CREATE TABLE `production_batch_output` (
   KEY `production_batch_output_store_idx` (`store`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `public_holiday` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `country_code` text COLLATE utf8mb4_bin NULL,
@@ -2396,6 +2450,7 @@ CREATE TABLE `public_holiday` (
   KEY `public_holiday_labor_policy_idx` (`labor_policy`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `public_holiday__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -2406,6 +2461,7 @@ CREATE TABLE `public_holiday__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `public_holiday__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `public_holiday` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `recipe` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2425,6 +2481,7 @@ CREATE TABLE `recipe` (
   KEY `recipe_primary_output_idx` (`primary_output`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `recipe_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `item` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -2440,6 +2497,7 @@ CREATE TABLE `recipe_item` (
   KEY `recipe_item_item_idx` (`item`),
   KEY `recipe_item_recipe_idx` (`recipe`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `recipe_output` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2457,6 +2515,7 @@ CREATE TABLE `recipe_output` (
   KEY `recipe_output_recipe_idx` (`recipe`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `revoked_session` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `expires_at` datetime(3) NULL,
@@ -2468,6 +2527,7 @@ CREATE TABLE `revoked_session` (
   KEY `revoked_session_revoked_session_expires_at` (`expires_at`),
   UNIQUE KEY `revoked_session_revoked_session_jti` (`jti`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `schedule_template` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2490,6 +2550,7 @@ CREATE TABLE `schedule_template` (
   KEY `schedule_template_shift_template_idx` (`shift_template`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `schedule_template__days_of_week` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -2498,6 +2559,7 @@ CREATE TABLE `schedule_template__days_of_week` (
   KEY `schedule_template__days_of_week_parent_idx` (`parent_id`),
   CONSTRAINT `schedule_template__days_of_week_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `schedule_template` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `scheduled_shift` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2522,16 +2584,10 @@ CREATE TABLE `scheduled_shift` (
   KEY `scheduled_shift_shift_template_idx` (`shift_template`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE `self_order_checkout` (
-  `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
-  `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `self_order_table` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `table` text COLLATE utf8mb4_bin NULL,
+  `table` varchar(512) COLLATE utf8mb4_bin NULL,
   `token` varchar(64) COLLATE utf8mb4_bin NULL,
   `created_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -2539,6 +2595,7 @@ CREATE TABLE `self_order_table` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `self_order_table_self_order_table_token` (`token`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `setting` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2552,6 +2609,7 @@ CREATE TABLE `setting` (
   KEY `setting_user_idx` (`user`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `setting__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -2562,6 +2620,7 @@ CREATE TABLE `setting__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `setting__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `setting` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `shift` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2574,6 +2633,7 @@ CREATE TABLE `shift` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `shift_swap_request` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2595,6 +2655,7 @@ CREATE TABLE `shift_swap_request` (
   KEY `shift_swap_request_scheduled_shift_idx` (`scheduled_shift`),
   KEY `shift_swap_request_target_employee_idx` (`target_employee`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `stock_transfer` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2634,6 +2695,7 @@ CREATE TABLE `stock_transfer` (
   KEY `stock_transfer_voided_by_idx` (`voided_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `stock_transfer_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `item` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -2648,6 +2710,7 @@ CREATE TABLE `stock_transfer_item` (
   KEY `stock_transfer_item_sti_item` (`item`),
   KEY `stock_transfer_item_sti_transfer` (`transfer`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `time_entry` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2679,6 +2742,7 @@ CREATE TABLE `time_entry` (
   KEY `time_entry_shift_template_idx` (`shift_template`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `time_entry__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -2689,6 +2753,7 @@ CREATE TABLE `time_entry__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `time_entry__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `time_entry` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `time_entry_break` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2705,6 +2770,7 @@ CREATE TABLE `time_entry_break` (
   KEY `time_entry_break_approved_by_idx` (`approved_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `time_entry_break__attrs` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `path` varchar(255) COLLATE utf8mb4_bin NOT NULL,
@@ -2715,6 +2781,7 @@ CREATE TABLE `time_entry_break__attrs` (
   PRIMARY KEY (`parent_id`, `path`),
   CONSTRAINT `time_entry_break__attrs_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `time_entry_break` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `user` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2733,14 +2800,6 @@ CREATE TABLE `user` (
   KEY `user_user_shift_idx` (`user_shift`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE `user__branch_ids` (
-  `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `ord` int NOT NULL,
-  `value_text` varchar(512) COLLATE utf8mb4_bin NULL,
-  PRIMARY KEY (`parent_id`, `ord`),
-  KEY `user__branch_ids_parent_idx` (`parent_id`),
-  CONSTRAINT `user__branch_ids_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `user__roles` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2751,6 +2810,7 @@ CREATE TABLE `user__roles` (
   CONSTRAINT `user__roles_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `user_role` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `deleted_at` datetime(3) NULL,
@@ -2760,6 +2820,7 @@ CREATE TABLE `user_role` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `user_role__roles` (
   `parent_id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `ord` int NOT NULL,
@@ -2768,6 +2829,7 @@ CREATE TABLE `user_role__roles` (
   KEY `user_role__roles_parent_idx` (`parent_id`),
   CONSTRAINT `user_role__roles_parent_fk` FOREIGN KEY (`parent_id`) REFERENCES `user_role` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `work_schedule` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -2784,6 +2846,7 @@ CREATE TABLE `work_schedule` (
   KEY `work_schedule_published_by_idx` (`published_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+
 CREATE TABLE `workflow` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `created_at` datetime(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -2793,6 +2856,7 @@ CREATE TABLE `workflow` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 
 CREATE TABLE `workflow_stage` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,

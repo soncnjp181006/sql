@@ -2,8 +2,8 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
-const EXPECTED_TABLES = 187;
-const EXPECTED_FOREIGN_KEYS = 400; // 323 lệnh ALTER + 77 khóa ngoại khai báo trong CREATE TABLE
+const EXPECTED_TABLES = 176;
+const EXPECTED_FOREIGN_KEYS = 391; // 322 lệnh ALTER + 69 khóa ngoại khai báo trong CREATE TABLE
 
 const REMOVED_TABLES = [
   // khách hàng & hội viên
@@ -44,6 +44,11 @@ const REMOVED_TABLES = [
   'integration_provider_webhook__attrs', 'integration_queue', 'integration_queue__attrs',
   'integration_queue_attempt', 'integration_schedule', 'integration_sync_failure',
   'integration_sync_run',
+  // cấu hình phụ thu không còn đường dẫn tới đơn
+  'extra', 'extra__tables', 'extra__order_types', 'extra__payment_types',
+  'extras', 'extras__order_types', 'extras__payment_types', 'extras__tables', 'extras__attrs',
+  // bảng không còn cột nghiệp vụ / danh sách chi nhánh không có bảng chi nhánh
+  'self_order_checkout', 'user__branch_ids',
 ];
 
 const REMOVED_COLUMNS = [
@@ -51,6 +56,8 @@ const REMOVED_COLUMNS = [
   'coupon', 'customer', 'discount', 'discount_type', 'discount_amount',
   'discount_rate', 'discount_manager', 'has_discount',
   'allocated_discount', 'allocated_tax',
+  'branch_id', 'complimentary_qty', 'entered_complimentary_qty',
+  'journal_template_id', 'posting_rule_id', 'issue_return',
 ];
 
 const CORE_TABLES = [
@@ -146,6 +153,19 @@ test('các cột thuộc module đã bỏ không còn tồn tại', async () => 
     [dbName, REMOVED_COLUMNS],
   );
   assert.deepEqual(rows, []);
+});
+
+test('các tham chiếu treo đã được nối khóa ngoại', async () => {
+  const [rows] = await pool.query(
+    `SELECT table_name, column_name, referenced_table_name
+     FROM information_schema.key_column_usage
+     WHERE table_schema = ? AND referenced_table_name IS NOT NULL
+       AND ((table_name = 'employee' AND column_name = 'user')
+         OR (table_name = 'self_order_table' AND column_name = 'table')
+         OR (table_name = 'inventory_item' AND column_name = 'uom'))`,
+    [dbName],
+  );
+  assert.equal(rows.length, 3);
 });
 
 test('các bảng lõi của quản lý nhà hàng vẫn còn', async () => {

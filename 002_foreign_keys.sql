@@ -32,9 +32,6 @@ ALTER TABLE `employee_pay_profile` ADD CONSTRAINT `employee_pay_profile_overtime
 ALTER TABLE `employee_pay_profile` ADD CONSTRAINT `employee_pay_profile_weekend_policy_fk` FOREIGN KEY (`weekend_policy`) REFERENCES `labor_policy` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `employee_performance_note` ADD CONSTRAINT `employee_performance_note_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `employee_performance_note` ADD CONSTRAINT `employee_performance_note_employee_fk` FOREIGN KEY (`employee`) REFERENCES `employee` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE `extras__order_types` ADD CONSTRAINT `extras_order_types_ref_fk` FOREIGN KEY (`ref_id`) REFERENCES `order_type` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE `extras__payment_types` ADD CONSTRAINT `extras_payment_types_ref_fk` FOREIGN KEY (`ref_id`) REFERENCES `payment_type` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE `extras__tables` ADD CONSTRAINT `extras_tables_ref_fk` FOREIGN KEY (`ref_id`) REFERENCES `floor_table` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `floor_table` ADD CONSTRAINT `floor_table_floor_fk` FOREIGN KEY (`floor`) REFERENCES `floor` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `floor_table__categories` ADD CONSTRAINT `floor_table_categories_ref_fk` FOREIGN KEY (`ref_id`) REFERENCES `category` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `floor_table__order_types` ADD CONSTRAINT `floor_table_order_types_ref_fk` FOREIGN KEY (`ref_id`) REFERENCES `order_type` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
@@ -81,7 +78,6 @@ ALTER TABLE `inventory_issue_return` ADD CONSTRAINT `inventory_issue_return_void
 ALTER TABLE `inventory_issue_return__documents` ADD CONSTRAINT `inventory_issue_return_documents_ref_fk` FOREIGN KEY (`ref_id`) REFERENCES `document` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `inventory_issue_return__items` ADD CONSTRAINT `inventory_issue_return_items_ref_fk` FOREIGN KEY (`ref_id`) REFERENCES `inventory_issue_return_item` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `inventory_issue_return_item` ADD CONSTRAINT `inventory_issue_return_item_inventory_issue_return_fk` FOREIGN KEY (`inventory_issue_return`) REFERENCES `inventory_issue_return` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE `inventory_issue_return_item` ADD CONSTRAINT `inventory_issue_return_item_issue_return_fk` FOREIGN KEY (`issue_return`) REFERENCES `inventory_issue_return` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `inventory_issue_return_item` ADD CONSTRAINT `inventory_issue_return_item_issued_item_fk` FOREIGN KEY (`issued_item`) REFERENCES `inventory_issue_item` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `inventory_issue_return_item` ADD CONSTRAINT `inventory_issue_return_item_item_fk` FOREIGN KEY (`item`) REFERENCES `inventory_item` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `inventory_issue_return_item` ADD CONSTRAINT `inventory_issue_return_item_location_fk` FOREIGN KEY (`location`) REFERENCES `inventory_location` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
@@ -324,3 +320,6 @@ ALTER TABLE `user` ADD CONSTRAINT `user_user_shift_fk` FOREIGN KEY (`user_shift`
 ALTER TABLE `work_schedule` ADD CONSTRAINT `work_schedule_published_by_fk` FOREIGN KEY (`published_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `workflow_stage` ADD CONSTRAINT `workflow_stage_kitchen_fk` FOREIGN KEY (`kitchen`) REFERENCES `kitchen` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `workflow_stage` ADD CONSTRAINT `workflow_stage_workflow_fk` FOREIGN KEY (`workflow`) REFERENCES `workflow` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `employee` ADD CONSTRAINT `employee_user_fk` FOREIGN KEY (`user`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `self_order_table` ADD CONSTRAINT `self_order_table_table_fk` FOREIGN KEY (`table`) REFERENCES `floor_table` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `inventory_item` ADD CONSTRAINT `inventory_item_uom_fk` FOREIGN KEY (`uom`) REFERENCES `inventory_uom` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;

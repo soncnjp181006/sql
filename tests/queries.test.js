@@ -142,8 +142,12 @@ test('kho: phiếu nhập hàng và sổ kho', async () => {
   await pool.query('INSERT INTO inventory_supplier (id, name, phone) VALUES (?, ?, ?)', [
     'sup-1', 'Công ty Thực phẩm Sạch', '0909123456',
   ]);
+  await pool.query(
+    'INSERT INTO inventory_uom (id, code, name, base_factor) VALUES (?, ?, ?, ?)',
+    ['uom-kg', 'kg', 'Kilôgam', 1],
+  );
   await pool.query('INSERT INTO inventory_item (id, name, price, uom) VALUES (?, ?, ?, ?)', [
-    'inv-1', 'Thịt bò', 250000, 'kg',
+    'inv-1', 'Thịt bò', 250000, 'uom-kg',
   ]);
   await pool.query(
     `INSERT INTO inventory_purchase (id, store, location, supplier, status, created_at)
