@@ -4,6 +4,10 @@ Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **33 b�
 
 - `001_tables.sql`: định nghĩa 33 bảng (cột, khóa chính, khóa duy nhất, chỉ mục).
 - `002_foreign_keys.sql`: 51 khóa ngoại liên kết các bảng với quy tắc `ON DELETE` (`CASCADE` / `RESTRICT` / `SET NULL`) và `ON UPDATE CASCADE`.
+- `003_seed_data.sql`: dữ liệu mẫu đầy đủ cho toàn bộ 33 bảng (gồm tài khoản `admin` và nhân viên dùng hàm băm `SHA2`).
+- `004_queries.sql`: 12 câu truy vấn báo cáo & kiểm thử điển hình (hóa đơn, bếp KDS, doanh thu, định lượng, cảnh báo tồn kho, kết ca, chấm công).
+- `005_auth_procedures.sql`: 6 Stored Procedures xử lý đăng nhập, khởi tạo Admin và quản lý tài khoản nhân viên **100% trực tiếp trên MySQL**.
+- `TESTING.md`: tài liệu mô tả chi tiết **32 ca kiểm thử** từ đầu đến cuối (tạo tài khoản Admin, đăng nhập, phân quyền nhân viên, nghiệp vụ nhà hàng, dữ liệu mẫu và 12 truy vấn báo cáo).
 
 Quy ước chung:
 - Khóa chính `id` kiểu `varchar(512)` (dễ dùng UUID hoặc mã chuỗi minh họa).
@@ -96,10 +100,72 @@ Sơ đồ khu vực, bàn ăn và hình thức phục vụ.
 - **Kho nguyên liệu:** `inventory_supplier` → `inventory_purchase` + `inventory_purchase_item` (tăng `stock_quantity` trên `inventory_item`); xuất cho `kitchen` hoặc xuất hủy qua `inventory_issue` + `inventory_issue_item` (giảm `stock_quantity`).
 - **Nhân sự & Ca làm:** `user_role` → `user` → `shift` → `scheduled_shift` → `time_entry`.
 
+---
+
+## Cơ chế Đăng nhập, Set Admin & Quản lý Tài khoản Nhân viên (100% trên MySQL)
+
+Toàn bộ nghiệp vụ xác thực và quản lý tài khoản chạy trực tiếp trên MySQL qua mật khẩu băm `SHA2(..., 256)` và **6 Stored Procedures** trong `005_auth_procedures.sql` (không cần backend).
+
+### 1. Đăng nhập (`sp_login`)
+
+```sql
+CALL sp_login('admin', 'Admin@123');
+CALL sp_login('phucvu1', 'Phucvu@123');
+```
+
+- Kiểm tra `login`, `password = SHA2(p_password, 256)`, `employment_status = 'active'` và `deleted_at IS NULL`.
+- Trả về thông tin nhân viên kèm `role_id`, `role_name`; nếu sai hoặc bị khóa sẽ báo lỗi `SQLSTATE '45000'`.
+
+### 2. Khởi tạo tài khoản Admin đầu tiên (`sp_bootstrap_admin`)
+
+Khi DB chưa có tài khoản Admin nào (`role-admin`), chạy 1 lần duy nhất để tạo tài khoản Admin đầu tiên:
+
+```sql
+CALL sp_bootstrap_admin('u-admin', 'admin', 'Admin@123', 'Hệ thống', 'Quản trị');
+```
+
+- Tự động đảm bảo có vai trò `role-admin` và chèn tài khoản Admin với mật khẩu băm `SHA2(..., 256)`.
+- Nếu hệ thống đã có Admin đang hoạt động, thủ tục sẽ chặn (`SQLSTATE '45000'`) để tránh tạo Admin trái phép.
+- *(Khi chạy `003_seed_data.sql`, tài khoản mẫu `admin` / `Admin@123` đã được tạo sẵn.)*
+
+### 3. Admin tạo, phân quyền, khóa tài khoản & đổi mật khẩu nhân viên
+
+Mọi thao tác dưới đây đều kiểm tra `p_admin_id` phải là tài khoản đang `active` có vai trò `role-admin`:
+
+- **Admin tạo tài khoản nhân viên mới (`sp_admin_create_employee`):**
+
+```sql
+CALL sp_admin_create_employee(
+  'u-admin', 'u-waiter2', 'NV006', 'phucvu2', 'Phucvu@123',
+  'Linh', 'Đỗ Thùy', '0901000006', 'linh.dt@nhahang.vn',
+  'role-waiter', 'shift-morning'
+);
+```
+
+- **Admin đổi vai trò / chuyển ca làm (`sp_admin_set_employee_role`):** *(truyền `NULL` ở tham số ca nếu giữ nguyên ca cũ)*
+
+```sql
+CALL sp_admin_set_employee_role('u-admin', 'u-waiter2', 'role-cashier', 'shift-afternoon');
+```
+
+- **Admin khóa hoặc mở khóa tài khoản (`sp_admin_set_employee_status`):** *(khóa mềm qua `employment_status = 'inactive'` và `deleted_at` để giữ lịch sử đơn hàng; chặn Admin tự khóa chính mình)*
+
+```sql
+CALL sp_admin_set_employee_status('u-admin', 'u-waiter2', 'inactive');
+CALL sp_admin_set_employee_status('u-admin', 'u-waiter2', 'active');
+```
+
+- **Nhân viên tự đổi mật khẩu (`sp_change_password`):**
+
+```sql
+CALL sp_change_password('u-waiter2', 'Phucvu@123', 'MatKhauMoi@456');
+```
+
 ## Kiểm thử trên MySQL
 
 ```bash
 node src/check-connection.js
 node src/schema.js
+node src/seed.js
 node --test tests/
 ```

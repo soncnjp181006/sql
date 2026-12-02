@@ -3,16 +3,17 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { serverConfig, databaseName, projectRoot } from './env.js';
 
-export const SCHEMA_FILES = ['001_tables.sql', '002_foreign_keys.sql'];
+export const SCHEMA_FILES = ['001_tables.sql', '002_foreign_keys.sql', '005_auth_procedures.sql'];
 
 /**
- * Tách file .sql thành từng câu lệnh, bỏ qua dấu ; nằm trong chuỗi
- * và trong ghi chú -- hoặc /* ... *\/.
+ * Tách file .sql thành từng câu lệnh, hỗ trợ DELIMITER (cho Stored Procedure)
+ * và bỏ qua ký tự phân cách nằm trong chuỗi hoặc ghi chú --, /* ... *\/.
  */
 export function splitStatements(sql) {
   const statements = [];
   let current = '';
   let quote = null;
+  let delimiter = ';';
 
   for (let i = 0; i < sql.length; i += 1) {
     const ch = sql[i];
@@ -25,6 +26,14 @@ export function splitStatements(sql) {
       } else if (ch === quote) {
         quote = null;
       }
+      continue;
+    }
+
+    if (current.trim() === '' && /^DELIMITER\s+(\S+)/i.test(sql.slice(i, i + 64))) {
+      const match = sql.slice(i).match(/^DELIMITER\s+(\S+)[^\r\n]*/i);
+      delimiter = match[1];
+      i += match[0].length - 1;
+      current = '';
       continue;
     }
 
@@ -47,10 +56,11 @@ export function splitStatements(sql) {
       continue;
     }
 
-    if (ch === ';') {
+    if (sql.startsWith(delimiter, i)) {
       const statement = current.trim();
       if (statement) statements.push(statement);
       current = '';
+      i += delimiter.length - 1;
       continue;
     }
 

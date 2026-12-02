@@ -7,6 +7,7 @@
   "scripts": {
     "db:check": "node src/check-connection.js",
     "db:migrate": "node src/schema.js",
+    "db:seed": "node src/seed.js",
     "test": "node --test tests/"
   },
   "dependencies": {
