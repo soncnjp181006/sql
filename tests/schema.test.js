@@ -2,8 +2,8 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
-const EXPECTED_TABLES = 193;
-const EXPECTED_FOREIGN_KEYS = 417; // 340 lệnh ALTER + 77 khóa ngoại khai báo trong CREATE TABLE
+const EXPECTED_TABLES = 187;
+const EXPECTED_FOREIGN_KEYS = 400; // 323 lệnh ALTER + 77 khóa ngoại khai báo trong CREATE TABLE
 
 const REMOVED_TABLES = [
   // khách hàng & hội viên
@@ -21,6 +21,8 @@ const REMOVED_TABLES = [
   'security_alert_rules', 'security_alerts', 'security_alerts__actor_roles', 'security_alerts__attrs',
   'tracking', 'tracking__attrs', 'notes',
   'buffet_consumption_log', 'buffet_waste_log',
+  'buffet_menu', 'buffet_menu_item', 'buffet_session', 'buffet_guest_count',
+  'buffet_production_batch', 'buffet_stock_snapshot',
   // đồng bộ online/offline
   'sync_accepted_operation', 'sync_branch', 'sync_catalog_down_cursor', 'sync_cloud_cursor',
   'sync_conflict', 'sync_cursor', 'sync_event', 'sync_event__attrs', 'sync_event_seq',
@@ -57,7 +59,7 @@ const CORE_TABLES = [
   'floor', 'floor_table', 'kitchen', 'workflow', 'workflow_stage',
   'inventory_item', 'inventory_purchase', 'inventory_purchase_item', 'inventory_ledger',
   'employee', 'shift', 'scheduled_shift', 'time_entry', 'payroll_run',
-  'payment_type', 'day_closing', 'buffet_session', 'user', 'setting',
+  'payment_type', 'day_closing', 'user', 'setting',
 ];
 
 let pool;

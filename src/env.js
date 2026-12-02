@@ -15,6 +15,8 @@ export const serverConfig = {
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   charset: 'utf8mb4',
+  // MySQL 8 dùng caching_sha2_password; localhost không TLS nên cần lấy RSA key công khai.
+  allowPublicKeyRetrieval: true,
 };
 
 export const databaseName = process.env.DB_NAME || 'restaurant_management';

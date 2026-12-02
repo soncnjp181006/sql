@@ -85,14 +85,14 @@ test('đơn hàng, món trong đơn và thanh toán', async () => {
   );
 
   const [totals] = await pool.query(
-    `SELECT o.id, COUNT(oi.id) AS lines, SUM(oi.quantity * oi.price) AS total
+    `SELECT o.id, COUNT(oi.id) AS line_count, SUM(oi.quantity * oi.price) AS total
      FROM \`order\` o
      JOIN order_item oi ON oi.\`order\` = o.id
      WHERE o.id = ?
      GROUP BY o.id`,
     ['order-1'],
   );
-  assert.equal(totals[0].lines, 2);
+  assert.equal(totals[0].line_count, 2);
   assert.equal(Number(totals[0].total), 95000);
 
   const [paid] = await pool.query(
@@ -208,7 +208,8 @@ test('giữ nguyên tiếng Việt và ký tự UTF-8', async () => {
     ['mi-utf8'],
   );
   assert.equal(rows[0].name, name);
-  assert.equal(Number(rows[0].len), name.length);
+  // MySQL đếm theo ký tự (code point), JS .length đếm theo UTF-16 code unit nên emoji là 2.
+  assert.equal(Number(rows[0].len), [...name].length);
 });
 
 test('khóa ngoại chặn dữ liệu mồ côi', async () => {
