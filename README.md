@@ -7,7 +7,7 @@ Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **33 b�
 - `003_seed_data.sql`: dữ liệu mẫu đầy đủ cho toàn bộ 33 bảng (gồm tài khoản `admin` và nhân viên dùng hàm băm `SHA2`).
 - `004_queries.sql`: 12 câu truy vấn báo cáo & kiểm thử điển hình (hóa đơn, bếp KDS, doanh thu, định lượng, cảnh báo tồn kho, kết ca, chấm công).
 - `005_auth_procedures.sql`: 6 Stored Procedures xử lý đăng nhập, khởi tạo Admin và quản lý tài khoản nhân viên **100% trực tiếp trên MySQL**.
-- `TESTING.md`: tài liệu mô tả chi tiết **32 ca kiểm thử** từ đầu đến cuối (tạo tài khoản Admin, đăng nhập, phân quyền nhân viên, nghiệp vụ nhà hàng, dữ liệu mẫu và 12 truy vấn báo cáo).
+- `TESTING.md`: kịch bản kiểm thử **100% bằng lệnh SQL thuần trên MySQL** từ đầu đến cuối (tạo DB, tạo Admin, đăng nhập, phân quyền, vận hành và 12 báo cáo).
 
 Quy ước chung:
 - Khóa chính `id` kiểu `varchar(512)` (dễ dùng UUID hoặc mã chuỗi minh họa).
