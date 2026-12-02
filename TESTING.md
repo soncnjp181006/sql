@@ -272,9 +272,26 @@ SELECT COUNT(*) AS so_don_sau_rollback FROM `order` WHERE `id` = 'ord-tx-test';
 -- Kỳ vọng: 0
 ```
 
-### 4.6. Full 12 Truy vấn Báo cáo Quản lý Nhà hàng (`004_queries.sql` trên `003_seed_data.sql`)
+### 4.6. Nạp dữ liệu mẫu (`003_seed_data.sql`) & Chạy Full 12 Truy vấn Báo cáo (`004_queries.sql`)
 
-Để chạy kiểm thử báo cáo trên bộ dữ liệu mẫu đầy đủ cho cả 33 bảng, nạp `003_seed_data.sql` trên DB sạch rồi chạy `Q1`–`Q12`:
+Nạp lại dữ liệu mẫu đầy đủ cho cả **33 bảng** trên DB sạch trước khi chạy `Q1`–`Q12`:
+
+```sql
+DROP DATABASE IF EXISTS `restaurant_management`;
+CREATE DATABASE `restaurant_management` CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+USE `restaurant_management`;
+
+SOURCE 001_tables.sql;
+SOURCE 002_foreign_keys.sql;
+SOURCE 005_auth_procedures.sql;
+SOURCE 003_seed_data.sql;
+
+-- Kiểm tra cả 33 bảng đều đã có dữ liệu
+SELECT table_name, table_rows
+FROM information_schema.tables
+WHERE table_schema = 'restaurant_management' AND table_type = 'BASE TABLE'
+ORDER BY table_name;
+```
 
 #### `Q1` — Danh sách món ăn theo danh mục, trạm bếp và lợi nhuận gộp dự kiến
 ```sql
@@ -500,7 +517,20 @@ FROM information_schema.table_constraints
 WHERE table_schema = 'restaurant_management' AND constraint_type = 'FOREIGN KEY';
 -- Kỳ vọng: 51
 
--- 3. Đối soát không có phiếu nhập nào lệch tổng chi tiết
+SELECT rc.constraint_name
+FROM information_schema.referential_constraints rc
+LEFT JOIN information_schema.key_column_usage k
+  ON k.constraint_schema = rc.constraint_schema
+ AND k.constraint_name = rc.constraint_name
+WHERE rc.constraint_schema = 'restaurant_management'
+  AND k.referenced_table_name IS NULL;
+-- Kỳ vọng: 0 rows
+
+-- 3. Đủ 6 Stored Procedures xác thực và quản lý tài khoản
+SHOW PROCEDURE STATUS WHERE Db = 'restaurant_management';
+-- Kỳ vọng: 6 procedures
+
+-- 4. Đối soát không có phiếu nhập nào lệch tổng chi tiết
 SELECT ip.id, ip.total_amount, SUM(ipi.total_cost) AS sum_items
 FROM inventory_purchase ip
 JOIN inventory_purchase_item ipi ON ipi.purchase = ip.id
@@ -508,7 +538,7 @@ GROUP BY ip.id, ip.total_amount
 HAVING ABS(ip.total_amount - sum_items) > 0.01;
 -- Kỳ vọng: 0 rows
 
--- 4. Đối soát không có hóa đơn đã hoàn tất/hoàn tiền nào lệch tổng thanh toán
+-- 5. Đối soát không có hóa đơn đã hoàn tất/hoàn tiền nào lệch tổng thanh toán
 SELECT
   o.id,
   COALESCE(SUM(CASE WHEN oi.kitchen_status <> 'cancelled' THEN oi.quantity * oi.price ELSE 0 END), 0)
@@ -539,3 +569,29 @@ HAVING ABS(expected_total - paid_total) > 0.01;
   - `sp_admin_set_employee_role`: `UPDATE user SET user_role = ?, user_shift = ? WHERE id = ?;`
   - `sp_admin_set_employee_status`: `UPDATE user SET employment_status = 'inactive', deleted_at = NOW(3) WHERE id = ?;` (hoặc `'active', NULL`)
   - `sp_change_password`: `UPDATE user SET password = SHA2(?, 256) WHERE id = ? AND password = SHA2(?, 256);`
+
+---
+
+## Tổng hợp Danh mục 19 Test Cases Tự động (`tests/`)
+
+| Bộ test | STT | Tên test case | Kết quả mong đợi |
+| --- | ---: | --- | --- |
+| `e2e_flow.test.js` | 1 | Bước 1: Tạo tài khoản Admin đầu tiên và chặn tạo trùng Admin | Tạo được `u-admin` (`role-admin`), gọi lần 2 bị chặn |
+| `e2e_flow.test.js` | 2 | Bước 2: Admin tạo tài khoản nhân viên, đổi vai trò và quản lý trạng thái khóa/mở khóa | Tạo 4 NV, đổi vai trò/ca, chặn NV thường tự tạo, chặn Admin tự khóa |
+| `e2e_flow.test.js` | 3 | Bước 3: Login kiểm tra tài khoản Admin và các tài khoản nhân viên vừa tạo | Admin & NV login đúng vai trò; từ chối sai pass/tài khoản khóa; đổi pass thành công |
+| `e2e_flow.test.js` | 4 | Bước 4.1: Phân ca và chấm công nhân viên | `JOIN` 5 bảng khớp `phucvu1`, `Phục vụ`, `Ca sáng`, đi muộn `10` phút |
+| `e2e_flow.test.js` | 5 | Bước 4.2: Khu vực, bàn ăn, thực đơn, món ăn và tùy chọn | Lưu UTF-8 + emoji; giá thực đơn Trưa `Phở bò` = `70,000` |
+| `e2e_flow.test.js` | 6 | Bước 4.3: Kho nguyên liệu, định lượng món, nhập kho và xuất bếp | Khớp `total_amount = SUM(total_cost) = 4,800,000` |
+| `e2e_flow.test.js` | 7 | Bước 4.4: Order, bếp chế biến, hủy món, thanh toán, hoàn tiền và kết ca | Tổng thanh toán `170,000`; `closing_balance = 1,160,000` |
+| `e2e_flow.test.js` | 8 | Bước 4.5: Kiểm tra ràng buộc khóa ngoại và Transaction Rollback | Chặn dòng mồ côi (`1452`); rollback về `0` bản ghi |
+| `schema.test.js` | 9 | Nạp đủ 33 bảng của hệ thống quản lý nhà hàng | Đủ `33` bảng `BASE TABLE` |
+| `schema.test.js` | 10 | Đủ 51 khóa ngoại và mọi khóa ngoại đều hợp lệ | `51` FK, `0` tham chiếu gãy |
+| `schema.test.js` | 11 | Tất cả bảng dùng `InnoDB`, `utf8mb4_bin` và đều có khóa chính | `0` bảng sai engine/collation hoặc thiếu `PRIMARY KEY` |
+| `schema.test.js` | 12 | Đủ 6 Stored Procedures xác thực và quản lý tài khoản | Đủ `6` procedures trong `information_schema.routines` |
+| `seed_and_queries.test.js` | 13 | Toàn bộ 33 bảng đều có dữ liệu mẫu hợp lệ | Cả 33 bảng đều có `COUNT(*) > 0` |
+| `seed_and_queries.test.js` | 14 | File `004_queries.sql` có đủ 12 truy vấn và đều chạy không lỗi | `Q1`–`Q12` chạy thành công và đều có dữ liệu |
+| `seed_and_queries.test.js` | 15 | `Q1` & `Q2`: danh sách món ăn, lợi nhuận gộp và giá theo thực đơn | 7 món (`M02` lãi `43,000`); 9 dòng giá thực đơn |
+| `seed_and_queries.test.js` | 16 | `Q3` & `Q4`: sơ đồ bàn và tính đúng tổng tiền hóa đơn + topping + phí phục vụ | 5 bàn; `ORD-01 = 273,000`, `ORD-02 = 160,000`, `ORD-03 = 120,000`, `ORD-04 = 90,000` |
+| `seed_and_queries.test.js` | 17 | `Q5`, `Q6`, `Q7` & `Q8`: bếp KDS, doanh thu thanh toán, món bán chạy và đối soát kết ca | 2 món KDS; tiền mặt `270k` / QR `123k` / thẻ `90k`; kết ca `1,428,000` |
+| `seed_and_queries.test.js` | 18 | `Q9`, `Q10`, `Q11` & `Q12`: cảnh báo tồn kho, định lượng món, nhập kho và chấm công | Cảnh báo `NL-03`, `NL-05`; tổng nhập `8,238,000`; 3 bản chấm công |
+| `seed_and_queries.test.js` | 19 | Khớp tổng tiền từng phiếu nhập và từng đơn thanh toán với chi tiết | `0` phiếu nhập và `0` hóa đơn lệch số tiền |
