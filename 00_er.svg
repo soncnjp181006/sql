@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="3508" viewBox="0 0 2480 3508">
+  <rect x="0" y="0" width="2480" height="3508" fill="#ffffff"/>
+  <g id="lines"><line x1="300" y1="230" x2="166.34902137174484" y2="182.78498802708714" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="230" x2="425.8005851918136" y2="173.35754035843718" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="230" x2="307.8503934364416" y2="333.8574716144757" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="230" x2="786.3490213717448" y2="182.78498802708714" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="230" x2="943.4651697560346" y2="127.28041257810567" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="230" x2="1068.1532510892707" y2="213.730815635816" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="230" x2="988.0985749609321" y2="322.66467851559025" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="230" x2="813.9339828220179" y2="303.53910524340097" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="230" x2="1416.3490213717448" y2="182.78498802708714" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="230" x2="1618.098574960932" y2="137.33532148440975" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="230" x2="1683.6509786282552" y2="277.21501197291286" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="230" x2="1481.901425039068" y2="322.66467851559025" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="230" x2="2036.3490213717448" y2="182.78498802708714" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="230" x2="2295.8005851918138" y2="173.35754035843718" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="230" x2="2177.8503934364417" y2="333.8574716144757" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="130.70876040421012" y2="651.889216033338" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="213.74180504948612" y2="595.9511649038889" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="329.72254835764386" y2="583.5758924038223" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="434.35028842544403" y2="619.4903320081219" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="487.66078471307617" y2="689.9763884748504" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="469.2912395957899" y2="768.110783966662" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="386.2581949505139" y2="824.0488350961111" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="270.27745164235614" y2="836.4241075961777" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="165.649711574556" y2="800.5096679918781" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="112.33921528692383" y2="730.0236115251496" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="710" x2="786.3490213717448" y2="662.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="710" x2="889.911587632509" y2="608.1137585639835" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="710" x2="1016.1313420977536" y2="630.1649470027669" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="710" x2="1069.962235241376" y2="712.3335586867637" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="710" x2="1010.868506576123" y2="792.7449530837052" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="710" x2="883.3489390793159" y2="810.8477101191754" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="710" x2="783.4283680011777" y2="753.0100845165182" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1380.7087604042101" y2="651.889216033338" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1491.2867710687601" y2="588.2647659142203" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1636.2581949505138" y2="595.9511649038889" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1730.7007380960792" y2="670.4458247200067" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1719.2912395957899" y2="768.110783966662" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1608.71322893124" y2="831.7352340857797" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1463.7418050494862" y2="824.0488350961111" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1369.2992619039208" y2="749.5541752799933" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="710" x2="2036.3490213717448" y2="662.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="710" x2="2162.1496065635583" y2="606.1425283855243" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="710" x2="2295.8005851918138" y2="653.3575403584372" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="710" x2="2303.650978628255" y2="757.2150119729129" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="710" x2="2177.8503934364417" y2="813.8574716144757" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="710" x2="2044.1994148081865" y2="766.6424596415628" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="130.70876040421012" y2="1131.889216033338" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="213.74180504948612" y2="1075.9511649038889" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="329.72254835764386" y2="1063.5758924038223" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="434.35028842544403" y2="1099.4903320081219" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="487.66078471307617" y2="1169.9763884748504" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="469.2912395957899" y2="1248.110783966662" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="386.2581949505139" y2="1304.0488350961111" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="270.27745164235614" y2="1316.4241075961777" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="165.649711574556" y2="1280.5096679918781" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1190" x2="112.33921528692383" y2="1210.0236115251496" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1190" x2="786.3490213717448" y2="1142.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1190" x2="943.4651697560346" y2="1087.2804125781056" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1190" x2="1068.1532510892707" y2="1173.730815635816" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1190" x2="988.0985749609321" y2="1282.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1190" x2="813.9339828220179" y2="1263.5391052434009" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="1190" x2="1416.3490213717448" y2="1142.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="1190" x2="1675.8005851918135" y2="1133.357540358437" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="1190" x2="1557.8503934364417" y2="1293.8574716144758" stroke="#64748B" stroke-width="1"/>
+<line x1="2010" y1="1190" x2="1876.3490213717448" y2="1142.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="2010" y1="1190" x2="2033.4651697560346" y2="1087.2804125781056" stroke="#64748B" stroke-width="1"/>
+<line x1="2010" y1="1190" x2="2158.1532510892707" y2="1173.730815635816" stroke="#64748B" stroke-width="1"/>
+<line x1="2010" y1="1190" x2="2078.098574960932" y2="1282.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="2010" y1="1190" x2="1903.933982822018" y2="1263.5391052434009" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1680" x2="166.34902137174484" y2="1632.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1680" x2="425.8005851918136" y2="1623.357540358437" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="1680" x2="307.8503934364416" y2="1783.8574716144758" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1680" x2="786.3490213717448" y2="1632.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1680" x2="943.4651697560346" y2="1577.2804125781056" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1680" x2="1068.1532510892707" y2="1663.730815635816" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1680" x2="988.0985749609321" y2="1772.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1680" x2="813.9339828220179" y2="1753.5391052434009" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="1680" x2="1416.3490213717448" y2="1632.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="1680" x2="1675.8005851918135" y2="1623.357540358437" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="1680" x2="1557.8503934364417" y2="1783.8574716144758" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="1680" x2="2036.3490213717448" y2="1632.7849880270871" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="1680" x2="2162.1496065635583" y2="1576.1425283855242" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="1680" x2="2295.8005851918138" y2="1623.357540358437" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="1680" x2="2303.650978628255" y2="1727.2150119729129" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="1680" x2="2177.8503934364417" y2="1783.8574716144758" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="1680" x2="2044.1994148081865" y2="1736.6424596415627" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2190" x2="166.34902137174484" y2="2142.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2190" x2="269.9115876325091" y2="2088.1137585639835" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2190" x2="396.13134209775365" y2="2110.164947002767" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2190" x2="449.962235241376" y2="2192.333558686764" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2190" x2="390.86850657612297" y2="2272.7449530837052" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2190" x2="263.3489390793159" y2="2290.8477101191756" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2190" x2="163.42836800117763" y2="2233.010084516518" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="750.7087604042101" y2="2131.889216033338" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="861.28677106876" y2="2068.2647659142203" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="1006.2581949505139" y2="2075.951164903889" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="1100.7007380960792" y2="2150.445824720007" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="1089.2912395957899" y2="2248.110783966662" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="978.71322893124" y2="2311.7352340857797" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="833.7418050494862" y2="2304.048835096111" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2190" x2="739.2992619039209" y2="2229.554175279993" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2190" x2="1416.3490213717448" y2="2142.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2190" x2="1542.1496065635583" y2="2086.142528385524" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2190" x2="1675.8005851918135" y2="2133.3575403584373" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2190" x2="1683.6509786282552" y2="2237.215011972913" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2190" x2="1557.8503934364417" y2="2293.857471614476" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2190" x2="1424.1994148081865" y2="2246.6424596415627" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2190" x2="2036.3490213717448" y2="2142.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2190" x2="2162.1496065635583" y2="2086.142528385524" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2190" x2="2295.8005851918138" y2="2133.3575403584373" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2190" x2="2303.650978628255" y2="2237.215011972913" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2190" x2="2177.8503934364417" y2="2293.857471614476" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2190" x2="2044.1994148081865" y2="2246.6424596415627" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2700" x2="166.34902137174484" y2="2652.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2700" x2="368.098574960932" y2="2607.3353214844096" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2700" x2="433.6509786282552" y2="2747.215011972913" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="2700" x2="231.901425039068" y2="2792.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2700" x2="786.3490213717448" y2="2652.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2700" x2="988.0985749609321" y2="2607.3353214844096" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2700" x2="1053.6509786282552" y2="2747.215011972913" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="2700" x2="851.901425039068" y2="2792.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2700" x2="1416.3490213717448" y2="2652.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2700" x2="1618.098574960932" y2="2607.3353214844096" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2700" x2="1683.6509786282552" y2="2747.215011972913" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2700" x2="1481.901425039068" y2="2792.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2700" x2="2036.3490213717448" y2="2652.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2700" x2="2193.465169756035" y2="2597.280412578106" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2700" x2="2318.1532510892707" y2="2683.730815635816" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2700" x2="2238.098574960932" y2="2792.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2700" x2="2063.9339828220177" y2="2773.539105243401" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="3200" x2="166.34902137174484" y2="3152.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="3200" x2="425.8005851918136" y2="3143.3575403584373" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="3200" x2="307.8503934364416" y2="3303.857471614476" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="3200" x2="786.3490213717448" y2="3152.784988027087" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="3200" x2="988.0985749609321" y2="3107.3353214844096" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="3200" x2="1053.6509786282552" y2="3247.215011972913" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="3200" x2="851.901425039068" y2="3292.6646785155904" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="230" x2="300" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="710" x2="300" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="230" x2="610" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="710" x2="610" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="610" y1="230" x2="492.84816277808034" y2="198.34128846911767" stroke="#64748B" stroke-width="1"/>
+<line x1="610" y1="230" x2="561.173036107035" y2="150.71976896338896" stroke="#64748B" stroke-width="1"/>
+<line x1="610" y1="230" x2="658.826963892965" y2="150.71976896338896" stroke="#64748B" stroke-width="1"/>
+<line x1="610" y1="230" x2="727.1518372219197" y2="198.3412884691177" stroke="#64748B" stroke-width="1"/>
+<line x1="300" y1="710" x2="610" y2="230" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="230" x2="610" y2="230" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="710" x2="610" y2="710" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="710" x2="610" y2="710" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="710" x2="300" y2="950" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="1190" x2="300" y2="950" stroke="#334155" stroke-width="1.3"/>
+<path d="M 1310 196 L 1310 220 L 1467 220" fill="none" stroke="#334155" stroke-width="1.3"/>
+<path d="M 1310 264 L 1310 240 L 1467 240" fill="none" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="230" x2="1550" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="710" x2="1550" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="1235" y1="950" x2="1341.385318613254" y2="996.0811043681937" stroke="#64748B" stroke-width="1"/>
+<line x1="1235" y1="950" x2="1184.9593657800176" y2="1028.9268978088223" stroke="#64748B" stroke-width="1"/>
+<line x1="920" y1="1190" x2="1235" y2="950" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="710" x2="1235" y2="950" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="1190" x2="1550" y2="950" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="710" x2="1550" y2="950" stroke="#334155" stroke-width="1.3"/>
+<line x1="1235" y1="1430" x2="1341.385318613254" y2="1476.0811043681938" stroke="#64748B" stroke-width="1"/>
+<line x1="1235" y1="1430" x2="1184.9593657800176" y2="1508.9268978088223" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1235" y2="1430" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="1680" x2="1235" y2="1430" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="1680" x2="1235" y2="1680" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="1680" x2="1235" y2="1680" stroke="#334155" stroke-width="1.3"/>
+<line x1="1860" y1="710" x2="1898.9361412912433" y2="791.7908604013832" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="710" x2="1860" y2="710" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="710" x2="1860" y2="710" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="230" x2="2170" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="710" x2="2170" y2="470" stroke="#334155" stroke-width="1.3"/>
+<line x1="2010" y1="1190" x2="2070" y2="950" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="710" x2="2070" y2="950" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="1190" x2="1860" y2="1400" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="1680" x2="1860" y2="1400" stroke="#334155" stroke-width="1.3"/>
+<line x1="2330" y1="1190" x2="2431.9361412912435" y2="1240.5495316971526" stroke="#64748B" stroke-width="1"/>
+<line x1="2330" y1="1190" x2="2291.0638587087565" y2="1271.7908604013833" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="1680" x2="2330" y2="1190" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="710" x2="2330" y2="1190" stroke="#334155" stroke-width="1.3"/>
+<line x1="1890" y1="1930" x2="2002.2668220477344" y2="1890.956817022399" stroke="#64748B" stroke-width="1"/>
+<line x1="1890" y1="1930" x2="2013.2465976924595" y2="1947.8804054103273" stroke="#64748B" stroke-width="1"/>
+<line x1="1890" y1="1930" x2="1969.2943692722795" y2="1996.8345526852995" stroke="#64748B" stroke-width="1"/>
+<line x1="1890" y1="1930" x2="1890" y2="2016" stroke="#64748B" stroke-width="1"/>
+<line x1="2170" y1="2190" x2="1890" y2="1930" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="710" x2="1890" y2="1930" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="2700" x2="2170" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="2170" y1="2190" x2="2170" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="1680" x2="300" y2="1935" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="2190" x2="300" y2="1935" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="2190" x2="610" y2="2190" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2190" x2="610" y2="2190" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="2700" x2="610" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2190" x2="610" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="710" x2="610" y2="1450" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2190" x2="610" y2="1450" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2190" x2="1235" y2="2190" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="2190" x2="1235" y2="2190" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="710" x2="1740" y2="1460" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="2190" x2="1740" y2="1460" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="1935" x2="1669.8331210531894" y2="1908.4245384837545" stroke="#64748B" stroke-width="1"/>
+<line x1="1550" y1="2190" x2="1550" y2="1935" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="1680" x2="1550" y2="1935" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="1190" x2="1840" y2="2190" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="2190" x2="1840" y2="2190" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2190" x2="920" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2700" x2="920" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="2190" x2="1235" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2700" x2="1235" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2190" x2="1235" y2="2700" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="2700" x2="1235" y2="2700" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="2190" x2="1550" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="1550" y1="2700" x2="1550" y2="2445" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="2190" x2="610" y2="2950" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="3200" x2="610" y2="2950" stroke="#334155" stroke-width="1.3"/>
+<line x1="300" y1="3200" x2="610" y2="3200" stroke="#334155" stroke-width="1.3"/>
+<line x1="920" y1="3200" x2="610" y2="3200" stroke="#334155" stroke-width="1.3"/></g>
+  <g id="ovals"><ellipse cx="166.34902137174484" cy="182.78498802708714" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="166.34902137174484" y="186.78498802708714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="425.8005851918136" cy="173.35754035843718" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="425.8005851918136" y="177.35754035843718" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="307.8503934364416" cy="333.8574716144757" rx="62" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="307.8503934364416" y="337.8574716144757" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">description</text>
+<ellipse cx="786.3490213717448" cy="182.78498802708714" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="786.3490213717448" y="186.78498802708714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="943.4651697560346" cy="127.28041257810567" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="943.4651697560346" y="131.28041257810565" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="1068.1532510892707" cy="213.730815635816" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1068.1532510892707" y="217.730815635816" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">start_time</text>
+<ellipse cx="988.0985749609321" cy="322.66467851559025" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="988.0985749609321" y="326.66467851559025" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">end_time</text>
+<ellipse cx="813.9339828220179" cy="303.53910524340097" rx="70" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="813.9339828220179" y="307.53910524340097" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">ends_next_day</text>
+<ellipse cx="1416.3490213717448" cy="182.78498802708714" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="1416.3490213717448" y="186.78498802708714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="1618.098574960932" cy="137.33532148440975" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1618.098574960932" y="141.33532148440975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="1683.6509786282552" cy="277.21501197291286" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1683.6509786282552" y="281.21501197291286" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="1481.901425039068" cy="322.66467851559025" rx="66" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1481.901425039068" y="326.66467851559025" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">show_in_menu</text>
+<ellipse cx="2036.3490213717448" cy="182.78498802708714" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="2036.3490213717448" y="186.78498802708714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="2295.8005851918138" cy="173.35754035843718" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2295.8005851918138" y="177.35754035843718" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="2177.8503934364417" cy="333.8574716144757" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2177.8503934364417" y="337.8574716144757" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="130.70876040421012" cy="651.889216033338" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="130.70876040421012" y="655.889216033338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="213.74180504948612" cy="595.9511649038889" rx="98" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="213.74180504948612" y="599.9511649038889" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">employee_number (UK)</text>
+<ellipse cx="329.72254835764386" cy="583.5758924038223" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="329.72254835764386" y="587.5758924038223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">login (UK)</text>
+<ellipse cx="434.35028842544403" cy="619.4903320081219" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="434.35028842544403" y="623.4903320081219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">password</text>
+<ellipse cx="487.66078471307617" cy="689.9763884748504" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="487.66078471307617" y="693.9763884748504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">first_name</text>
+<ellipse cx="469.2912395957899" cy="768.110783966662" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="469.2912395957899" y="772.110783966662" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">last_name</text>
+<ellipse cx="386.2581949505139" cy="824.0488350961111" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="386.2581949505139" y="828.0488350961111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">phone</text>
+<ellipse cx="270.27745164235614" cy="836.4241075961777" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="270.27745164235614" y="840.4241075961777" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">email</text>
+<ellipse cx="165.649711574556" cy="800.5096679918781" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="165.649711574556" y="804.5096679918781" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">hire_date</text>
+<ellipse cx="112.33921528692383" cy="730.0236115251496" rx="86" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="112.33921528692383" y="734.0236115251496" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">employment_status</text>
+<ellipse cx="786.3490213717448" cy="662.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="786.3490213717448" y="666.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="889.911587632509" cy="608.1137585639835" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="889.911587632509" y="612.1137585639835" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">clock_in</text>
+<ellipse cx="1016.1313420977536" cy="630.1649470027669" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1016.1313420977536" y="634.1649470027669" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">clock_out</text>
+<ellipse cx="1069.962235241376" cy="712.3335586867637" rx="66" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1069.962235241376" y="716.3335586867637" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">late_minutes</text>
+<ellipse cx="1010.868506576123" cy="792.7449530837052" rx="94" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1010.868506576123" y="796.7449530837052" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">early_leave_minutes</text>
+<ellipse cx="883.3489390793159" cy="810.8477101191754" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="883.3489390793159" y="814.8477101191754" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">status</text>
+<ellipse cx="783.4283680011777" cy="753.0100845165182" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="783.4283680011777" y="757.0100845165182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">notes</text>
+<ellipse cx="1380.7087604042101" cy="651.889216033338" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="1380.7087604042101" y="655.889216033338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="1491.2867710687601" cy="588.2647659142203" rx="62" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1491.2867710687601" y="592.2647659142203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">number (UK)</text>
+<ellipse cx="1636.2581949505138" cy="595.9511649038889" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1636.2581949505138" y="599.9511649038889" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="1730.7007380960792" cy="670.4458247200067" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1730.7007380960792" y="674.4458247200067" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">price</text>
+<ellipse cx="1719.2912395957899" cy="768.110783966662" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1719.2912395957899" y="772.110783966662" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">cost</text>
+<ellipse cx="1608.71322893124" cy="831.7352340857797" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1608.71322893124" y="835.7352340857797" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">image_url</text>
+<ellipse cx="1463.7418050494862" cy="824.0488350961111" rx="66" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1463.7418050494862" y="828.0488350961111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">is_available</text>
+<ellipse cx="1369.2992619039208" cy="749.5541752799933" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1369.2992619039208" y="753.5541752799933" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="2036.3490213717448" cy="662.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="2036.3490213717448" y="666.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="2162.1496065635583" cy="606.1425283855243" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2162.1496065635583" y="610.1425283855243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">code (UK)</text>
+<ellipse cx="2295.8005851918138" cy="653.3575403584372" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2295.8005851918138" y="657.3575403584372" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="2303.650978628255" cy="757.2150119729129" rx="74" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2303.650978628255" y="761.2150119729129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">stock_quantity</text>
+<ellipse cx="2177.8503934364417" cy="813.8574716144757" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2177.8503934364417" y="817.8574716144757" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">min_stock</text>
+<ellipse cx="2044.1994148081865" cy="766.6424596415628" rx="70" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2044.1994148081865" y="770.6424596415628" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">average_price</text>
+<ellipse cx="130.70876040421012" cy="1131.889216033338" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="130.70876040421012" y="1135.889216033338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="213.74180504948612" cy="1075.9511649038889" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="213.74180504948612" y="1079.9511649038889" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">date_from</text>
+<ellipse cx="329.72254835764386" cy="1063.5758924038223" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="329.72254835764386" y="1067.5758924038223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">date_to</text>
+<ellipse cx="434.35028842544403" cy="1099.4903320081219" rx="78" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="434.35028842544403" y="1103.4903320081219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">opening_balance</text>
+<ellipse cx="487.66078471307617" cy="1169.9763884748504" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="487.66078471307617" y="1173.9763884748504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">total_cash</text>
+<ellipse cx="469.2912395957899" cy="1248.110783966662" rx="98" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="469.2912395957899" y="1252.110783966662" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">total_other_payments</text>
+<ellipse cx="386.2581949505139" cy="1304.0488350961111" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="386.2581949505139" y="1308.0488350961111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">expenses</text>
+<ellipse cx="270.27745164235614" cy="1316.4241075961777" rx="78" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="270.27745164235614" y="1320.4241075961777" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">closing_balance</text>
+<ellipse cx="165.649711574556" cy="1280.5096679918781" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="165.649711574556" y="1284.5096679918781" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">status</text>
+<ellipse cx="112.33921528692383" cy="1210.0236115251496" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="112.33921528692383" y="1214.0236115251496" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">closed_at</text>
+<ellipse cx="786.3490213717448" cy="1142.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="786.3490213717448" y="1146.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="943.4651697560346" cy="1087.2804125781056" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="943.4651697560346" y="1091.2804125781056" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="1068.1532510892707" cy="1173.730815635816" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1068.1532510892707" y="1177.730815635816" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">start_from</text>
+<ellipse cx="988.0985749609321" cy="1282.6646785155904" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="988.0985749609321" y="1286.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">end_time</text>
+<ellipse cx="813.9339828220179" cy="1263.5391052434009" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="813.9339828220179" y="1267.5391052434009" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">active</text>
+<ellipse cx="1416.3490213717448" cy="1142.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="1416.3490213717448" y="1146.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="1675.8005851918135" cy="1133.357540358437" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1675.8005851918135" y="1137.357540358437" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="1557.8503934364417" cy="1293.8574716144758" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1557.8503934364417" y="1297.8574716144758" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="1876.3490213717448" cy="1142.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="1876.3490213717448" y="1146.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="2033.4651697560346" cy="1087.2804125781056" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2033.4651697560346" y="1091.2804125781056" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">code (UK)</text>
+<ellipse cx="2158.1532510892707" cy="1173.730815635816" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2158.1532510892707" y="1177.730815635816" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="2078.098574960932" cy="1282.6646785155904" rx="62" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2078.098574960932" y="1286.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">base_factor</text>
+<ellipse cx="1903.933982822018" cy="1263.5391052434009" rx="54" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1903.933982822018" y="1267.5391052434009" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">is_active</text>
+<ellipse cx="166.34902137174484" cy="1632.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="166.34902137174484" y="1636.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="425.8005851918136" cy="1623.357540358437" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="425.8005851918136" y="1627.357540358437" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="307.8503934364416" cy="1783.8574716144758" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="307.8503934364416" y="1787.8574716144758" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="786.3490213717448" cy="1632.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="786.3490213717448" y="1636.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="943.4651697560346" cy="1577.2804125781056" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="943.4651697560346" y="1581.2804125781056" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="1068.1532510892707" cy="1663.730815635816" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1068.1532510892707" y="1667.730815635816" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">min_select</text>
+<ellipse cx="988.0985749609321" cy="1772.6646785155904" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="988.0985749609321" y="1776.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">max_select</text>
+<ellipse cx="813.9339828220179" cy="1753.5391052434009" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="813.9339828220179" y="1757.5391052434009" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="1416.3490213717448" cy="1632.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="1416.3490213717448" y="1636.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="1675.8005851918135" cy="1623.357540358437" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1675.8005851918135" y="1627.357540358437" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="1557.8503934364417" cy="1783.8574716144758" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1557.8503934364417" y="1787.8574716144758" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">price</text>
+<ellipse cx="2036.3490213717448" cy="1632.7849880270871" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="2036.3490213717448" y="1636.7849880270871" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="2162.1496065635583" cy="1576.1425283855242" rx="86" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2162.1496065635583" y="1580.1425283855242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">issue_number (UK)</text>
+<ellipse cx="2295.8005851918138" cy="1623.357540358437" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2295.8005851918138" y="1627.357540358437" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">issue_type</text>
+<ellipse cx="2303.650978628255" cy="1727.2150119729129" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2303.650978628255" y="1731.2150119729129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">status</text>
+<ellipse cx="2177.8503934364417" cy="1783.8574716144758" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2177.8503934364417" y="1787.8574716144758" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">comments</text>
+<ellipse cx="2044.1994148081865" cy="1736.6424596415627" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2044.1994148081865" y="1740.6424596415627" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">created_at</text>
+<ellipse cx="166.34902137174484" cy="2142.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="166.34902137174484" y="2146.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="269.9115876325091" cy="2088.1137585639835" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="269.9115876325091" y="2092.1137585639835" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="396.13134209775365" cy="2110.164947002767" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="396.13134209775365" y="2114.164947002767" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">number</text>
+<ellipse cx="449.962235241376" cy="2192.333558686764" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="449.962235241376" y="2196.333558686764" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">capacity</text>
+<ellipse cx="390.86850657612297" cy="2272.7449530837052" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="390.86850657612297" y="2276.7449530837052" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">status</text>
+<ellipse cx="263.3489390793159" cy="2290.8477101191756" rx="70" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="263.3489390793159" y="2294.8477101191756" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">qr_token (UK)</text>
+<ellipse cx="163.42836800117763" cy="2233.010084516518" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="163.42836800117763" y="2237.010084516518" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="750.7087604042101" cy="2131.889216033338" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="750.7087604042101" y="2135.889216033338" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="861.28677106876" cy="2068.2647659142203" rx="86" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="861.28677106876" y="2072.2647659142203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">order_number (UK)</text>
+<ellipse cx="1006.2581949505139" cy="2075.951164903889" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1006.2581949505139" y="2079.951164903889" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">covers</text>
+<ellipse cx="1100.7007380960792" cy="2150.445824720007" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1100.7007380960792" y="2154.445824720007" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">status</text>
+<ellipse cx="1089.2912395957899" cy="2248.110783966662" rx="74" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1089.2912395957899" y="2252.110783966662" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">service_charge</text>
+<ellipse cx="978.71322893124" cy="2311.7352340857797" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="978.71322893124" y="2315.7352340857797" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">notes</text>
+<ellipse cx="833.7418050494862" cy="2304.048835096111" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="833.7418050494862" y="2308.048835096111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">created_at</text>
+<ellipse cx="739.2992619039209" cy="2229.554175279993" rx="66" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="739.2992619039209" y="2233.554175279993" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">completed_at</text>
+<ellipse cx="1416.3490213717448" cy="2142.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="1416.3490213717448" y="2146.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="1542.1496065635583" cy="2086.142528385524" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1542.1496065635583" y="2090.142528385524" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">quantity</text>
+<ellipse cx="1675.8005851918135" cy="2133.3575403584373" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1675.8005851918135" y="2137.3575403584373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">price</text>
+<ellipse cx="1683.6509786282552" cy="2237.215011972913" rx="74" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1683.6509786282552" y="2241.215011972913" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">kitchen_status</text>
+<ellipse cx="1557.8503934364417" cy="2293.857471614476" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1557.8503934364417" y="2297.857471614476" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">comments</text>
+<ellipse cx="1424.1994148081865" cy="2246.6424596415627" rx="66" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1424.1994148081865" y="2250.6424596415627" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">completed_at</text>
+<ellipse cx="2036.3490213717448" cy="2142.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="2036.3490213717448" y="2146.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="2162.1496065635583" cy="2086.142528385524" rx="94" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2162.1496065635583" y="2090.142528385524" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">invoice_number (UK)</text>
+<ellipse cx="2295.8005851918138" cy="2133.3575403584373" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2295.8005851918138" y="2137.3575403584373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">status</text>
+<ellipse cx="2303.650978628255" cy="2237.215011972913" rx="66" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2303.650978628255" y="2241.215011972913" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">total_amount</text>
+<ellipse cx="2177.8503934364417" cy="2293.857471614476" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2177.8503934364417" y="2297.857471614476" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">comments</text>
+<ellipse cx="2044.1994148081865" cy="2246.6424596415627" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2044.1994148081865" y="2250.6424596415627" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">created_at</text>
+<ellipse cx="166.34902137174484" cy="2652.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="166.34902137174484" y="2656.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="368.098574960932" cy="2607.3353214844096" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="368.098574960932" y="2611.3353214844096" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="433.6509786282552" cy="2747.215011972913" rx="102" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="433.6509786282552" y="2751.215011972913" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">allow_service_charges</text>
+<ellipse cx="231.901425039068" cy="2792.6646785155904" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="231.901425039068" y="2796.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">priority</text>
+<ellipse cx="786.3490213717448" cy="2652.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="786.3490213717448" y="2656.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="988.0985749609321" cy="2607.3353214844096" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="988.0985749609321" y="2611.3353214844096" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">quantity</text>
+<ellipse cx="1053.6509786282552" cy="2747.215011972913" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1053.6509786282552" y="2751.215011972913" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">reason</text>
+<ellipse cx="851.901425039068" cy="2792.6646785155904" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="851.901425039068" y="2796.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">created_at</text>
+<ellipse cx="1416.3490213717448" cy="2652.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="1416.3490213717448" y="2656.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="1618.098574960932" cy="2607.3353214844096" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1618.098574960932" y="2611.3353214844096" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">amount</text>
+<ellipse cx="1683.6509786282552" cy="2747.215011972913" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1683.6509786282552" y="2751.215011972913" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">reason</text>
+<ellipse cx="1481.901425039068" cy="2792.6646785155904" rx="58" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1481.901425039068" y="2796.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">created_at</text>
+<ellipse cx="2036.3490213717448" cy="2652.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="2036.3490213717448" y="2656.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="2193.465169756035" cy="2597.280412578106" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2193.465169756035" y="2601.280412578106" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="2318.1532510892707" cy="2683.730815635816" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2318.1532510892707" y="2687.730815635816" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">phone</text>
+<ellipse cx="2238.098574960932" cy="2792.6646785155904" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2238.098574960932" y="2796.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">email</text>
+<ellipse cx="2063.9339828220177" cy="2773.539105243401" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2063.9339828220177" y="2777.539105243401" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">address</text>
+<ellipse cx="166.34902137174484" cy="3152.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="166.34902137174484" y="3156.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="425.8005851918136" cy="3143.3575403584373" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="425.8005851918136" y="3147.3575403584373" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">name</text>
+<ellipse cx="307.8503934364416" cy="3303.857471614476" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="307.8503934364416" y="3307.857471614476" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">type</text>
+<ellipse cx="786.3490213717448" cy="3152.784988027087" rx="46" ry="17" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.15"/>
+<text x="786.3490213717448" y="3156.784988027087" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<ellipse cx="988.0985749609321" cy="3107.3353214844096" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="988.0985749609321" y="3111.3353214844096" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">amount</text>
+<ellipse cx="1053.6509786282552" cy="3247.215011972913" rx="46" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1053.6509786282552" y="3251.215011972913" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">paid_at</text>
+<ellipse cx="851.901425039068" cy="3292.6646785155904" rx="50" ry="17" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="851.901425039068" y="3296.6646785155904" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="500" fill="#111827">comments</text>
+<ellipse cx="492.84816277808034" cy="198.34128846911767" rx="54" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="492.84816277808034" y="201.84128846911767" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">work_date</text>
+<ellipse cx="561.173036107035" cy="150.71976896338896" rx="50" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="561.173036107035" y="154.21976896338896" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">start_at</text>
+<ellipse cx="658.826963892965" cy="150.71976896338896" rx="44" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="658.826963892965" y="154.21976896338896" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">end_at</text>
+<ellipse cx="727.1518372219197" cy="198.3412884691177" rx="44" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="727.1518372219197" y="201.8412884691177" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">status</text>
+<ellipse cx="1341.385318613254" cy="996.0811043681937" rx="44" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1341.385318613254" y="999.5811043681937" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">price</text>
+<ellipse cx="1184.9593657800176" cy="1028.9268978088223" rx="44" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1184.9593657800176" y="1032.4268978088223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">active</text>
+<ellipse cx="1341.385318613254" cy="1476.0811043681938" rx="62" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1341.385318613254" y="1479.5811043681938" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">is_required</text>
+<ellipse cx="1184.9593657800176" cy="1508.9268978088223" rx="50" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1184.9593657800176" y="1512.4268978088223" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">priority</text>
+<ellipse cx="1898.9361412912433" cy="791.7908604013832" rx="50" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1898.9361412912433" y="795.2908604013832" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">quantity</text>
+<ellipse cx="2431.9361412912435" cy="1240.5495316971526" rx="50" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="2431.9361412912435" y="1244.0495316971526" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">quantity</text>
+<ellipse cx="2291.0638587087565" cy="1271.7908604013833" rx="54" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="2291.0638587087565" y="1275.2908604013833" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">unit_cost</text>
+<ellipse cx="2002.2668220477344" cy="1890.956817022399" rx="50" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="2002.2668220477344" y="1894.456817022399" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">quantity</text>
+<ellipse cx="2013.2465976924595" cy="1947.8804054103273" rx="58" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="2013.2465976924595" y="1951.3804054103273" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">unit_price</text>
+<ellipse cx="1969.2943692722795" cy="1996.8345526852995" rx="58" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1969.2943692722795" y="2000.3345526852995" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">total_cost</text>
+<ellipse cx="1890" cy="2016" rx="62" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1890" y="2019.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">expiry_date</text>
+<ellipse cx="1669.8331210531894" cy="1908.4245384837545" rx="44" ry="16" fill="#FFFFFF" stroke="#475569" stroke-width="1"/>
+<text x="1669.8331210531894" y="1911.9245384837545" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#111827">price</text></g>
+  <g id="diamonds"><polygon points="300,436 368,470 300,504 232,470" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="300" y="474" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Phân quyền</text>
+<polygon points="610,436 678,470 610,504 542,470" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="610" y="474" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Ca mặc định</text>
+<polygon points="610,196 678,230 610,264 542,230" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<polygon points="610,201 670,230 610,259 550,230" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="610" y="234" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Phân công ca</text>
+<polygon points="610,676 678,710 610,744 542,710" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="610" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Chấm công</text>
+<polygon points="300,916 368,950 300,984 232,950" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="300" y="954" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Kết ca</text>
+<polygon points="1310,196 1378,230 1310,264 1242,230" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1310" y="234" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Danh mục cha</text>
+<polygon points="1550,436 1618,470 1550,504 1482,470" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1550" y="474" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Thuộc loại</text>
+<polygon points="1235,916 1303,950 1235,984 1167,950" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<polygon points="1235,921 1295,950 1235,979 1175,950" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="1235" y="954" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Giá thực đơn</text>
+<polygon points="1550,916 1618,950 1550,984 1482,950" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1550" y="954" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Chế biến tại</text>
+<polygon points="1235,1396 1303,1430 1235,1464 1167,1430" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<polygon points="1235,1401 1295,1430 1235,1459 1175,1430" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="1235" y="1434" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Nhóm tùy chọn</text>
+<polygon points="1235,1646 1303,1680 1235,1714 1167,1680" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1235" y="1684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Gồm tùy chọn</text>
+<polygon points="1860,676 1928,710 1860,744 1792,710" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<polygon points="1860,681 1920,710 1860,739 1800,710" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="1860" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Định lượng</text>
+<polygon points="2170,436 2238,470 2170,504 2102,470" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="2170" y="474" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Phân nhóm</text>
+<polygon points="2070,916 2138,950 2070,984 2002,950" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="2070" y="954" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Đơn vị tính</text>
+<polygon points="1860,1366 1928,1400 1860,1434 1792,1400" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1860" y="1404" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Xuất cho bếp</text>
+<polygon points="2330,1156 2398,1190 2330,1224 2262,1190" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<polygon points="2330,1161 2390,1190 2330,1219 2270,1190" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="2330" y="1194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Chi tiết xuất</text>
+<polygon points="1890,1896 1958,1930 1890,1964 1822,1930" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<polygon points="1890,1901 1950,1930 1890,1959 1830,1930" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="1890" y="1934" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Chi tiết nhập</text>
+<polygon points="2170,2411 2238,2445 2170,2479 2102,2445" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="2170" y="2449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Cung cấp</text>
+<polygon points="300,1901 368,1935 300,1969 232,1935" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="300" y="1939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Gồm bàn</text>
+<polygon points="610,2156 678,2190 610,2224 542,2190" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="610" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Đặt tại bàn</text>
+<polygon points="610,2411 678,2445 610,2479 542,2445" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="610" y="2449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Loại đơn</text>
+<polygon points="610,1416 678,1450 610,1484 542,1450" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="610" y="1454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Phục vụ/TN</text>
+<polygon points="1235,2156 1303,2190 1235,2224 1167,2190" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1235" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Gồm món</text>
+<polygon points="1740,1426 1808,1460 1740,1494 1672,1460" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1740" y="1464" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Thuộc món</text>
+<polygon points="1550,1901 1618,1935 1550,1969 1482,1935" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<polygon points="1550,1906 1610,1935 1550,1964 1490,1935" fill="none" stroke="#D97706" stroke-width="1"/>
+<text x="1550" y="1939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Tùy chọn món</text>
+<polygon points="1840,2156 1908,2190 1840,2224 1772,2190" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1840" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Bếp nấu</text>
+<polygon points="920,2411 988,2445 920,2479 852,2445" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="920" y="2449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Hủy món/đơn</text>
+<polygon points="1235,2411 1303,2445 1235,2479 1167,2445" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1235" y="2449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Món bị hủy</text>
+<polygon points="1235,2666 1303,2700 1235,2734 1167,2700" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1235" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Hoàn tiền</text>
+<polygon points="1550,2411 1618,2445 1550,2479 1482,2445" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="1550" y="2449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Món hoàn</text>
+<polygon points="610,2916 678,2950 610,2984 542,2950" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="610" y="2954" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Thanh toán</text>
+<polygon points="610,3166 678,3200 610,3234 542,3200" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+<text x="610" y="3204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Hình thức</text></g>
+  <g id="entities"><rect x="217" y="208" width="166" height="44" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.6"/>
+<text x="300" y="228" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">USER_ROLE</text>
+<text x="300" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Vai trò)</text>
+<rect x="837" y="208" width="166" height="44" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.6"/>
+<text x="920" y="228" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">SHIFT</text>
+<text x="920" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Ca làm)</text>
+<rect x="1467" y="208" width="166" height="44" rx="2" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.6"/>
+<text x="1550" y="228" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">CATEGORY</text>
+<text x="1550" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Danh mục)</text>
+<rect x="2087" y="208" width="166" height="44" rx="2" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+<text x="2170" y="228" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">INVENTORY_CATEGORY</text>
+<text x="2170" y="243" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Nhóm NL)</text>
+<rect x="217" y="688" width="166" height="44" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.6"/>
+<text x="300" y="708" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">USER</text>
+<text x="300" y="723" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Nhân viên)</text>
+<rect x="837" y="688" width="166" height="44" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.6"/>
+<text x="920" y="708" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">TIME_ENTRY</text>
+<text x="920" y="723" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Chấm công)</text>
+<rect x="1467" y="688" width="166" height="44" rx="2" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.6"/>
+<text x="1550" y="708" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">MENU_ITEM</text>
+<text x="1550" y="723" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Món ăn)</text>
+<rect x="2087" y="688" width="166" height="44" rx="2" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+<text x="2170" y="708" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">INVENTORY_ITEM</text>
+<text x="2170" y="723" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Nguyên liệu)</text>
+<rect x="217" y="1168" width="166" height="44" rx="2" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.6"/>
+<text x="300" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">DAY_CLOSING</text>
+<text x="300" y="1203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Kết ca)</text>
+<rect x="837" y="1168" width="166" height="44" rx="2" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.6"/>
+<text x="920" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">MENU</text>
+<text x="920" y="1203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Thực đơn)</text>
+<rect x="1467" y="1168" width="166" height="44" rx="2" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.6"/>
+<text x="1550" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">KITCHEN</text>
+<text x="1550" y="1203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Trạm bếp)</text>
+<rect x="1927" y="1168" width="166" height="44" rx="2" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+<text x="2010" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">INVENTORY_UOM</text>
+<text x="2010" y="1203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Đơn vị tính)</text>
+<rect x="217" y="1658" width="166" height="44" rx="2" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+<text x="300" y="1678" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">FLOOR</text>
+<text x="300" y="1693" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Khu vực)</text>
+<rect x="837" y="1658" width="166" height="44" rx="2" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.6"/>
+<text x="920" y="1678" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">MODIFIER_GROUP</text>
+<text x="920" y="1693" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Nhóm tùy chọn)</text>
+<rect x="1467" y="1658" width="166" height="44" rx="2" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.6"/>
+<text x="1550" y="1678" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">MODIFIER</text>
+<text x="1550" y="1693" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Tùy chọn)</text>
+<rect x="2087" y="1658" width="166" height="44" rx="2" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+<text x="2170" y="1678" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">INVENTORY_ISSUE</text>
+<text x="2170" y="1693" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Phiếu xuất)</text>
+<rect x="217" y="2168" width="166" height="44" rx="2" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+<text x="300" y="2188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">FLOOR_TABLE</text>
+<text x="300" y="2203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Bàn ăn)</text>
+<rect x="837" y="2168" width="166" height="44" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="920" y="2188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ORDER</text>
+<text x="920" y="2203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Đơn hàng)</text>
+<rect x="1467" y="2168" width="166" height="44" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="1550" y="2188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ORDER_ITEM</text>
+<text x="1550" y="2203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Chi tiết đơn)</text>
+<rect x="2087" y="2168" width="166" height="44" rx="2" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+<text x="2170" y="2188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">INVENTORY_PURCHASE</text>
+<text x="2170" y="2203" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Phiếu nhập)</text>
+<rect x="217" y="2678" width="166" height="44" rx="2" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+<text x="300" y="2698" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ORDER_TYPE</text>
+<text x="300" y="2713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Loại đơn)</text>
+<rect x="837" y="2678" width="166" height="44" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="920" y="2698" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ORDER_VOID</text>
+<text x="920" y="2713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Hủy món/đơn)</text>
+<rect x="1467" y="2678" width="166" height="44" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="1550" y="2698" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ORDER_REFUND</text>
+<text x="1550" y="2713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Hoàn tiền)</text>
+<rect x="2087" y="2678" width="166" height="44" rx="2" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.6"/>
+<text x="2170" y="2698" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">INVENTORY_SUPPLIER</text>
+<text x="2170" y="2713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Nhà CC)</text>
+<rect x="217" y="3178" width="166" height="44" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="300" y="3198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">PAYMENT_TYPE</text>
+<text x="300" y="3213" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Hình thức TT)</text>
+<rect x="837" y="3178" width="166" height="44" rx="2" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+<text x="920" y="3198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">ORDER_PAYMENT</text>
+<text x="920" y="3213" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Thanh toán)</text></g>
+  <g id="cards"><rect x="288" y="380.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="300" y="392.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="288" y="543.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="300" y="555.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="703.4" y="380.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="392.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="492.6" y="543.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="504.6" y="555.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="492.6" y="385.20000000000005" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="504.6" y="397.20000000000005" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">M</text>
+<rect x="703.4" y="222" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="234" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="492.6" y="702" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="504.6" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="703.4" y="702" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="288" y="860.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="300" y="872.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="288" y="1023.5999999999999" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="300" y="1035.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1538" y="380.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="392.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="1538" y="543.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="555.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1115.9" y="1023.5999999999999" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1127.9" y="1035.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">M</text>
+<rect x="1330.1" y="860.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1342.1" y="872.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1538" y="1023.5999999999999" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="1035.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="1538" y="860.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="872.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1330.1" y="1177.2" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1342.1" y="1189.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">M</text>
+<rect x="1115.9" y="1507" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1127.9" y="1519" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1115.9" y="1672" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1127.9" y="1684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="1330.1" y="1672" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1342.1" y="1684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1742.6" y="702" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1754.6" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">M</text>
+<rect x="1953.4" y="702" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1965.4" y="714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="2158" y="380.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2170" y="392.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="2158" y="543.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2170" y="555.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="2037.6" y="1023.5999999999999" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2049.6" y="1035.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="2092" y="860.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2104" y="872.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1742.6" y="1320.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1754.6" y="1332.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="1953.4" y="1487.2" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1965.4" y="1499.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="2263.6" y="1348.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2275.6" y="1360.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">M</text>
+<rect x="2263.6" y="1018.8" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2275.6" y="1030.8" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1973.2" y="2010.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1985.2" y="2022.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">M</text>
+<rect x="1973.2" y="1507.2" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1985.2" y="1519.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="2158" y="2523.7" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2170" y="2535.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="2158" y="2350.3" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="2170" y="2362.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="288" y="1840.3" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="300" y="1852.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="288" y="2013.7" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="300" y="2025.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="492.6" y="2182" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="504.6" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="703.4" y="2182" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="492.6" y="2523.7" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="504.6" y="2535.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="703.4" y="2350.3" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="2362.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="492.6" y="1190.4" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="504.6" y="1202.4" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="703.4" y="1693.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="1705.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1115.9" y="2182" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1127.9" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="1330.1" y="2182" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1342.1" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1663.4" y="1197" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1675.4" y="1209" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="1663.4" y="1700.2" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1675.4" y="1712.2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1538" y="2013.7" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="2025.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">M</text>
+<rect x="1538" y="1840.3" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="1852.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1729.4" y="1842" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1741.4" y="1854" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="1729.4" y="2182" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1741.4" y="2194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="908" y="2350.3" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="920" y="2362.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="908" y="2523.7" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="920" y="2535.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1330.1" y="2350.3" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1342.1" y="2362.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="1115.9" y="2523.7" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1127.9" y="2535.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1115.9" y="2518.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1127.9" y="2530.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="1330.1" y="2692" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1342.1" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="1538" y="2350.3" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="2362.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">0..1</text>
+<rect x="1538" y="2523.7" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="1550" y="2535.7" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="703.4" y="2683.6" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="2695.6" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="703.4" y="3027" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="3039" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text>
+<rect x="492.6" y="3192" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="504.6" y="3204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">1</text>
+<rect x="703.4" y="3192" width="24" height="16" rx="3" fill="#ffffff"/>
+<text x="715.4" y="3204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">N</text></g>
+</svg>

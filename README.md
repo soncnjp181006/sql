@@ -8,9 +8,10 @@ Schema quan hệ cho hệ thống quản lý nhà hàng trên MySQL 8.0: **33 b�
 - `004_queries.sql`: 12 câu truy vấn báo cáo nghiệp vụ (`Q1`–`Q12`).
 - `005_auth_procedures.sql`: 6 Stored Procedures xử lý tạo Admin, quản lý tài khoản nhân viên và đăng nhập **100% trực tiếp trên MySQL**.
 - `TESTING.md`: tài liệu kiểm thử **100% bằng lệnh SQL thuần trên MySQL** theo đúng trình tự nghiệp vụ (tạo Admin → Admin tạo nhân viên → Login → Quản lý nhà hàng → Full `Q1`–`Q12`).
-- `ER_DIAGRAM.md` kèm 3 bộ lược đồ chuẩn **1 mặt A4 dọc**:
-  - `01_erd.png` / `01_erd.svg`: Lược đồ **ER / ERD** (33 thực thể, khóa chính/khóa ngoại/khóa duy nhất & 51 quan hệ).
-  - `02_logic.png` / `02_logic.svg`: Lược đồ **Logic** (đầy đủ thuộc tính nghiệp vụ, `PK`/`FK`/`UK`).
+- `ER_DIAGRAM.md` kèm **4 bộ lược đồ** chuẩn **1 mặt A4 dọc** theo đúng thứ tự thiết kế:
+  - `00_er.png` / `00_er.svg`: Lược đồ **ER (mô hình Chen)** — Thực thể chữ nhật, Thuộc tính elip, Mối kết hợp hình thoi & bản số `1`/`N`/`M`/`0..1`.
+  - `01_erd.png` / `01_erd.svg`: Lược đồ **ERD** (33 thực thể, đầy đủ thuộc tính nghiệp vụ, `PK`/`UK` & 51 đường nối Crow's Foot, chưa sinh cột `FK`).
+  - `02_logic.png` / `02_logic.svg`: Lược đồ **Logic / Quan hệ** (dải ô ngang, `PK` nền vàng gạch chân liền, `FK` gạch chân nét đứt, mũi tên chỉ từ `FK` → `PK`).
   - `03_db_implemented.png` / `03_db_implemented.svg`: Lược đồ **DB được Implement trên MySQL** (33 bảng, 295 cột vật lý kèm kiểu dữ liệu MySQL, 51 khóa ngoại).
 
 Quy ước chung:
