@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="4840" height="3482" viewBox="0 0 4840 3482">
-  <rect x="0" y="0" width="4840" height="3482" fill="#FFFFFF"/>
-  <g id="header">
-    <text x="2420" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0F172A">LƯỢC ĐỒ ERD (CROW'S FOOT) — HỆ THỐNG QUẢN LÝ NHÀ HÀNG (36 THỰC THỂ • 346 FIELD • 87 LIÊN KẾT)</text>
-    <rect x="240" y="66" width="4360" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <circle cx="275" cy="85" r="4" fill="#F59E0B" stroke="#B45309"/><text x="288" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#B45309">PK: Khóa chính</text>
-    <polygon points="445,80 450,85 445,90 440,85" fill="#2563EB" stroke="#1D4ED8"/><text x="460" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#2563EB">FK: Khóa ngoại</text>
-    <text x="615" y="90" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#047857">UK</text><text x="640" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">: Duy nhất</text>
-    <polygon points="755,80 760,85 755,90 750,85" fill="#3B82F6" stroke="#2563EB"/><text x="770" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">Bắt buộc (NOT NULL)</text>
-    <polygon points="955,80 960,85 955,90 950,85" fill="#FFFFFF" stroke="#64748B"/><text x="970" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">Tùy chọn (NULL)</text>
-    <line x1="1135" y1="85" x2="1185" y2="85" stroke="#2563EB" stroke-width="1.6"/><text x="1195" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">Nét liền (||): Bắt buộc</text>
-    <line x1="1395" y1="85" x2="1445" y2="85" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,3"/><text x="1455" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">Nét đứt (o|): Tùy chọn SET NULL</text>
-    <text x="4580" y="90" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#15803D">Bố cục 6 cột ngang rộng • Khách hàng (customer) không login • Tách account / employee / admin</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="4840" height="3378" viewBox="0 104 4840 3378">
+  <rect x="0" y="104" width="4840" height="3378" fill="#FFFFFF"/>
   <g id="zones">
 <rect x="260.0" y="128" width="470" height="32" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/><text x="495.0" y="149" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#1E3A8A">1. NHÂN SỰ, PHÂN QUYỀN &amp; CA</text>
 <rect x="1030.0" y="128" width="470" height="32" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.3"/><text x="1265.0" y="149" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#115E59">2. KẾT CA, CHẤM CÔNG, BÀN &amp; KHÁCH</text>

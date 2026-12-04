@@ -1,17 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="5734" height="4115" viewBox="0 0 5734 4115">
+<svg xmlns="http://www.w3.org/2000/svg" width="5734" height="3950" viewBox="0 165 5734 3950">
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker></defs>
-  <rect x="0" y="0" width="5734" height="4115" fill="#FFFFFF"/>
-  <g id="header">
-    <text x="2867" y="52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#0F172A">LƯỢC ĐỒ LOGIC / QUAN HỆ — HỆ THỐNG QUẢN LÝ NHÀ HÀNG (36 QUAN HỆ • 346 FIELD • 87 FK → PK)</text>
-    <rect x="240" y="74" width="5254" height="40" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <rect x="275" y="83" width="44" height="22" fill="#FEF9C3" stroke="#475569"/><text x="328" y="99" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#854D0E">PK (gạch liền)</text>
-    <rect x="480" y="83" width="44" height="22" fill="#E0F2FE" stroke="#475569"/><text x="533" y="99" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">FK (gạch đứt)</text>
-    <rect x="685" y="83" width="44" height="22" fill="#DCFCE7" stroke="#475569"/><text x="738" y="99" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#166534">UK (duy nhất)</text>
-    <line x1="900" y1="94" x2="950" y2="94" stroke="#E11D48" stroke-width="1.6"/><text x="960" y="99" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#334155">Nét liền: NOT NULL</text>
-    <line x1="1145" y1="94" x2="1195" y2="94" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5,3"/><text x="1205" y="99" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#334155">Nét đứt: NULL (tùy chọn)</text>
-    <text x="5474" y="99" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Bố cục 3 cột rộng • Mũi tên FK → PK tách làn rõ ràng</text>
-  </g>
+  <rect x="0" y="165" width="5734" height="3950" fill="#FFFFFF"/>
   <g id="edges">
 <path d="M 763.0 619.0 L 763.0 627.8 Q 763.0 635.0 755.8 635.0 L 139.0 635.0 Q 130.0 635.0 130.0 626.0 L 130.0 556.0 Q 130.0 547.0 139.0 547.0 L 265.4 547.0 Q 274.4 547.0 274.4 556.0 L 274.4 585.0" fill="none" stroke="#64748B" stroke-width="1.05" stroke-opacity="0.60" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
 <path d="M 1910.0 2789.0 L 1910.0 2797.8 Q 1910.0 2805.0 1902.8 2805.0 L 1571.0 2805.0 Q 1562.0 2805.0 1562.0 2796.0 L 1562.0 2726.0 Q 1562.0 2717.0 1571.0 2717.0 L 1777.4 2717.0 Q 1786.4 2717.0 1786.4 2726.0 L 1786.4 2755.0" fill="none" stroke="#9333EA" stroke-width="1.35" stroke-opacity="0.85" stroke-dasharray="5,3" marker-end="url(#arrow)"/>

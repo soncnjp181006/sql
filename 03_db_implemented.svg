@@ -1,17 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="4840" height="3482" viewBox="0 0 4840 3482">
+<svg xmlns="http://www.w3.org/2000/svg" width="4840" height="3378" viewBox="0 104 4840 3378">
   <defs><marker id="fk_arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker></defs>
-  <rect x="0" y="0" width="4840" height="3482" fill="#FFFFFF"/>
-  <g id="header">
-    <text x="2420" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0F172A">LƯỢC ĐỒ DB VẬT LÝ TRÊN MYSQL — 36 BẢNG • 346 CỘT • 87 KHÓA NGOẠI</text>
-    <rect x="240" y="66" width="4360" height="38" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-    <text x="275" y="90" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#B45309">PK</text><text x="305" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">: Khóa chính</text>
-    <text x="445" y="90" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#2563EB">FK</text><text x="475" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">: Khóa ngoại</text>
-    <text x="615" y="90" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#047857">UK</text><text x="645" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">: Duy nhất (UNIQUE KEY)</text>
-    <line x1="880" y1="85" x2="930" y2="85" stroke="#2563EB" stroke-width="1.6"/><text x="940" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">Nét liền: ON DELETE CASCADE / RESTRICT</text>
-    <line x1="1270" y1="85" x2="1320" y2="85" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5,3"/><text x="1330" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#334155">Nét đứt: ON DELETE SET NULL</text>
-    <text x="4580" y="90" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MySQL 8.0 • InnoDB • utf8mb4_bin • Bố cục 6 cột ngang rộng</text>
-  </g>
+  <rect x="0" y="104" width="4840" height="3378" fill="#FFFFFF"/>
   <g id="zones">
 <rect x="260.0" y="128" width="470" height="32" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/><text x="495.0" y="149" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#1E3A8A">1. NHÂN SỰ, PHÂN QUYỀN &amp; CA</text>
 <rect x="1030.0" y="128" width="470" height="32" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.3"/><text x="1265.0" y="149" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#115E59">2. KẾT CA, CHẤM CÔNG, BÀN &amp; KHÁCH</text>
