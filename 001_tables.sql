@@ -1,8 +1,7 @@
 SET NAMES utf8mb4;
 
--- ============================================================================
+
 -- 1. NHÂN SỰ, PHÂN QUYỀN & CA LÀM (7 bảng + 1 view v_actor)
--- ============================================================================
 
 CREATE TABLE `user_role` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -135,9 +134,9 @@ CREATE TABLE `time_entry` (
   KEY `time_entry_approved_by_idx` (`approved_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
--- ============================================================================
+
 -- 2. KHU VỰC, BÀN ĂN & KHÁCH HÀNG KHÔNG LOGIN (4 bảng)
--- ============================================================================
+
 
 CREATE TABLE `floor` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -192,9 +191,9 @@ CREATE TABLE `customer` (
   KEY `customer_phone_idx` (`phone`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
--- ============================================================================
+
 -- 3. THỰC ĐƠN, MÓN ĂN, TÙY CHỌN & ĐỊNH LƯỢNG (9 bảng)
--- ============================================================================
+
 
 CREATE TABLE `category` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -342,9 +341,9 @@ CREATE TABLE `menu_item_recipe` (
   KEY `menu_item_recipe_updated_by_idx` (`updated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
--- ============================================================================
+
 -- 4. ĐƠN HÀNG, BẾP, THANH TOÁN & HỦY/HOÀN (7 bảng)
--- ============================================================================
+
 
 CREATE TABLE `order` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -496,9 +495,9 @@ CREATE TABLE `order_refund` (
   KEY `order_refund_approved_by_idx` (`approved_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
--- ============================================================================
+
 -- 5. KHO NGUYÊN LIỆU & NHÀ CUNG CẤP (8 bảng)
--- ============================================================================
+
 
 CREATE TABLE `inventory_category` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -617,9 +616,9 @@ CREATE TABLE `inventory_issue_item` (
   KEY `inventory_issue_item_item_idx` (`item`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
--- ============================================================================
+
 -- 6. KẾT CA CUỐI NGÀY (1 bảng)
--- ============================================================================
+
 
 CREATE TABLE `day_closing` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
