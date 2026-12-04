@@ -44,8 +44,8 @@ test('toàn bộ 36 bảng đều có dữ liệu mẫu hợp lệ', async () =>
   }
 });
 
-test('file 004_queries.sql có đủ 39 truy vấn và đều chạy không lỗi', async () => {
-  assert.equal(queries.length, 39);
+test('file 004_queries.sql có đủ 44 truy vấn và đều chạy không lỗi', async () => {
+  assert.equal(queries.length, 44);
   for (let i = 0; i < queries.length; i += 1) {
     const [rows] = await pool.query(queries[i]);
     assert.ok(Array.isArray(rows) && rows.length > 0, `Query Q${i + 1} không trả về dòng nào`);
@@ -405,6 +405,31 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   assert.equal(new Set(q39.map((r) => r.bang)).size, 36);
   assert.ok(q39.length > 300);
   assert.ok(q39.some((r) => r.field === 'password' && r.bang === 'account'));
+
+  // Q40–Q44: giờ cao điểm, hao hụt nguyên liệu, doanh thu kỳ kết ca, SLA bếp & kiểm kê xóa mềm
+  const [q40] = await pool.query(queries[39]);
+  assert.equal(q40.length, 4);
+  assert.equal(Number(q40.find((r) => Number(r.gio) === 8).doanh_thu_rong), 273000);
+  assert.equal(Number(q40.find((r) => Number(r.gio) === 12).doanh_thu_rong), 35000);
+
+  const [q41] = await pool.query(queries[40]);
+  assert.equal(q41.length, 6);
+  assert.equal(Number(q41.find((r) => r.ma_nl === 'NL-01').tieu_hao_ly_thuyet), 0.54);
+  assert.equal(Number(q41.find((r) => r.ma_nl === 'NL-01').thuc_xuat_bep), 1.5);
+
+  const [q42] = await pool.query(queries[41]);
+  assert.equal(q42.length, 1);
+  assert.equal(Number(q42[0].tong_da_thu), 483000);
+  assert.equal(Number(q42[0].tong_da_hoan), 55000);
+  assert.equal(Number(q42[0].doanh_thu_rong_trong_ky), 428000);
+
+  const [q43] = await pool.query(queries[42]);
+  assert.equal(q43.length, 3);
+  assert.equal(Number(q43.find((r) => r.tram_bep === 'Bếp nóng').da_phuc_vu), 3);
+
+  const [q44] = await pool.query(queries[43]);
+  assert.equal(q44.length, 16);
+  assert.ok(q44.every((r) => Number(r.dang_hoat_dong) > 0));
 });
 
 test('phiếu nhập hợp lệ, tổng thanh toán hóa đơn và cân đối tồn kho nhập - xuất', async () => {
