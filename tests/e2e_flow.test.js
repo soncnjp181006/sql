@@ -35,12 +35,12 @@ test('Bước 1: Tạo tài khoản Admin đầu tiên và chặn tạo trùng A
   await pool.query("CALL sp_bootstrap_admin('u-admin', 'admin', 'Admin@123', 'Hệ thống', 'Quản trị')");
 
   const [rows] = await pool.query(
-    "SELECT id, login, user_role, employment_status FROM `user` WHERE id = 'u-admin'",
+    "SELECT id, login, is_admin, employment_status FROM `v_actor` WHERE id = 'u-admin'",
   );
   assert.deepEqual(rows[0], {
     id: 'u-admin',
     login: 'admin',
-    user_role: 'role-admin',
+    is_admin: 1,
     employment_status: 'active',
   });
 
@@ -110,7 +110,7 @@ test('Bước 2: Admin tạo tài khoản nhân viên, đổi vai trò và quả
 test('Bước 3: Login kiểm tra tài khoản Admin và các tài khoản nhân viên vừa tạo', async () => {
   const [[adminLogin]] = await pool.query("CALL sp_login('admin', 'Admin@123')");
   assert.equal(adminLogin[0].id, 'u-admin');
-  assert.equal(adminLogin[0].role_id, 'role-admin');
+  assert.equal(Number(adminLogin[0].is_admin), 1);
 
   const [[mgrLogin]] = await pool.query("CALL sp_login('quanly', 'Quanly@123')");
   assert.equal(mgrLogin[0].role_name, 'Quản lý');
@@ -179,7 +179,7 @@ test('Bước 4.1: Quản lý nhà hàng — Phân ca, chấm công và chặn t
   const [rows] = await pool.query(
     `SELECT u.login, r.name AS role_name, s.name AS shift_name, te.late_minutes, te.work_minutes, ss.status AS shift_status
      FROM time_entry te
-     JOIN \`user\` u ON u.id = te.user
+     JOIN \`v_actor\` u ON u.id = te.user
      JOIN user_role r ON r.id = u.user_role
      JOIN scheduled_shift ss ON ss.id = te.scheduled_shift
      JOIN shift s ON s.id = ss.shift
@@ -462,25 +462,23 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   );
 
   const [dcRows] = await pool.query(
-    `SELECT total_payments, total_refunds, net_revenue, status
+    `SELECT status, notes
      FROM day_closing WHERE id = 'dc-01'`,
   );
   assert.deepEqual(dcRows[0], {
-    total_payments: 160000,
-    total_refunds: 10000,
-    net_revenue: 150000,
     status: 'closed',
+    notes: 'Kết ca sáng',
   });
 
-  // Mở ca chiều (không còn nghiệp vụ bàn giao quỹ tiền mặt)
-  await pool.query("CALL sp_open_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', '2026-12-03 15:00:00', 'Nhận bàn giao ca chiều')");
+  // Mở ca chiều (không còn nghiệp vụ bàn giao tiền)
+  await pool.query("CALL sp_open_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', '2026-12-03 15:00:00', 'Mở ca chiều')");
 
-  // Chặn ghi nhận thanh toán lọt vào ca sáng đã chốt quỹ (13:00:00 < 15:00:00)
+  // Chặn ghi nhận thanh toán lọt vào ca sáng đã kết ca (13:00:00 < 15:00:00)
   await assert.rejects(
     pool.query(
       "CALL sp_create_order_payment('pay-late', 'ord-qr', 'pt-transfer', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 70000, 'paid', '2026-12-03 13:00:00', NULL)",
     ),
-    /ca đã chốt quỹ kết ca/i,
+    /ca đã kết ca/i,
   );
 
   // Thanh toán đơn QR đúng mốc 15:00:00 (thuộc ca chiều, không bị ca sáng chặn) và đóng/duyệt ca chiều 2 bước
@@ -492,8 +490,8 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   );
   await pool.query("CALL sp_approve_day_closing('dc-02', 'u-mgr')");
 
-  const [[dc2]] = await pool.query("SELECT status, total_payments, net_revenue FROM day_closing WHERE id = 'dc-02'");
-  assert.deepEqual(dc2, { status: 'closed', total_payments: 70000, net_revenue: 70000 });
+  const [[dc2]] = await pool.query("SELECT status FROM day_closing WHERE id = 'dc-02'");
+  assert.deepEqual(dc2, { status: 'closed' });
 
   // Chặn thu tiền thêm khi đơn đã completed
   await assert.rejects(

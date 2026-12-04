@@ -1,4 +1,4 @@
--- Bộ 39 câu truy vấn nghiệp vụ, phân quyền, kiểm soát & phủ field cho toàn bộ 34 bảng Hệ thống quản lý nhà hàng (MySQL 8.0)
+-- Bộ 39 câu truy vấn nghiệp vụ, phân quyền, kiểm soát & phủ field cho toàn bộ 36 bảng Hệ thống quản lý nhà hàng (MySQL 8.0)
 
 -- ============================================================================
 -- NHÓM 1: NHÂN SỰ, PHÂN QUYỀN, PHÂN CA, CHẤM CÔNG & TÍNH LƯƠNG
@@ -9,7 +9,7 @@ SELECT
   u.employee_number AS ma_nv,
   u.login AS ten_dang_nhap,
   CONCAT(u.last_name, ' ', u.first_name) AS ho_ten,
-  COALESCE(r.name, 'CHUA_GAN_VAI_TRO') AS vai_tro,
+  IF(u.is_admin = 1, 'Admin', COALESCE(r.name, 'CHUA_GAN_VAI_TRO')) AS vai_tro,
   r.permissions AS danh_sach_quyen,
   s.name AS ca_mac_dinh,
   u.salary AS luong_gio,
@@ -17,10 +17,10 @@ SELECT
   IF(u.employment_status = 'active' AND r.id IS NOT NULL, 'HOP_LE', 'CAN_KIEM_TRA') AS trang_thai_truy_cap,
   CONCAT(uc.last_name, ' ', uc.first_name) AS admin_tao_tai_khoan,
   u.hire_date AS ngay_vao_lam
-FROM `user` u
+FROM `v_actor` u
 LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
 LEFT JOIN `shift` s ON s.id = u.user_shift AND s.deleted_at IS NULL
-LEFT JOIN `user` uc ON uc.id = u.created_by
+LEFT JOIN `v_actor` uc ON uc.id = u.created_by
 WHERE u.deleted_at IS NULL
 ORDER BY COALESCE(r.id, 'zzz'), u.employee_number;
 
@@ -41,12 +41,12 @@ SELECT
   te.status AS trang_thai_cham_cong,
   CONCAT(uap.last_name, ' ', uap.first_name) AS nguoi_duyet_cong
 FROM `time_entry` te
-JOIN `user` u ON u.id = te.`user` AND u.deleted_at IS NULL
+JOIN `v_actor` u ON u.id = te.`user` AND u.deleted_at IS NULL
 LEFT JOIN `user_role` r ON r.id = u.user_role
 LEFT JOIN `scheduled_shift` ss ON ss.id = te.scheduled_shift
 LEFT JOIN `shift` s ON s.id = ss.shift
-LEFT JOIN `user` uas ON uas.id = ss.created_by
-LEFT JOIN `user` uap ON uap.id = te.approved_by
+LEFT JOIN `v_actor` uas ON uas.id = ss.created_by
+LEFT JOIN `v_actor` uap ON uap.id = te.approved_by
 UNION ALL
 SELECT
   ss.work_date AS ngay_lam,
@@ -64,10 +64,10 @@ SELECT
   'chua_cham_cong' AS trang_thai_cham_cong,
   NULL AS nguoi_duyet_cong
 FROM `scheduled_shift` ss
-JOIN `user` u ON u.id = ss.`user` AND u.deleted_at IS NULL
+JOIN `v_actor` u ON u.id = ss.`user` AND u.deleted_at IS NULL
 LEFT JOIN `user_role` r ON r.id = u.user_role
 LEFT JOIN `shift` s ON s.id = ss.shift
-LEFT JOIN `user` uas ON uas.id = ss.created_by
+LEFT JOIN `v_actor` uas ON uas.id = ss.created_by
 LEFT JOIN `time_entry` te ON te.scheduled_shift = ss.id
 WHERE te.id IS NULL
 ORDER BY ngay_lam, ma_nv;
@@ -96,7 +96,7 @@ SELECT
   END AS trang_thai_dong_bo
 FROM `floor_table` ft
 JOIN `floor` f ON f.id = ft.`floor` AND f.deleted_at IS NULL
-LEFT JOIN `user` uw ON uw.id = ft.assigned_waiter
+LEFT JOIN `v_actor` uw ON uw.id = ft.assigned_waiter
 LEFT JOIN `order` o ON o.`table` = ft.id AND o.status = 'open' AND o.deleted_at IS NULL
 WHERE ft.deleted_at IS NULL
 GROUP BY
@@ -171,8 +171,8 @@ FROM `menu_item` mi
 LEFT JOIN `category` c ON c.id = mi.category AND c.deleted_at IS NULL
 LEFT JOIN `category` cp ON cp.id = c.parent AND cp.deleted_at IS NULL
 LEFT JOIN `kitchen` k ON k.id = mi.kitchen AND k.deleted_at IS NULL
-LEFT JOIN `user` uc ON uc.id = mi.created_by
-LEFT JOIN `user` uu ON uu.id = mi.updated_by
+LEFT JOIN `v_actor` uc ON uc.id = mi.created_by
+LEFT JOIN `v_actor` uu ON uu.id = mi.updated_by
 LEFT JOIN (
   SELECT mir.menu_item,
     ROUND(SUM(mir.quantity / COALESCE(iu.base_factor, 1) * ii.average_price), 0) AS gia_von_dinh_luong
@@ -199,8 +199,8 @@ SELECT
 FROM `menu_menu_item` mmi
 JOIN `menu` m ON m.id = mmi.menu AND m.deleted_at IS NULL
 JOIN `menu_item` mi ON mi.id = mmi.menu_item AND mi.deleted_at IS NULL
-LEFT JOIN `user` uc ON uc.id = m.created_by
-LEFT JOIN `user` uu ON uu.id = mmi.updated_by
+LEFT JOIN `v_actor` uc ON uc.id = m.created_by
+LEFT JOIN `v_actor` uu ON uu.id = mmi.updated_by
 WHERE m.active = 1 AND mmi.active = 1 AND mi.is_available = 1
 ORDER BY m.name, mi.priority;
 
@@ -219,7 +219,7 @@ FROM `menu_item_modifier_group` mimg
 JOIN `menu_item` mi ON mi.id = mimg.menu_item AND mi.deleted_at IS NULL
 JOIN `modifier_group` mg ON mg.id = mimg.modifier_group AND mg.deleted_at IS NULL
 JOIN `modifier` md ON md.modifier_group = mg.id AND md.deleted_at IS NULL
-LEFT JOIN `user` uc ON uc.id = mimg.created_by
+LEFT JOIN `v_actor` uc ON uc.id = mimg.created_by
 ORDER BY mi.priority, mimg.priority, md.price;
 
 -- Q8: Định lượng nguyên liệu và chi phí ước tính cho từng món ăn kèm người lập/cập nhật công thức
@@ -238,8 +238,8 @@ FROM `menu_item_recipe` mir
 JOIN `menu_item` mi ON mi.id = mir.menu_item AND mi.deleted_at IS NULL
 JOIN `inventory_item` ii ON ii.id = mir.item
 LEFT JOIN `inventory_uom` u ON u.id = ii.uom
-LEFT JOIN `user` uc ON uc.id = mir.created_by
-LEFT JOIN `user` uu ON uu.id = mir.updated_by
+LEFT JOIN `v_actor` uc ON uc.id = mir.created_by
+LEFT JOIN `v_actor` uu ON uu.id = mir.updated_by
 ORDER BY mi.priority, ii.code;
 
 -- ============================================================================
@@ -384,7 +384,7 @@ LEFT JOIN `floor_table` ft ON ft.id = o.`table`
 LEFT JOIN `order_type` ot ON ot.id = o.order_type
 LEFT JOIN `order_item_modifier` oim ON oim.order_item = oi.id
 LEFT JOIN `modifier` md ON md.id = oim.modifier
-LEFT JOIN `user` uprep ON uprep.id = oi.prepared_by
+LEFT JOIN `v_actor` uprep ON uprep.id = oi.prepared_by
 WHERE oi.deleted_at IS NULL
   AND o.status = 'open'
   AND oi.kitchen_status IN ('pending', 'preparing', 'ready')
@@ -422,14 +422,14 @@ FROM `order` o
 LEFT JOIN `customer` cust ON cust.id = o.`customer`
 LEFT JOIN `floor_table` ft ON ft.id = o.`table`
 LEFT JOIN `order_type` ot ON ot.id = o.order_type
-LEFT JOIN `user` ucr ON ucr.id = o.created_by
-LEFT JOIN `user` uw ON uw.id = o.waiter
+LEFT JOIN `v_actor` ucr ON ucr.id = o.created_by
+LEFT JOIN `v_actor` uw ON uw.id = o.waiter
 LEFT JOIN `order_item` oi ON oi.`order` = o.id AND oi.deleted_at IS NULL
 LEFT JOIN `menu` m ON m.id = oi.menu
 LEFT JOIN `menu_item` mi ON mi.id = oi.item
-LEFT JOIN `user` uoi ON uoi.id = oi.created_by
-LEFT JOIN `user` uprep ON uprep.id = oi.prepared_by
-LEFT JOIN `user` userv ON userv.id = oi.served_by
+LEFT JOIN `v_actor` uoi ON uoi.id = oi.created_by
+LEFT JOIN `v_actor` uprep ON uprep.id = oi.prepared_by
+LEFT JOIN `v_actor` userv ON userv.id = oi.served_by
 LEFT JOIN (
   SELECT
     op.`order`,
@@ -443,8 +443,8 @@ LEFT JOIN (
   FROM `order_payment` op
   LEFT JOIN `customer` cust_pay ON cust_pay.id = op.`customer`
   LEFT JOIN `payment_type` pt ON pt.id = op.payment_type
-  LEFT JOIN `user` upaycr ON upaycr.id = op.created_by
-  LEFT JOIN `user` urec ON urec.id = op.received_by
+  LEFT JOIN `v_actor` upaycr ON upaycr.id = op.created_by
+  LEFT JOIN `v_actor` urec ON urec.id = op.received_by
   WHERE op.status = 'paid'
   GROUP BY op.`order`
 ) pay_info ON pay_info.`order` = o.id
@@ -467,8 +467,8 @@ FROM `order_void` ov
 JOIN `order` o ON o.id = ov.`order` AND o.deleted_at IS NULL
 LEFT JOIN `order_item` oi ON oi.id = ov.order_item
 LEFT JOIN `menu_item` mi ON mi.id = oi.item
-LEFT JOIN `user` uv ON uv.id = ov.voided_by
-LEFT JOIN `user` ua ON ua.id = ov.approved_by
+LEFT JOIN `v_actor` uv ON uv.id = ov.voided_by
+LEFT JOIN `v_actor` ua ON ua.id = ov.approved_by
 ORDER BY ov.created_at;
 
 -- Q13: Theo dõi phiếu hoàn tiền (`order_refund`) kèm giao dịch gốc, phương thức hoàn, kỳ kết ca và người duyệt
@@ -495,8 +495,8 @@ LEFT JOIN `menu_item` mi ON mi.id = oi.item
 LEFT JOIN `order_payment` op ON op.id = rf.order_payment
 LEFT JOIN `payment_type` pt ON pt.id = rf.payment_type
 LEFT JOIN `day_closing` dc ON dc.id = rf.day_closing
-LEFT JOIN `user` uc ON uc.id = rf.created_by
-LEFT JOIN `user` ua ON ua.id = rf.approved_by
+LEFT JOIN `v_actor` uc ON uc.id = rf.created_by
+LEFT JOIN `v_actor` ua ON ua.id = rf.approved_by
 ORDER BY rf.created_at;
 
 -- Q14: Doanh thu và hoàn tiền theo từng hình thức thanh toán (lọc chặt đơn hợp lệ chưa hủy)
@@ -603,8 +603,8 @@ SELECT
 FROM `inventory_purchase` ip
 JOIN `inventory_supplier` s ON s.id = ip.supplier
 JOIN `inventory_purchase_item` ipi ON ipi.purchase = ip.id
-LEFT JOIN `user` uc ON uc.id = ip.created_by
-LEFT JOIN `user` ua ON ua.id = ip.approved_by
+LEFT JOIN `v_actor` uc ON uc.id = ip.created_by
+LEFT JOIN `v_actor` ua ON ua.id = ip.approved_by
 GROUP BY s.id, s.name
 ORDER BY tong_gia_tri_nhap DESC;
 
@@ -630,15 +630,15 @@ JOIN `inventory_item` ii ON ii.id = isi.item
 LEFT JOIN `inventory_uom` u ON u.id = ii.uom
 LEFT JOIN `kitchen` k ON k.id = iss.kitchen
 LEFT JOIN `order` o ON o.id = iss.`order`
-LEFT JOIN `user` uc ON uc.id = iss.created_by
-LEFT JOIN `user` ua ON ua.id = iss.approved_by
+LEFT JOIN `v_actor` uc ON uc.id = iss.created_by
+LEFT JOIN `v_actor` ua ON ua.id = iss.approved_by
 ORDER BY iss.created_at, isi.id;
 
 -- ============================================================================
 -- NHÓM 6: KẾT CA, BÀN GIAO CA & BẢNG TÍNH LƯƠNG
 -- ============================================================================
 
--- Q19: Đối chiếu kết ca cuối ngày (tái đối chiếu trực tiếp từ order_payment paid & order_refund)
+-- Q19: Danh sách phiếu kết ca (chỉ ghi nhận ca & người thực hiện, không báo cáo doanh thu/chênh lệch)
 SELECT
   dc.id AS ma_ket_ca,
   s.name AS ca_lam,
@@ -647,36 +647,14 @@ SELECT
   CONCAT(uo.last_name, ' ', uo.first_name) AS nguoi_mo_ca,
   CONCAT(uc.last_name, ' ', uc.first_name) AS nguoi_ket_ca,
   CONCAT(ua.last_name, ' ', ua.first_name) AS nguoi_duyet_ca,
-  dc.total_payments AS tong_thanh_toan_ghi_nhan,
-  COALESCE(pay_cnt.tong_thu, 0) AS tong_thanh_toan_thuc_te,
-  dc.total_refunds AS tong_hoan_ghi_nhan,
-  COALESCE(ref_cnt.tong_hoan, 0) AS tong_hoan_thuc_te,
-  dc.net_revenue AS doanh_thu_thuan_ghi_nhan,
-  (COALESCE(pay_cnt.tong_thu, 0) - COALESCE(ref_cnt.tong_hoan, 0)) AS doanh_thu_thuan_thuc_te,
-  (dc.total_payments - COALESCE(pay_cnt.tong_thu, 0)) AS chenh_lech_thanh_toan,
-  (dc.total_refunds - COALESCE(ref_cnt.tong_hoan, 0)) AS chenh_lech_hoan_tien,
-  (dc.net_revenue - (COALESCE(pay_cnt.tong_thu, 0) - COALESCE(ref_cnt.tong_hoan, 0))) AS chenh_lech_doanh_thu_thuan,
-  COALESCE(pay_cnt.so_giao_dich, 0) AS so_giao_dich_da_chot,
-  COALESCE(ref_cnt.so_phieu_hoan, 0) AS so_phieu_hoan_da_chot,
   dc.status AS trang_thai_ket_ca,
+  dc.notes AS ghi_chu,
   dc.closed_at AS thoi_gian_chot
 FROM `day_closing` dc
 LEFT JOIN `shift` s ON s.id = dc.shift
-LEFT JOIN `user` uo ON uo.id = dc.opened_by
-LEFT JOIN `user` uc ON uc.id = dc.closed_by
-LEFT JOIN `user` ua ON ua.id = dc.approved_by
-LEFT JOIN (
-  SELECT op.day_closing, SUM(op.amount) AS tong_thu, COUNT(*) AS so_giao_dich
-  FROM `order_payment` op
-  WHERE op.status = 'paid' AND op.day_closing IS NOT NULL
-  GROUP BY op.day_closing
-) pay_cnt ON pay_cnt.day_closing = dc.id
-LEFT JOIN (
-  SELECT day_closing, SUM(amount) AS tong_hoan, COUNT(*) AS so_phieu_hoan
-  FROM `order_refund`
-  WHERE day_closing IS NOT NULL
-  GROUP BY day_closing
-) ref_cnt ON ref_cnt.day_closing = dc.id
+LEFT JOIN `v_actor` uo ON uo.id = dc.opened_by
+LEFT JOIN `v_actor` uc ON uc.id = dc.closed_by
+LEFT JOIN `v_actor` ua ON ua.id = dc.approved_by
 ORDER BY dc.date_from;
 
 -- Q20: Bảng tính lương nhân viên theo công thức: ca x số giờ làm việc x lương (không lương thưởng)
@@ -706,7 +684,7 @@ SELECT
     ),
     0
   ) AS tong_luong
-FROM `user` u
+FROM `v_actor` u
 JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
 CROSS JOIN (
   -- Kỳ lương = tháng của lần chấm công gần nhất; đổi điều kiện này nếu muốn truyền kỳ từ ứng dụng.
@@ -947,7 +925,7 @@ SELECT
   COALESCE(srv_st.so_mon_phuc_vu, 0) AS so_mon_phuc_vu,
   COALESCE(pay_st.tong_tien_da_thu, 0) AS tong_tien_thu_ngan_nhan,
   COALESCE(void_st.so_lan_huy, 0) AS so_lan_lap_huy
-FROM `user` u
+FROM `v_actor` u
 JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
 LEFT JOIN (
   SELECT created_by, COUNT(*) AS so_don_tao
@@ -1071,15 +1049,6 @@ FROM (
         HAVING ABS(ii.stock_quantity - expected_stock) > 0.001
       ) bad_inv
     ) AS so_loi
-  UNION ALL
-  SELECT
-    'Ket ca vs Doanh thu thuan' AS hang_muc_kiem_tra,
-    (
-      SELECT COUNT(*)
-      FROM `day_closing` dc
-      WHERE dc.status = 'closed'
-        AND ABS(dc.net_revenue - (dc.total_payments - dc.total_refunds)) > 0.01
-    ) AS so_loi
 ) chk;
 
 
@@ -1101,7 +1070,7 @@ SELECT
   MAX(u.salary) AS luong_cao_nhat
 FROM `user_role` r
 LEFT JOIN JSON_TABLE(r.permissions, '$[*]' COLUMNS (permission VARCHAR(100) PATH '$')) j ON TRUE
-LEFT JOIN `user` u ON u.user_role = r.id AND u.deleted_at IS NULL
+LEFT JOIN `v_actor` u ON u.user_role = r.id AND u.deleted_at IS NULL
 LEFT JOIN `shift` s ON s.id = u.user_shift AND s.deleted_at IS NULL
 WHERE r.deleted_at IS NULL
 GROUP BY r.id, r.name, r.description
@@ -1131,10 +1100,10 @@ SELECT
   u.password REGEXP '^[0-9a-f]{64}$' AS mat_khau_sha256,
   u.row_created_at AS tao_luc,
   u.row_updated_at AS cap_nhat_luc
-FROM `user` u
+FROM `v_actor` u
 LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
 LEFT JOIN `shift` s ON s.id = u.user_shift AND s.deleted_at IS NULL
-LEFT JOIN `user` uc ON uc.id = u.created_by
+LEFT JOIN `v_actor` uc ON uc.id = u.created_by
 WHERE u.deleted_at IS NULL
 ORDER BY r.id, u.employee_number;
 
@@ -1149,8 +1118,8 @@ SELECT
   NULL AS nguoi_tao,
   CONCAT(ua.last_name, ' ', ua.first_name) AS nguoi_duyet
 FROM `time_entry` te
-JOIN `user` u ON u.id = te.`user`
-LEFT JOIN `user` ua ON ua.id = te.approved_by
+JOIN `v_actor` u ON u.id = te.`user`
+LEFT JOIN `v_actor` ua ON ua.id = te.approved_by
 UNION ALL
 SELECT
   'HUY_MON',
@@ -1164,8 +1133,8 @@ SELECT
 FROM `order_void` ov
 JOIN `order` o ON o.id = ov.`order` AND o.deleted_at IS NULL
 LEFT JOIN `order_item` oi ON oi.id = ov.order_item
-LEFT JOIN `user` uv ON uv.id = ov.voided_by
-LEFT JOIN `user` ua ON ua.id = ov.approved_by
+LEFT JOIN `v_actor` uv ON uv.id = ov.voided_by
+LEFT JOIN `v_actor` ua ON ua.id = ov.approved_by
 UNION ALL
 SELECT
   'HOAN_TIEN',
@@ -1178,8 +1147,8 @@ SELECT
   CONCAT(ua.last_name, ' ', ua.first_name)
 FROM `order_refund` rf
 JOIN `order` o ON o.id = rf.`order` AND o.deleted_at IS NULL
-LEFT JOIN `user` uc ON uc.id = rf.created_by
-LEFT JOIN `user` ua ON ua.id = rf.approved_by
+LEFT JOIN `v_actor` uc ON uc.id = rf.created_by
+LEFT JOIN `v_actor` ua ON ua.id = rf.approved_by
 UNION ALL
 SELECT
   'NHAP_KHO',
@@ -1191,8 +1160,8 @@ SELECT
   CONCAT(uc.last_name, ' ', uc.first_name),
   CONCAT(ua.last_name, ' ', ua.first_name)
 FROM `inventory_purchase` ip
-LEFT JOIN `user` uc ON uc.id = ip.created_by
-LEFT JOIN `user` ua ON ua.id = ip.approved_by
+LEFT JOIN `v_actor` uc ON uc.id = ip.created_by
+LEFT JOIN `v_actor` ua ON ua.id = ip.approved_by
 UNION ALL
 SELECT
   'XUAT_KHO',
@@ -1204,21 +1173,21 @@ SELECT
   CONCAT(uc.last_name, ' ', uc.first_name),
   CONCAT(ua.last_name, ' ', ua.first_name)
 FROM `inventory_issue` iss
-LEFT JOIN `user` uc ON uc.id = iss.created_by
-LEFT JOIN `user` ua ON ua.id = iss.approved_by
+LEFT JOIN `v_actor` uc ON uc.id = iss.created_by
+LEFT JOIN `v_actor` ua ON ua.id = iss.approved_by
 UNION ALL
 SELECT
   'KET_CA',
   dc.id,
   dc.id,
   dc.date_from,
-  dc.net_revenue,
+  NULL,
   dc.status,
   CONCAT(uc.last_name, ' ', uc.first_name),
   CONCAT(ua.last_name, ' ', ua.first_name)
 FROM `day_closing` dc
-LEFT JOIN `user` uc ON uc.id = dc.closed_by
-LEFT JOIN `user` ua ON ua.id = dc.approved_by
+LEFT JOIN `v_actor` uc ON uc.id = dc.closed_by
+LEFT JOIN `v_actor` ua ON ua.id = dc.approved_by
 ORDER BY thoi_diem;
 
 -- Q32: Cấu hình ca & lịch phân ca đầy đủ (giờ ca, qua ngày, hệ số lương, giờ bắt đầu/kết thúc, ghi chú, chấm công)
@@ -1250,13 +1219,13 @@ SELECT
   te.row_updated_at AS cong_cap_nhat_luc
 FROM `scheduled_shift` ss
 JOIN `shift` s ON s.id = ss.shift
-JOIN `user` u ON u.id = ss.`user` AND u.deleted_at IS NULL
+JOIN `v_actor` u ON u.id = ss.`user` AND u.deleted_at IS NULL
 LEFT JOIN `user_role` r ON r.id = u.user_role
 LEFT JOIN `time_entry` te ON te.scheduled_shift = ss.id
-LEFT JOIN `user` ua ON ua.id = te.approved_by
+LEFT JOIN `v_actor` ua ON ua.id = te.approved_by
 ORDER BY ss.work_date, s.start_time;
 
--- Q33: Thu ngân — đơn, hình thức thu, người thu, hoàn tiền và doanh thu thuần kết ca
+-- Q33: Thu ngân — đơn, hình thức thu, người thu, hoàn tiền và ghi chú kết ca
 SELECT
   o.order_number AS ma_don,
   o.status AS trang_thai_don,
@@ -1283,15 +1252,14 @@ SELECT
   op.paid_at AS thoi_diem_thu,
   rf.amount AS so_tien_hoan,
   rf.reason AS ly_do_hoan,
-  dc.net_revenue AS doanh_thu_thuan_ket_ca,
   dc.notes AS ghi_chu_ket_ca,
   o.row_created_at AS don_tao_luc,
   o.row_updated_at AS don_cap_nhat_luc
 FROM `order` o
 LEFT JOIN `order_type` ot ON ot.id = o.order_type
 LEFT JOIN `customer` c ON c.id = o.`customer`
-LEFT JOIN `user` uc ON uc.id = o.created_by
-LEFT JOIN `user` ucash ON ucash.id = o.cashier
+LEFT JOIN `v_actor` uc ON uc.id = o.created_by
+LEFT JOIN `v_actor` ucash ON ucash.id = o.cashier
 LEFT JOIN `order_payment` op ON op.`order` = o.id
 LEFT JOIN `payment_type` pt ON pt.id = op.payment_type
 LEFT JOIN `order_refund` rf ON rf.`order` = o.id
@@ -1328,7 +1296,7 @@ SELECT
   oi.row_updated_at AS mon_cap_nhat_luc
 FROM `floor_table` ft
 JOIN `floor` f ON f.id = ft.`floor` AND f.deleted_at IS NULL
-LEFT JOIN `user` uw ON uw.id = ft.assigned_waiter
+LEFT JOIN `v_actor` uw ON uw.id = ft.assigned_waiter
 LEFT JOIN `order` o ON o.`table` = ft.id AND o.deleted_at IS NULL
 LEFT JOIN `customer` c ON c.id = o.`customer`
 LEFT JOIN `order_item` oi ON oi.`order` = o.id AND oi.deleted_at IS NULL
@@ -1370,7 +1338,7 @@ JOIN `menu_item` mi ON mi.kitchen = k.id AND mi.deleted_at IS NULL
 LEFT JOIN `menu_item_recipe` mir ON mir.menu_item = mi.id
 LEFT JOIN `inventory_item` ii ON ii.id = mir.item
 LEFT JOIN `inventory_uom` u ON u.id = ii.uom
-LEFT JOIN `user` uc ON uc.id = mir.created_by
+LEFT JOIN `v_actor` uc ON uc.id = mir.created_by
 WHERE k.deleted_at IS NULL
 ORDER BY k.priority, mi.priority, ii.code;
 
@@ -1456,10 +1424,12 @@ LEFT JOIN `inventory_issue_item` isi ON isi.item = ii.id
 LEFT JOIN `inventory_issue` iss ON iss.id = isi.issue
 ORDER BY ic.priority, ii.code, ip.created_at, iss.created_at;
 
--- Q38: Kiểm tra dấu vết thời gian của cả 34 bảng (row_created_at / row_updated_at)
+-- Q38: Kiểm tra dấu vết thời gian của cả 36 bảng (row_created_at / row_updated_at)
 SELECT 'user_role' AS bang, COUNT(*) AS so_dong, MIN(row_created_at) AS tao_som_nhat, MAX(row_created_at) AS tao_muon_nhat, MAX(row_updated_at) AS cap_nhat_muon_nhat FROM `user_role`
 UNION ALL SELECT 'shift', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `shift`
-UNION ALL SELECT 'user', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `user`
+UNION ALL SELECT 'account', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `account`
+UNION ALL SELECT 'employee', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `employee`
+UNION ALL SELECT 'admin', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `admin`
 UNION ALL SELECT 'scheduled_shift', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `scheduled_shift`
 UNION ALL SELECT 'time_entry', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `time_entry`
 UNION ALL SELECT 'floor', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `floor`
@@ -1493,7 +1463,7 @@ UNION ALL SELECT 'inventory_issue_item', COUNT(*), MIN(row_created_at), MAX(row_
 UNION ALL SELECT 'day_closing', COUNT(*), MIN(row_created_at), MAX(row_created_at), MAX(row_updated_at) FROM `day_closing`
 ORDER BY bang;
 
--- Q39: Từ điển dữ liệu — toàn bộ field của 34 bảng (tên, kiểu, NULL, khóa, mặc định, mô tả)
+-- Q39: Từ điển dữ liệu — toàn bộ field của 36 bảng (tên, kiểu, NULL, khóa, mặc định, mô tả)
 SELECT
   c.table_name AS bang,
   c.ordinal_position AS vi_tri,
@@ -1505,5 +1475,6 @@ SELECT
   c.extra AS thuoc_tinh,
   c.column_comment AS mo_ta
 FROM information_schema.columns c
+JOIN information_schema.tables t ON t.table_schema = c.table_schema AND t.table_name = c.table_name AND t.table_type = 'BASE TABLE'
 WHERE c.table_schema = DATABASE()
 ORDER BY c.table_name, c.ordinal_position;

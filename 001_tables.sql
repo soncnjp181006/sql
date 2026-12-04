@@ -28,34 +28,78 @@ CREATE TABLE `shift` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
-CREATE TABLE `user` (
+CREATE TABLE `account` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `employee_number` varchar(64) COLLATE utf8mb4_bin NULL,
   `login` varchar(128) COLLATE utf8mb4_bin NOT NULL,
   `password` varchar(255) COLLATE utf8mb4_bin NOT NULL,
   `first_name` varchar(128) COLLATE utf8mb4_bin NULL,
   `last_name` varchar(128) COLLATE utf8mb4_bin NULL,
-  `gender` varchar(16) COLLATE utf8mb4_bin NULL,
-  `date_of_birth` date NULL,
   `phone` varchar(32) COLLATE utf8mb4_bin NULL,
   `email` varchar(255) COLLATE utf8mb4_bin NULL,
-  `address` text COLLATE utf8mb4_bin NULL,
-  `user_role` varchar(512) COLLATE utf8mb4_bin NULL,
-  `user_shift` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
-  `hire_date` date NULL,
-  `salary` double NOT NULL DEFAULT 0,
-  `employment_status` varchar(64) COLLATE utf8mb4_bin NOT NULL DEFAULT 'active',
   `deleted_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
-  UNIQUE KEY `user_login_unique` (`login`),
-  UNIQUE KEY `user_employee_number_unique` (`employee_number`),
-  KEY `user_user_role_idx` (`user_role`),
-  KEY `user_user_shift_idx` (`user_shift`),
-  KEY `user_created_by_idx` (`created_by`)
+  UNIQUE KEY `account_login_unique` (`login`),
+  KEY `account_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
+CREATE TABLE `employee` (
+  `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
+  `employee_number` varchar(64) COLLATE utf8mb4_bin NULL,
+  `gender` varchar(16) COLLATE utf8mb4_bin NULL,
+  `date_of_birth` date NULL,
+  `address` text COLLATE utf8mb4_bin NULL,
+  `user_role` varchar(512) COLLATE utf8mb4_bin NULL,
+  `user_shift` varchar(512) COLLATE utf8mb4_bin NULL,
+  `hire_date` date NULL,
+  `salary` double NOT NULL DEFAULT 0,
+  `employment_status` varchar(64) COLLATE utf8mb4_bin NOT NULL DEFAULT 'active',
+  `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `employee_number_unique` (`employee_number`),
+  KEY `employee_user_role_idx` (`user_role`),
+  KEY `employee_user_shift_idx` (`user_shift`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
+CREATE TABLE `admin` (
+  `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
+  `notes` text COLLATE utf8mb4_bin NULL,
+  `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
+-- View tương thích: gộp account + employee + admin cho các kiểm tra quyền, audit và truy vấn hiển thị.
+-- Admin không có hồ sơ nhân sự nên employment_status luôn là 'active'; is_admin = 1 thay cho quyền '*'.
+CREATE OR REPLACE VIEW `v_actor` AS
+SELECT
+  a.id,
+  a.login,
+  a.password,
+  a.first_name,
+  a.last_name,
+  a.phone,
+  a.email,
+  a.created_by,
+  a.deleted_at,
+  e.employee_number,
+  e.gender,
+  e.date_of_birth,
+  e.address,
+  e.user_role,
+  e.user_shift,
+  e.hire_date,
+  e.salary,
+  COALESCE(e.employment_status, 'active') AS employment_status,
+  IF(d.id IS NULL, 0, 1) AS is_admin,
+  a.row_created_at,
+  a.row_updated_at
+FROM `account` a
+LEFT JOIN `employee` e ON e.id = a.id
+LEFT JOIN `admin` d ON d.id = a.id;
 
 CREATE TABLE `scheduled_shift` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
@@ -599,9 +643,6 @@ CREATE TABLE `day_closing` (
   `approved_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `date_from` datetime(3) NULL,
   `date_to` datetime(3) NULL,
-  `total_payments` double NOT NULL DEFAULT 0,
-  `total_refunds` double NOT NULL DEFAULT 0,
-  `net_revenue` double NOT NULL DEFAULT 0,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'open',
   `notes` text COLLATE utf8mb4_bin NULL,
   `closed_at` datetime(3) NULL,

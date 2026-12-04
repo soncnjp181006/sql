@@ -2,12 +2,12 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
-const EXPECTED_TABLES = 34;
-const EXPECTED_FOREIGN_KEYS = 87;
+const EXPECTED_TABLES = 36;
+const EXPECTED_FOREIGN_KEYS = 89;
 const EXPECTED_PROCEDURES = 25;
 
 const CORE_TABLES = [
-  'user_role', 'user', 'shift', 'scheduled_shift', 'time_entry',
+  'user_role', 'account', 'employee', 'admin', 'shift', 'scheduled_shift', 'time_entry',
   'floor', 'floor_table', 'order_type', 'customer',
   'category', 'kitchen', 'menu_item', 'menu', 'menu_menu_item',
   'modifier_group', 'modifier', 'menu_item_modifier_group', 'menu_item_recipe',
@@ -31,7 +31,7 @@ after(async () => {
   await dropDatabase('schema');
 });
 
-test('nạp đủ 34 bảng của hệ thống quản lý nhà hàng', async () => {
+test('nạp đủ 36 bảng của hệ thống quản lý nhà hàng', async () => {
   const [rows] = await pool.query(
     `SELECT COUNT(*) AS total FROM information_schema.tables
      WHERE table_schema = ? AND table_type = 'BASE TABLE'`,
@@ -47,7 +47,7 @@ test('nạp đủ 34 bảng của hệ thống quản lý nhà hàng', async () 
   assert.equal(found.length, CORE_TABLES.length);
 });
 
-test('đủ 87 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
+test('đủ 89 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
   const [rows] = await pool.query(
     `SELECT COUNT(*) AS total FROM information_schema.table_constraints
      WHERE table_schema = ? AND constraint_type = 'FOREIGN KEY'`,
@@ -106,11 +106,11 @@ test('bảng customer không chứa cột login/password và tách biệt với 
   assert.ok(colNames.includes('address'));
 });
 
-test('bảng user có cột lương (salary) và bảng shift có hệ số ca (salary_multiplier)', async () => {
+test('bảng employee có cột lương (salary) và bảng shift có hệ số ca (salary_multiplier)', async () => {
   const [userCols] = await pool.query(
     `SELECT column_name AS col
      FROM information_schema.columns
-     WHERE table_schema = ? AND table_name = 'user'`,
+     WHERE table_schema = ? AND table_name = 'employee'`,
     [dbName],
   );
   const userColNames = userCols.map((c) => c.col ?? c.COL);
@@ -133,9 +133,9 @@ test('bảng user có cột lương (salary) và bảng shift có hệ số ca (
     [dbName],
   );
   const dcColNames = dcCols.map((c) => c.col ?? c.COL);
-  assert.ok(dcColNames.includes('total_payments'));
-  assert.ok(dcColNames.includes('total_refunds'));
-  assert.ok(dcColNames.includes('net_revenue'));
+  assert.ok(!dcColNames.includes('total_payments'));
+  assert.ok(!dcColNames.includes('total_refunds'));
+  assert.ok(!dcColNames.includes('net_revenue'));
   assert.ok(!dcColNames.includes('total_cash'));
   assert.ok(!dcColNames.includes('handover_cash'));
 });

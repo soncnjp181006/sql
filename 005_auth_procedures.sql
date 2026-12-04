@@ -62,12 +62,13 @@ BEGIN
   DECLARE v_user_id VARCHAR(512);
 
   SELECT u.id INTO v_user_id
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.login = p_login
     AND u.password = SHA2(p_password, 256)
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
+    AND (u.is_admin = 1 OR r.id IS NOT NULL)
   LIMIT 1;
 
   IF v_user_id IS NULL THEN
@@ -84,9 +85,10 @@ BEGIN
     u.user_shift,
     r.id AS role_id,
     r.name AS role_name,
-    r.permissions AS role_permissions
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role
+    r.permissions AS role_permissions,
+    u.is_admin
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role
   WHERE u.id = v_user_id;
 END$$
 
@@ -102,10 +104,9 @@ BEGIN
   DECLARE v_admin_count INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_admin_count
-  FROM `user`
-  WHERE user_role = 'role-admin'
-    AND employment_status = 'active'
-    AND deleted_at IS NULL;
+  FROM `admin` d
+  JOIN `account` a ON a.id = d.id
+  WHERE a.deleted_at IS NULL;
 
   IF v_admin_count > 0 THEN
     SIGNAL SQLSTATE '45000'
@@ -117,21 +118,11 @@ BEGIN
       SET MESSAGE_TEXT = 'Mật khẩu Admin không được để trống';
   END IF;
 
-  INSERT IGNORE INTO `user_role` (`id`, `name`, `description`, `permissions`)
-  VALUES (
-    'role-admin',
-    'Admin',
-    'Quản trị hệ thống, tạo và phân quyền tài khoản nhân viên, quản lý thực đơn',
-    JSON_ARRAY('*')
-  );
+  INSERT INTO `account` (`id`, `login`, `password`, `first_name`, `last_name`)
+  VALUES (p_user_id, p_login, SHA2(p_password, 256), p_first_name, p_last_name);
 
-  INSERT INTO `user` (
-    `id`, `employee_number`, `login`, `password`,
-    `first_name`, `last_name`, `user_role`, `employment_status`
-  ) VALUES (
-    p_user_id, 'ADMIN01', p_login, SHA2(p_password, 256),
-    p_first_name, p_last_name, 'role-admin', 'active'
-  );
+  INSERT INTO `admin` (`id`, `notes`)
+  VALUES (p_user_id, 'Tài khoản quản trị khởi tạo');
 END$$
 
 -- 3. Admin tạo tài khoản nhân viên
@@ -154,12 +145,12 @@ BEGIN
   DECLARE v_shift_exists INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_is_admin
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_admin_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
-    AND (u.user_role = 'role-admin' OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1);
+    AND (u.is_admin = 1 OR (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1));
 
   IF v_is_admin = 0 THEN
     SIGNAL SQLSTATE '45000'
@@ -191,14 +182,17 @@ BEGIN
       SET MESSAGE_TEXT = 'Mật khẩu nhân viên không được để trống';
   END IF;
 
-  INSERT INTO `user` (
-    `id`, `employee_number`, `login`, `password`,
-    `first_name`, `last_name`, `phone`, `email`,
-    `user_role`, `user_shift`, `created_by`, `hire_date`, `employment_status`
+  INSERT INTO `account` (
+    `id`, `login`, `password`, `first_name`, `last_name`, `phone`, `email`, `created_by`
   ) VALUES (
-    p_id, p_employee_number, p_login, SHA2(p_password, 256),
-    p_first_name, p_last_name, p_phone, p_email,
-    p_role_id, p_shift_id, p_admin_id, CURRENT_DATE(), 'active'
+    p_id, p_login, SHA2(p_password, 256),
+    p_first_name, p_last_name, p_phone, p_email, p_admin_id
+  );
+
+  INSERT INTO `employee` (
+    `id`, `employee_number`, `user_role`, `user_shift`, `hire_date`, `employment_status`
+  ) VALUES (
+    p_id, p_employee_number, p_role_id, p_shift_id, CURRENT_DATE(), 'active'
   );
 END$$
 
@@ -216,12 +210,12 @@ BEGIN
   DECLARE v_shift_exists INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_is_admin
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_admin_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
-    AND (u.user_role = 'role-admin' OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1);
+    AND (u.is_admin = 1 OR (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1));
 
   IF v_is_admin = 0 THEN
     SIGNAL SQLSTATE '45000'
@@ -229,8 +223,8 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_target_exists
-  FROM `user`
-  WHERE id = p_target_user_id AND deleted_at IS NULL;
+  FROM `v_actor`
+  WHERE id = p_target_user_id;
 
   IF v_target_exists = 0 THEN
     SIGNAL SQLSTATE '45000'
@@ -257,7 +251,7 @@ BEGIN
     END IF;
   END IF;
 
-  UPDATE `user`
+  UPDATE `employee`
   SET `user_role` = p_new_role_id,
       `user_shift` = p_new_shift_id
   WHERE id = p_target_user_id;
@@ -274,12 +268,12 @@ BEGIN
   DECLARE v_target_exists INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_is_admin
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_admin_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
-    AND (u.user_role = 'role-admin' OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1);
+    AND (u.is_admin = 1 OR (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1));
 
   IF v_is_admin = 0 THEN
     SIGNAL SQLSTATE '45000'
@@ -297,17 +291,17 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_target_exists
-  FROM `user`
-  WHERE id = p_target_user_id AND deleted_at IS NULL;
+  FROM `v_actor`
+  WHERE id = p_target_user_id;
 
   IF v_target_exists = 0 THEN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'Không tìm thấy tài khoản nhân viên';
   END IF;
 
-  UPDATE `user`
+  UPDATE `employee`
   SET `employment_status` = p_status
-  WHERE id = p_target_user_id AND deleted_at IS NULL;
+  WHERE id = p_target_user_id;
 END$$
 
 -- 6. Đổi mật khẩu
@@ -320,8 +314,8 @@ BEGIN
   DECLARE v_matched INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_matched
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_user_id
     AND u.password = SHA2(p_old_password, 256)
     AND u.employment_status = 'active'
@@ -337,7 +331,7 @@ BEGIN
       SET MESSAGE_TEXT = 'Mật khẩu mới không được để trống';
   END IF;
 
-  UPDATE `user`
+  UPDATE `account`
   SET `password` = SHA2(p_new_password, 256)
   WHERE id = p_user_id;
 END$$
@@ -356,13 +350,13 @@ BEGIN
   DECLARE v_exists INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_has_perm
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_actor_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
     AND (
-      COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('menu.manage')), 0) = 1
     );
 
@@ -411,13 +405,13 @@ BEGIN
   DECLARE v_effective_base DOUBLE DEFAULT 0;
 
   SELECT COUNT(*) INTO v_has_perm
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_actor_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
     AND (
-      COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('menu.manage')), 0) = 1
     );
 
@@ -526,8 +520,8 @@ BEGIN
   SET v_clock_in = COALESCE(p_clock_in_at, NOW(3));
 
   SELECT COUNT(*) INTO v_user_active
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_user_id AND u.employment_status = 'active' AND u.deleted_at IS NULL;
 
   IF v_user_active = 0 THEN
@@ -650,13 +644,13 @@ BEGIN
   DECLARE v_te_clock_out DATETIME(3);
 
   SELECT COUNT(*) INTO v_can_approve
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_approver_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
     AND (
-      COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('attendance.approve')), 0) = 1
     );
 
@@ -786,10 +780,10 @@ BEGIN
 
     IF p_created_by IS NOT NULL THEN
       SELECT COUNT(*) INTO v_creator_ok
-      FROM `user` u
-      JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+      FROM `v_actor` u
+      LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
       WHERE u.id = p_created_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-        AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+        AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
           OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.create')), 0) = 1);
       IF v_creator_ok = 0 THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên không có quyền tạo đơn';
@@ -797,13 +791,13 @@ BEGIN
     END IF;
   ELSE
     SELECT COUNT(*) INTO v_creator_ok
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    FROM `v_actor` u
+    LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
     WHERE u.id = p_created_by
       AND u.employment_status = 'active'
       AND u.deleted_at IS NULL
       AND (
-        COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+        (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
         OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.create')), 0) = 1
       );
 
@@ -817,7 +811,7 @@ BEGIN
 
   IF v_final_waiter IS NOT NULL THEN
     SELECT COUNT(*) INTO v_waiter_ok
-    FROM `user`
+    FROM `v_actor`
     WHERE id = v_final_waiter AND employment_status = 'active' AND deleted_at IS NULL;
     IF v_waiter_ok = 0 THEN
       SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên phụ trách đơn không hợp lệ';
@@ -909,13 +903,13 @@ BEGIN
 
   IF NOT (v_order_source = 'qr' AND p_actor_id IS NULL) THEN
     SELECT COUNT(*) INTO v_actor_ok
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    FROM `v_actor` u
+    LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
     WHERE u.id = p_actor_id
       AND u.employment_status = 'active'
       AND u.deleted_at IS NULL
       AND (
-        COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+        (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
         OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.create')), 0) = 1
       );
 
@@ -995,11 +989,11 @@ BEGIN
 
   IF p_new_status IN ('preparing', 'ready') THEN
     SELECT COUNT(*) INTO v_has_perm
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    FROM `v_actor` u
+    LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
     WHERE u.id = p_actor_id AND u.employment_status = 'active' AND u.deleted_at IS NULL
       AND (
-        COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+        (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
         OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('kitchen.prepare')), 0) = 1
       );
     IF v_has_perm = 0 THEN
@@ -1014,11 +1008,11 @@ BEGIN
     WHERE id = p_order_item_id;
   ELSEIF p_new_status = 'served' THEN
     SELECT COUNT(*) INTO v_has_perm
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    FROM `v_actor` u
+    LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
     WHERE u.id = p_actor_id AND u.employment_status = 'active' AND u.deleted_at IS NULL
       AND (
-        COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+        (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
         OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.serve')), 0) = 1
       );
     IF v_has_perm = 0 THEN
@@ -1070,10 +1064,10 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_voider_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_voided_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.void')), 0) = 1);
 
   IF v_voider_ok = 0 THEN
@@ -1081,10 +1075,10 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_approver_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_approved_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.void_approve')), 0) = 1);
 
   IF v_approver_ok = 0 THEN
@@ -1253,13 +1247,13 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_creator_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_created_by
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
     AND (
-      COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('payment.create')), 0) = 1
     );
 
@@ -1270,13 +1264,13 @@ BEGIN
 
   IF v_final_status = 'paid' OR p_received_by IS NOT NULL THEN
     SELECT COUNT(*) INTO v_receiver_ok
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    FROM `v_actor` u
+    LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
     WHERE u.id = p_received_by
       AND u.employment_status = 'active'
       AND u.deleted_at IS NULL
       AND (
-        COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+        (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
         OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('payment.receive')), 0) = 1
       );
 
@@ -1295,7 +1289,7 @@ BEGIN
 
     IF v_closed_conflict > 0 THEN
       SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Thời điểm thanh toán nằm trong ca đã chốt quỹ kết ca';
+        SET MESSAGE_TEXT = 'Thời điểm thanh toán nằm trong ca đã kết ca';
     END IF;
   END IF;
 
@@ -1394,10 +1388,10 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_receiver_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_received_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('payment.receive')), 0) = 1);
 
   IF v_receiver_ok = 0 THEN
@@ -1409,7 +1403,7 @@ BEGIN
   WHERE `status` = 'closed' AND v_final_paid_at >= `date_from` AND v_final_paid_at < `date_to`;
 
   IF v_closed_conflict > 0 THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Thời điểm thanh toán nằm trong ca đã chốt quỹ kết ca';
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Thời điểm thanh toán nằm trong ca đã kết ca';
   END IF;
 
   SELECT COALESCE(SUM(oi.quantity * oi.price), 0) INTO v_items_total
@@ -1492,10 +1486,10 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_creator_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_created_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.refund')), 0) = 1);
 
   IF v_creator_ok = 0 THEN
@@ -1503,10 +1497,10 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_approver_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_approved_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('order.refund_approve')), 0) = 1);
 
   IF v_approver_ok = 0 THEN
@@ -1545,7 +1539,7 @@ BEGIN
   FROM `day_closing`
   WHERE `status` = 'closed' AND v_created >= `date_from` AND v_created < `date_to`;
   IF v_closed_conflict > 0 THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Thời điểm hoàn tiền nằm trong ca đã chốt quỹ kết ca';
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Thời điểm hoàn tiền nằm trong ca đã kết ca';
   END IF;
 
   SELECT COALESCE(SUM(amount), 0) INTO v_paid_total FROM `order_payment` WHERE `order` = p_order_id AND `status` = 'paid';
@@ -1580,10 +1574,10 @@ BEGIN
   DECLARE v_total DOUBLE DEFAULT 0;
 
   SELECT COUNT(*) INTO v_actor_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_actor_id AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('inventory.purchase')), 0) = 1);
 
   IF v_actor_ok = 0 THEN
@@ -1591,10 +1585,10 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_approver_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_approver_id AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('inventory.approve')), 0) = 1);
 
   IF v_approver_ok = 0 THEN
@@ -1659,10 +1653,10 @@ BEGIN
   DECLARE v_shortage_cnt INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_actor_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_actor_id AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('inventory.issue')), 0) = 1);
 
   IF v_actor_ok = 0 THEN
@@ -1670,10 +1664,10 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_approver_ok
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_approver_id AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('inventory.approve')), 0) = 1);
 
   IF v_approver_ok = 0 THEN
@@ -1746,10 +1740,10 @@ BEGIN
   SET v_start_at = COALESCE(p_date_from, NOW(3));
 
   SELECT COUNT(*) INTO v_can_open
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_opened_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('day_closing.open')), 0) = 1);
 
   IF v_can_open = 0 THEN
@@ -1785,7 +1779,7 @@ BEGIN
   );
 END$$
 
--- 20. Kết ca cuối ngày (chỉ đối soát doanh thu, không còn quỹ tiền mặt)
+-- 20. Kết ca cuối ngày (chỉ đối soát doanh thu, không theo dõi tiền mặt)
 CREATE PROCEDURE `sp_close_day`(
   IN p_closing_id VARCHAR(512),
   IN p_shift_id VARCHAR(512),
@@ -1806,9 +1800,6 @@ BEGIN
   DECLARE v_sched_shift VARCHAR(512);
   DECLARE v_existing_status VARCHAR(32);
   DECLARE v_overlap_cnt INT DEFAULT 0;
-  DECLARE v_total_payments DOUBLE DEFAULT 0;
-  DECLARE v_total_refunds DOUBLE DEFAULT 0;
-  DECLARE v_net_revenue DOUBLE DEFAULT 0;
   DECLARE v_final_status VARCHAR(32);
 
   IF p_date_from IS NULL OR p_date_to IS NULL OR p_date_to <= p_date_from THEN
@@ -1817,13 +1808,13 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_can_close
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_closed_by
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
     AND (
-      COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('day_closing.close')), 0) = 1
     );
 
@@ -1834,8 +1825,8 @@ BEGIN
 
   IF p_opened_by IS NOT NULL THEN
     SELECT COUNT(*) INTO v_opener_ok
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    FROM `v_actor` u
+    LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
     WHERE u.id = p_opened_by AND u.employment_status = 'active' AND u.deleted_at IS NULL;
     IF v_opener_ok = 0 THEN
       SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên mở ca không hợp lệ hoặc đã ngừng hoạt động';
@@ -1860,15 +1851,15 @@ BEGIN
   END IF;
 
   IF p_approved_by IS NOT NULL THEN
-    SELECT COUNT(*), MAX(IF(u.user_role = 'role-admin', 1, 0))
+    SELECT COUNT(*), MAX(COALESCE(u.is_admin, 0))
     INTO v_can_approve, v_approver_is_admin
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    FROM `v_actor` u
+    LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
     WHERE u.id = p_approved_by
       AND u.employment_status = 'active'
       AND u.deleted_at IS NULL
       AND (
-        COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+        (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
         OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('day_closing.approve')), 0) = 1
       );
 
@@ -1905,20 +1896,6 @@ BEGIN
       SET MESSAGE_TEXT = 'Khoảng thời gian này bị chồng lấn với ca đang mở hoặc phiếu kết ca khác';
   END IF;
 
-  SELECT COALESCE(SUM(op.amount), 0) INTO v_total_payments
-  FROM `order_payment` op
-  WHERE op.status = 'paid'
-    AND op.day_closing IS NULL
-    AND op.paid_at >= p_date_from
-    AND op.paid_at < p_date_to;
-
-  SELECT COALESCE(SUM(rf.amount), 0) INTO v_total_refunds
-  FROM `order_refund` rf
-  WHERE rf.day_closing IS NULL
-    AND rf.created_at >= p_date_from
-    AND rf.created_at < p_date_to;
-
-  SET v_net_revenue = v_total_payments - v_total_refunds;
   SET v_final_status = IF(p_approved_by IS NULL, 'pending_approval', 'closed');
 
   IF v_existing_status = 'open' THEN
@@ -1930,9 +1907,6 @@ BEGIN
         `approved_by` = p_approved_by,
         `date_from` = COALESCE(p_date_from, `date_from`),
         `date_to` = p_date_to,
-        `total_payments` = v_total_payments,
-        `total_refunds` = v_total_refunds,
-        `net_revenue` = v_net_revenue,
         `status` = v_final_status,
         `notes` = COALESCE(p_notes, `notes`),
         `closed_at` = NOW(3)
@@ -1940,11 +1914,11 @@ BEGIN
   ELSE
     INSERT INTO `day_closing` (
       `id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`,
-      `date_from`, `date_to`, `total_payments`, `total_refunds`, `net_revenue`,
+      `date_from`, `date_to`,
       `status`, `notes`, `closed_at`
     ) VALUES (
       p_closing_id, p_shift_id, p_scheduled_shift_id, COALESCE(p_opened_by, p_closed_by), p_closed_by, p_approved_by,
-      p_date_from, p_date_to, v_total_payments, v_total_refunds, v_net_revenue,
+      p_date_from, p_date_to,
       v_final_status, p_notes, NOW(3)
     );
   END IF;
@@ -1977,16 +1951,12 @@ BEGIN
   DECLARE v_closed_by VARCHAR(512);
   DECLARE v_date_from DATETIME(3);
   DECLARE v_date_to DATETIME(3);
-  DECLARE v_total_payments DOUBLE DEFAULT 0;
-  DECLARE v_total_refunds DOUBLE DEFAULT 0;
-  DECLARE v_net_revenue DOUBLE DEFAULT 0;
-
-  SELECT COUNT(*), MAX(IF(u.user_role = 'role-admin', 1, 0))
+  SELECT COUNT(*), MAX(COALESCE(u.is_admin, 0))
   INTO v_can_approve, v_approver_is_admin
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_approved_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
-    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+    AND ((u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('day_closing.approve')), 0) = 1);
 
   IF v_can_approve = 0 THEN
@@ -2011,23 +1981,8 @@ BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên không được tự duyệt phiếu kết ca của chính mình';
   END IF;
 
-  SELECT COALESCE(SUM(op.amount), 0) INTO v_total_payments
-  FROM `order_payment` op
-  WHERE op.status = 'paid' AND op.day_closing IS NULL
-    AND op.paid_at >= v_date_from AND op.paid_at < v_date_to;
-
-  SELECT COALESCE(SUM(rf.amount), 0) INTO v_total_refunds
-  FROM `order_refund` rf
-  WHERE rf.day_closing IS NULL
-    AND rf.created_at >= v_date_from AND rf.created_at < v_date_to;
-
-  SET v_net_revenue = v_total_payments - v_total_refunds;
-
   UPDATE `day_closing`
   SET `approved_by` = p_approved_by,
-      `total_payments` = v_total_payments,
-      `total_refunds` = v_total_refunds,
-      `net_revenue` = v_net_revenue,
       `status` = 'closed'
   WHERE id = p_closing_id;
 
@@ -2053,12 +2008,12 @@ BEGIN
   DECLARE v_target_exists INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_is_admin
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_admin_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
-    AND (u.user_role = 'role-admin' OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1);
+    AND (u.is_admin = 1 OR (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1));
 
   IF v_is_admin = 0 THEN
     SIGNAL SQLSTATE '45000'
@@ -2066,8 +2021,8 @@ BEGIN
   END IF;
 
   SELECT COUNT(*) INTO v_target_exists
-  FROM `user`
-  WHERE id = p_target_user_id AND deleted_at IS NULL;
+  FROM `v_actor`
+  WHERE id = p_target_user_id;
 
   IF v_target_exists = 0 THEN
     SIGNAL SQLSTATE '45000'
@@ -2079,7 +2034,7 @@ BEGIN
       SET MESSAGE_TEXT = 'Lương phải lớn hơn hoặc bằng 0';
   END IF;
 
-  UPDATE `user`
+  UPDATE `employee`
   SET `salary` = p_salary
   WHERE id = p_target_user_id;
 END$$
@@ -2097,13 +2052,13 @@ BEGIN
   DECLARE v_has_perm INT DEFAULT 0;
 
   SELECT COUNT(*) INTO v_has_perm
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   WHERE u.id = p_actor_id
     AND u.employment_status = 'active'
     AND u.deleted_at IS NULL
     AND (
-      COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
       OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('attendance.approve')), 0) = 1
     );
 
@@ -2139,8 +2094,8 @@ BEGIN
       ),
       0
     ) AS tong_luong
-  FROM `user` u
-  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
   LEFT JOIN `time_entry` te
     ON te.`user` = u.id
     AND te.clock_in BETWEEN p_date_from AND p_date_to

@@ -28,14 +28,14 @@ after(async () => {
   await dropDatabase('seed_queries');
 });
 
-test('toàn bộ 34 bảng đều có dữ liệu mẫu hợp lệ', async () => {
+test('toàn bộ 36 bảng đều có dữ liệu mẫu hợp lệ', async () => {
   const [tables] = await pool.query(
     `SELECT table_name AS table_name FROM information_schema.tables
      WHERE table_schema = ? AND table_type = 'BASE TABLE'
      ORDER BY table_name`,
     [dbName],
   );
-  assert.equal(tables.length, 34);
+  assert.equal(tables.length, 36);
 
   for (const row of tables) {
     const tableName = row.table_name ?? row.TABLE_NAME;
@@ -214,29 +214,14 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
 
   const [q19] = await pool.query(queries[18]);
   assert.equal(q19.length, 1);
-  assert.equal(Number(q19[0].tong_thanh_toan_ghi_nhan), 483000);
-  assert.equal(Number(q19[0].tong_thanh_toan_thuc_te), 483000);
-  assert.equal(Number(q19[0].tong_hoan_ghi_nhan), 55000);
-  assert.equal(Number(q19[0].tong_hoan_thuc_te), 55000);
-  assert.equal(Number(q19[0].doanh_thu_thuan_ghi_nhan), 428000);
-  assert.equal(Number(q19[0].doanh_thu_thuan_thuc_te), 428000);
-  assert.equal(Number(q19[0].chenh_lech_doanh_thu_thuan), 0);
-  assert.equal(Number(q19[0].so_giao_dich_da_chot), 4);
-  assert.equal(Number(q19[0].so_phieu_hoan_da_chot), 1);
-
-  // Q19 phải phát hiện lệch khi giao dịch thực tế thay đổi
-  try {
-    await pool.query("UPDATE `order_payment` SET amount = amount - 10000 WHERE id = 'pay-01'");
-    const [q19b] = await pool.query(queries[18]);
-    assert.equal(Number(q19b[0].chenh_lech_thanh_toan), 10000);
-    assert.equal(Number(q19b[0].chenh_lech_doanh_thu_thuan), 10000);
-    assert.equal(Number(q19b[0].doanh_thu_thuan_thuc_te), 418000);
-  } finally {
-    await pool.query("UPDATE `order_payment` SET amount = amount + 10000 WHERE id = 'pay-01'");
-  }
+  assert.equal(q19[0].trang_thai_ket_ca, 'closed');
+  assert.equal(q19[0].nguoi_mo_ca, 'Trần Thu Hà');
+  assert.equal(q19[0].nguoi_ket_ca, 'Trần Thu Hà');
+  assert.equal(q19[0].nguoi_duyet_ca, 'Nguyễn Minh Quân');
+  assert.equal(q19[0].ghi_chu, 'Kết ca sáng 03/12/2026');
 
   const [q20] = await pool.query(queries[19]);
-  assert.equal(q20.length, 6);
+  assert.equal(q20.length, 5);
   const byEmp = Object.fromEntries(q20.map((r) => [r.ma_nv, r]));
   assert.equal(Number(byEmp['NV002'].luong_gio), 40000);
   assert.equal(Number(byEmp['NV002'].tong_luong), 324667);
@@ -347,17 +332,16 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   }
 
   const [q28] = await pool.query(queries[27]);
-  assert.equal(q28.length, 4);
+  assert.equal(q28.length, 3);
   for (const row of q28) {
     assert.equal(row.trang_thai, 'HOP_LE', `Bất thường tại ${row.hang_muc_kiem_tra}`);
   }
 
   // Q29–Q39: ma trận role, hồ sơ theo role và phủ field
   const [q29] = await pool.query(queries[28]);
-  assert.equal(q29.length, 5);
+  assert.equal(q29.length, 4);
   const roleMgr = q29.find((r) => r.vai_tro === 'Quản lý');
   assert.equal(Number(roleMgr.so_quyen), 18);
-  assert.equal(Number(q29.find((r) => r.vai_tro === 'Admin').so_quyen), 1);
   assert.ok(q29.every((r) => Number(r.so_tai_khoan) > 0));
   assert.equal(q29[0].vai_tro, 'Quản lý');
 
@@ -413,14 +397,14 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   assert.ok(q37.every((r) => r.nha_cung_cap));
 
   const [q38] = await pool.query(queries[37]);
-  assert.equal(q38.length, 34);
-  assert.equal(new Set(q38.map((r) => r.bang)).size, 34);
+  assert.equal(q38.length, 36);
+  assert.equal(new Set(q38.map((r) => r.bang)).size, 36);
   assert.ok(q38.every((r) => Number(r.so_dong) > 0 && r.tao_som_nhat));
 
   const [q39] = await pool.query(queries[38]);
-  assert.equal(new Set(q39.map((r) => r.bang)).size, 34);
+  assert.equal(new Set(q39.map((r) => r.bang)).size, 36);
   assert.ok(q39.length > 300);
-  assert.ok(q39.some((r) => r.field === 'password' && r.bang === 'user'));
+  assert.ok(q39.some((r) => r.field === 'password' && r.bang === 'account'));
 });
 
 test('khớp tổng tiền phiếu nhập, tổng thanh toán hóa đơn và cân đối tồn kho nhập - xuất', async () => {
