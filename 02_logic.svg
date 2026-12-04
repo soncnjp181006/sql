@@ -3,94 +3,94 @@
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker></defs>
   <rect x="0" y="0" width="4000" height="5656" fill="#ffffff"/>
   <g id="header"><text x="2000" y="58" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#0F172A">LƯỢC ĐỒ LOGIC / QUAN HỆ — HỆ THỐNG QUẢN LÝ NHÀ HÀNG (34 QUAN HỆ • 356 FIELD • 87 FK → PK)</text></g>
-  <g id="edges"><path d="M 1063.0 825 L 1063.0 835.0 L 160.0 835.0 L 160.0 143.0 L 333.0 143.0 L 333.0 165" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 1137.8 825 L 1137.8 839.5 L 154.5 839.5 L 154.5 458.0 L 333.0 458.0 L 333.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 1215.8 825 L 1215.8 844.0 L 165.5 844.0 L 165.5 773.0 L 333.0 773.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 379.0 1140 L 379.0 1150.0 L 149.0 1150.0 L 149.0 768.5 L 329.8 768.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 425.0 1140 L 425.0 1154.5 L 171.0 1154.5 L 171.0 453.5 L 329.8 453.5 L 333.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 487.0 1140 L 487.0 1159.0 L 143.5 1159.0 L 143.5 764.0 L 336.2 764.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 379.0 1455 L 379.0 1465.0 L 176.5 1465.0 L 176.5 759.5 L 326.6 759.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 457.0 1455 L 457.0 1469.5 L 160.0 1469.5 L 160.0 1088.0 L 333.0 1088.0 L 333.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 1060.6 1455 L 1060.6 1474.0 L 138.0 1474.0 L 138.0 755.0 L 339.4 755.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 379.0 2400 L 379.0 2410.0 L 160.0 2410.0 L 160.0 2033.0 L 333.0 2033.0 L 333.0 2055" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 457.0 2400 L 457.0 2414.5 L 182.0 2414.5 L 182.0 750.5 L 323.4 750.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2328.2 195 L 2328.2 205.0 L 3840.0 205.0 L 3840.0 143.0 L 2233.0 143.0 L 2233.0 165" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2393.4 195 L 2393.4 209.5 L 2000.0 209.5 L 2000.0 746.0 L 342.6 746.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2471.4 195 L 2471.4 214.0 L 1994.5 214.0 L 1994.5 741.5 L 320.2 741.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2387.0 825 L 2387.0 835.0 L 3834.5 835.0 L 3834.5 138.5 L 2229.8 138.5 L 2233.0 165" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2449.0 825 L 2449.0 839.5 L 3840.0 839.5 L 3840.0 458.0 L 2233.0 458.0 L 2233.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2517.4 825 L 2517.4 844.0 L 2005.5 844.0 L 2005.5 737.0 L 345.8 737.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2595.4 825 L 2595.4 848.5 L 1989.0 848.5 L 1989.0 732.5 L 317.0 732.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2341.0 1140 L 2341.0 1150.0 L 2011.0 1150.0 L 2011.0 728.0 L 349.0 728.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2419.0 1140 L 2419.0 1154.5 L 1983.5 1154.5 L 1983.5 723.5 L 313.8 723.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2279.0 1455 L 2279.0 1465.0 L 3840.0 1465.0 L 3840.0 1088.0 L 2233.0 1088.0 L 2233.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2337.8 1455 L 2337.8 1469.5 L 3845.5 1469.5 L 3845.5 773.0 L 2233.0 773.0 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2511.0 1455 L 2511.0 1474.0 L 2016.5 1474.0 L 2016.5 719.0 L 352.2 719.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2589.0 1455 L 2589.0 1478.5 L 1978.0 1478.5 L 1978.0 714.5 L 310.6 714.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2562.2 1770 L 2562.2 1780.0 L 2022.0 1780.0 L 2022.0 710.0 L 355.4 710.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2640.2 1770 L 2640.2 1784.5 L 1972.5 1784.5 L 1972.5 705.5 L 307.4 705.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2307.8 2085 L 2307.8 2095.0 L 3840.0 2095.0 L 3840.0 1718.0 L 2233.0 1718.0 L 2233.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2490.6 2085 L 2490.6 2099.5 L 2027.5 2099.5 L 2027.5 701.0 L 358.6 701.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2568.6 2085 L 2568.6 2104.0 L 1967.0 2104.0 L 1967.0 696.5 L 304.2 696.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2291.8 2400 L 2291.8 2410.0 L 3829.0 2410.0 L 3829.0 768.5 L 2229.8 768.5 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2379.4 2400 L 2379.4 2414.5 L 3834.5 2414.5 L 3834.5 1713.5 L 2229.8 1713.5 L 2233.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2619.8 2400 L 2619.8 2419.0 L 2033.0 2419.0 L 2033.0 692.0 L 361.8 692.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2291.8 2715 L 2291.8 2725.0 L 3851.0 2725.0 L 3851.0 764.0 L 2236.2 764.0 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2350.6 2715 L 2350.6 2729.5 L 3840.0 2729.5 L 3840.0 3923.0 L 2233.0 3923.0 L 2233.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2477.8 2715 L 2477.8 2734.0 L 1961.5 2734.0 L 1961.5 687.5 L 301.0 687.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2555.8 2715 L 2555.8 2738.5 L 2038.5 2738.5 L 2038.5 683.0 L 365.0 683.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 429.8 4290 L 429.8 4300.0 L 154.5 4300.0 L 154.5 2348.0 L 333.0 2348.0 L 333.0 2370" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 476.3 4290 L 476.3 4304.5 L 160.0 4304.5 L 160.0 2663.0 L 333.0 2663.0 L 333.0 2685" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 546.7 4290 L 546.7 4309.0 L 165.5 4309.0 L 165.5 1083.5 L 329.8 1083.5 L 333.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 612.4 4290 L 612.4 4313.5 L 149.0 4313.5 L 149.0 2978.0 L 333.0 2978.0 L 333.0 3000" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 656.5 4290 L 656.5 4318.0 L 132.5 4318.0 L 132.5 678.5 L 297.8 678.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 705.3 4290 L 705.3 4322.5 L 187.5 4322.5 L 187.5 674.0 L 368.2 674.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 756.6 4290 L 756.6 4327.0 L 127.0 4327.0 L 127.0 669.5 L 294.6 669.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 379.0 4605 L 379.0 4615.0 L 171.0 4615.0 L 171.0 4238.0 L 327.2 4238.0 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 425.0 4605 L 425.0 4615.0 L 2000.0 4615.0 L 2000.0 759.5 L 2226.6 759.5 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 471.0 4605 L 471.0 4619.5 L 1994.5 4619.5 L 1994.5 1083.5 L 2229.8 1083.5 L 2233.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 523.4 4605 L 523.4 4624.0 L 1956.0 4624.0 L 1956.0 453.5 L 2229.8 453.5 L 2233.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 871.8 4605 L 871.8 4628.5 L 193.0 4628.5 L 193.0 665.0 L 371.4 665.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 953.0 4605 L 953.0 4633.0 L 121.5 4633.0 L 121.5 660.5 L 291.4 660.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 1031.0 4605 L 1031.0 4637.5 L 198.5 4637.5 L 198.5 656.0 L 374.6 656.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 395.0 4920 L 395.0 4930.0 L 160.0 4930.0 L 160.0 4553.0 L 333.0 4553.0 L 333.0 4575" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 466.6 4920 L 466.6 4930.0 L 2005.5 4930.0 L 2005.5 2033.0 L 2233.0 2033.0 L 2233.0 2055" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 379.0 3975 L 379.0 3985.0 L 171.0 3985.0 L 171.0 4233.5 L 324.0 4233.5 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 447.4 3975 L 447.4 3989.5 L 143.5 3989.5 L 143.5 5183.0 L 333.0 5183.0 L 333.0 5205" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 535.0 3975 L 535.0 3994.0 L 176.5 3994.0 L 176.5 1718.0 L 331.0 1718.0 L 331.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 609.8 3975 L 609.8 3998.5 L 138.0 3998.5 L 138.0 2973.5 L 329.8 2973.5 L 333.0 3000" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 681.4 3975 L 681.4 4003.0 L 116.0 4003.0 L 116.0 651.5 L 288.2 651.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 762.6 3975 L 762.6 4007.5 L 204.0 4007.5 L 204.0 647.0 L 377.8 647.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 379.0 3345 L 379.0 3355.0 L 182.0 3355.0 L 182.0 4229.0 L 330.4 4229.0 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 441.0 3345 L 441.0 3359.5 L 110.5 3359.5 L 110.5 4548.5 L 329.8 4548.5 L 333.0 4575" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 633.4 3345 L 633.4 3364.0 L 209.5 3364.0 L 209.5 642.5 L 285.0 642.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 711.4 3345 L 711.4 3368.5 L 105.0 3368.5 L 105.0 638.0 L 381.0 638.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 379.0 3660 L 379.0 3670.0 L 209.5 3670.0 L 209.5 4224.5 L 320.8 4224.5 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 441.0 3660 L 441.0 3674.5 L 105.0 3674.5 L 105.0 4544.0 L 336.2 4544.0 L 333.0 4575" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 528.6 3660 L 528.6 3679.0 L 171.0 3679.0 L 171.0 3923.0 L 333.0 3923.0 L 333.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 622.6 3660 L 622.6 3683.5 L 215.0 3683.5 L 215.0 5178.5 L 329.8 5178.5 L 333.0 5205" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 710.2 3660 L 710.2 3688.0 L 143.5 3688.0 L 143.5 1713.5 L 327.8 1713.5 L 331.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 896.2 3660 L 896.2 3692.5 L 99.5 3692.5 L 99.5 633.5 L 281.8 633.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 977.4 3660 L 977.4 3697.0 L 220.5 3697.0 L 220.5 629.0 L 384.2 629.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2380.6 3975 L 2380.6 3985.0 L 3834.5 3985.0 L 3834.5 2978.0 L 2233.0 2978.0 L 2233.0 3000" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2436.2 3975 L 2436.2 3989.5 L 3845.5 3989.5 L 3845.5 3293.0 L 2233.0 3293.0 L 2233.0 3315" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2392.2 4290 L 2392.2 4300.0 L 3829.0 4300.0 L 3829.0 3608.0 L 2233.0 3608.0 L 2233.0 3630" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2463.8 4290 L 2463.8 4304.5 L 2044.0 4304.5 L 2044.0 624.5 L 278.6 624.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2545.0 4290 L 2545.0 4309.0 L 1950.5 4309.0 L 1950.5 620.0 L 387.4 620.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2288.6 4605 L 2288.6 4615.0 L 3840.0 4615.0 L 3840.0 4238.0 L 2233.0 4238.0 L 2233.0 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2344.2 4605 L 2344.2 4619.5 L 3851.0 4619.5 L 3851.0 3918.5 L 2229.8 3918.5 L 2233.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2454.2 4920 L 2454.2 4930.0 L 3823.5 4930.0 L 3823.5 449.0 L 2236.2 449.0 L 2233.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2506.6 4920 L 2506.6 4934.5 L 1989.0 4934.5 L 1989.0 4220.0 L 333.6 4220.0 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2568.6 4920 L 2568.6 4939.0 L 2049.5 4939.0 L 2049.5 615.5 L 275.4 615.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2649.8 4920 L 2649.8 4943.5 L 1945.0 4943.5 L 1945.0 611.0 L 390.6 611.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2279.0 5235 L 2279.0 5245.0 L 3840.0 5245.0 L 3840.0 4868.0 L 2233.0 4868.0 L 2233.0 4890" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 2325.0 5235 L 2325.0 5249.5 L 3856.5 5249.5 L 3856.5 3914.0 L 2236.2 3914.0 L 2233.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 372.9 1770 L 372.9 1780.0 L 110.5 1780.0 L 110.5 449.0 L 336.2 449.0 L 333.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 444.0 1770 L 444.0 1784.5 L 154.5 1784.5 L 154.5 1079.0 L 336.2 1079.0 L 333.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 526.7 1770 L 526.7 1789.0 L 215.0 1789.0 L 215.0 606.5 L 272.2 606.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 592.0 1770 L 592.0 1793.5 L 94.0 1793.5 L 94.0 602.0 L 393.8 602.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
-<path d="M 663.0 1770 L 663.0 1798.0 L 226.0 1798.0 L 226.0 597.5 L 269.0 597.5 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/></g>
-  <g id="strips"><text x="310" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">USER_ROLE (7)</text>
+  <g id="edges"><path d="M 1063.0 825 L 1063.0 835.0 L 160.0 835.0 L 160.0 149.0 L 315.0 149.0 L 333.0 165" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 1137.8 825 L 1137.8 839.2 L 154.5 839.2 L 154.5 464.0 L 315.0 464.0 L 333.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 1215.8 825 L 1215.8 843.4 L 165.5 843.4 L 165.5 779.0 L 315.0 779.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 379.0 1140 L 379.0 1150.0 L 149.0 1150.0 L 149.0 775.6 L 315.0 775.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 425.0 1140 L 425.0 1154.2 L 171.0 1154.2 L 171.0 460.6 L 315.0 460.6 L 333.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 487.0 1140 L 487.0 1158.4 L 143.5 1158.4 L 143.5 772.2 L 315.0 772.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 379.0 1455 L 379.0 1465.0 L 176.5 1465.0 L 176.5 768.8 L 315.0 768.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 457.0 1455 L 457.0 1469.2 L 160.0 1469.2 L 160.0 1094.0 L 315.0 1094.0 L 333.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 1060.6 1455 L 1060.6 1473.4 L 138.0 1473.4 L 138.0 765.4 L 315.0 765.4 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 379.0 2400 L 379.0 2410.0 L 160.0 2410.0 L 160.0 2039.0 L 315.0 2039.0 L 333.0 2055" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 457.0 2400 L 457.0 2414.2 L 182.0 2414.2 L 182.0 762.0 L 315.0 762.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2328.2 195 L 2328.2 205.0 L 3840.0 205.0 L 3840.0 149.0 L 2251.0 149.0 L 2233.0 165" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2393.4 195 L 2393.4 209.2 L 2000.0 209.2 L 2000.0 779.0 L 351.0 779.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2471.4 195 L 2471.4 213.4 L 1994.5 213.4 L 1994.5 775.6 L 351.0 775.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2387.0 825 L 2387.0 835.0 L 3834.5 835.0 L 3834.5 145.6 L 2251.0 145.6 L 2233.0 165" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2449.0 825 L 2449.0 839.2 L 3840.0 839.2 L 3840.0 464.0 L 2251.0 464.0 L 2233.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2517.4 825 L 2517.4 843.4 L 2005.5 843.4 L 2005.5 772.2 L 351.0 772.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2595.4 825 L 2595.4 847.6 L 1989.0 847.6 L 1989.0 768.8 L 351.0 768.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2341.0 1140 L 2341.0 1150.0 L 2011.0 1150.0 L 2011.0 765.4 L 351.0 765.4 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2419.0 1140 L 2419.0 1154.2 L 1983.5 1154.2 L 1983.5 762.0 L 351.0 762.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2279.0 1455 L 2279.0 1465.0 L 3840.0 1465.0 L 3840.0 1094.0 L 2251.0 1094.0 L 2233.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2337.8 1455 L 2337.8 1469.2 L 3845.5 1469.2 L 3845.5 779.0 L 2251.0 779.0 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2511.0 1455 L 2511.0 1473.4 L 2016.5 1473.4 L 2016.5 758.6 L 351.0 758.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2589.0 1455 L 2589.0 1477.6 L 1978.0 1477.6 L 1978.0 755.2 L 351.0 755.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2562.2 1770 L 2562.2 1780.0 L 2022.0 1780.0 L 2022.0 751.8 L 351.0 751.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2640.2 1770 L 2640.2 1784.2 L 1972.5 1784.2 L 1972.5 748.4 L 351.0 748.4 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2307.8 2085 L 2307.8 2095.0 L 3840.0 2095.0 L 3840.0 1724.0 L 2251.0 1724.0 L 2233.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2490.6 2085 L 2490.6 2099.2 L 2027.5 2099.2 L 2027.5 745.0 L 351.0 745.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2568.6 2085 L 2568.6 2103.4 L 1967.0 2103.4 L 1967.0 741.6 L 351.0 741.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2291.8 2400 L 2291.8 2410.0 L 3829.0 2410.0 L 3829.0 775.6 L 2251.0 775.6 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2379.4 2400 L 2379.4 2414.2 L 3834.5 2414.2 L 3834.5 1720.6 L 2251.0 1720.6 L 2233.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2619.8 2400 L 2619.8 2418.4 L 2033.0 2418.4 L 2033.0 738.2 L 351.0 738.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2291.8 2715 L 2291.8 2725.0 L 3851.0 2725.0 L 3851.0 772.2 L 2251.0 772.2 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2350.6 2715 L 2350.6 2729.2 L 3840.0 2729.2 L 3840.0 3929.0 L 2251.0 3929.0 L 2233.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2477.8 2715 L 2477.8 2733.4 L 1961.5 2733.4 L 1961.5 734.8 L 351.0 734.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2555.8 2715 L 2555.8 2737.6 L 2038.5 2737.6 L 2038.5 731.4 L 351.0 731.4 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 429.8 4290 L 429.8 4300.0 L 154.5 4300.0 L 154.5 2354.0 L 315.0 2354.0 L 333.0 2370" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 476.3 4290 L 476.3 4304.2 L 160.0 4304.2 L 160.0 2669.0 L 315.0 2669.0 L 333.0 2685" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 546.7 4290 L 546.7 4308.4 L 165.5 4308.4 L 165.5 1090.6 L 315.0 1090.6 L 333.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 612.4 4290 L 612.4 4312.6 L 149.0 4312.6 L 149.0 2984.0 L 315.0 2984.0 L 333.0 3000" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 656.5 4290 L 656.5 4316.8 L 132.5 4316.8 L 132.5 758.6 L 315.0 758.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 705.3 4290 L 705.3 4321.0 L 187.5 4321.0 L 187.5 755.2 L 315.0 755.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 756.6 4290 L 756.6 4325.2 L 127.0 4325.2 L 127.0 751.8 L 315.0 751.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 379.0 4605 L 379.0 4615.0 L 171.0 4615.0 L 171.0 4244.0 L 309.2 4244.0 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 425.0 4605 L 425.0 4615.0 L 1956.0 4615.0 L 1956.0 728.0 L 2215.0 728.0 L 2233.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 471.0 4605 L 471.0 4619.2 L 2000.0 4619.2 L 2000.0 1094.0 L 2215.0 1094.0 L 2233.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 523.4 4605 L 523.4 4623.4 L 2044.0 4623.4 L 2044.0 464.0 L 2215.0 464.0 L 2233.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 871.8 4605 L 871.8 4627.6 L 193.0 4627.6 L 193.0 748.4 L 315.0 748.4 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 953.0 4605 L 953.0 4631.8 L 121.5 4631.8 L 121.5 745.0 L 315.0 745.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 1031.0 4605 L 1031.0 4636.0 L 198.5 4636.0 L 198.5 741.6 L 315.0 741.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 395.0 4920 L 395.0 4930.0 L 160.0 4930.0 L 160.0 4559.0 L 315.0 4559.0 L 333.0 4575" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 466.6 4920 L 466.6 4930.0 L 1994.5 4930.0 L 1994.5 2039.0 L 2215.0 2039.0 L 2233.0 2055" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 379.0 3975 L 379.0 3985.0 L 143.5 3985.0 L 143.5 4240.6 L 309.2 4240.6 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 447.4 3975 L 447.4 3989.2 L 176.5 3989.2 L 176.5 5189.0 L 315.0 5189.0 L 333.0 5205" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 535.0 3975 L 535.0 3993.4 L 171.0 3993.4 L 171.0 1724.0 L 313.0 1724.0 L 331.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 609.8 3975 L 609.8 3997.6 L 138.0 3997.6 L 138.0 2980.6 L 315.0 2980.6 L 333.0 3000" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 681.4 3975 L 681.4 4001.8 L 116.0 4001.8 L 116.0 738.2 L 315.0 738.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 762.6 3975 L 762.6 4006.0 L 204.0 4006.0 L 204.0 734.8 L 315.0 734.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 379.0 3345 L 379.0 3355.0 L 182.0 3355.0 L 182.0 4237.2 L 309.2 4237.2 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 441.0 3345 L 441.0 3359.2 L 110.5 3359.2 L 110.5 4555.6 L 315.0 4555.6 L 333.0 4575" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 633.4 3345 L 633.4 3363.4 L 209.5 3363.4 L 209.5 731.4 L 315.0 731.4 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 711.4 3345 L 711.4 3367.6 L 105.0 3367.6 L 105.0 728.0 L 315.0 728.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 379.0 3660 L 379.0 3670.0 L 209.5 3670.0 L 209.5 4233.8 L 309.2 4233.8 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 441.0 3660 L 441.0 3674.2 L 105.0 3674.2 L 105.0 4552.2 L 315.0 4552.2 L 333.0 4575" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 528.6 3660 L 528.6 3678.4 L 215.0 3678.4 L 215.0 3929.0 L 315.0 3929.0 L 333.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 622.6 3660 L 622.6 3682.6 L 99.5 3682.6 L 99.5 5185.6 L 315.0 5185.6 L 333.0 5205" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 710.2 3660 L 710.2 3686.8 L 143.5 3686.8 L 143.5 1720.6 L 313.0 1720.6 L 331.0 1740" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 896.2 3660 L 896.2 3691.0 L 220.5 3691.0 L 220.5 724.6 L 315.0 724.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 977.4 3660 L 977.4 3695.2 L 94.0 3695.2 L 94.0 721.2 L 315.0 721.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2380.6 3975 L 2380.6 3985.0 L 3834.5 3985.0 L 3834.5 2984.0 L 2251.0 2984.0 L 2233.0 3000" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2436.2 3975 L 2436.2 3989.2 L 3845.5 3989.2 L 3845.5 3299.0 L 2251.0 3299.0 L 2233.0 3315" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2392.2 4290 L 2392.2 4300.0 L 3829.0 4300.0 L 3829.0 3614.0 L 2251.0 3614.0 L 2233.0 3630" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2463.8 4290 L 2463.8 4304.2 L 1950.5 4304.2 L 1950.5 728.0 L 351.0 728.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2545.0 4290 L 2545.0 4308.4 L 2049.5 4308.4 L 2049.5 724.6 L 351.0 724.6 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2288.6 4605 L 2288.6 4615.0 L 3840.0 4615.0 L 3840.0 4244.0 L 2251.0 4244.0 L 2233.0 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2344.2 4605 L 2344.2 4619.2 L 3851.0 4619.2 L 3851.0 3925.6 L 2251.0 3925.6 L 2233.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2454.2 4920 L 2454.2 4930.0 L 3823.5 4930.0 L 3823.5 460.6 L 2251.0 460.6 L 2233.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2506.6 4920 L 2506.6 4934.2 L 2005.5 4934.2 L 2005.5 4244.0 L 345.2 4244.0 L 327.2 4260" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2568.6 4920 L 2568.6 4938.4 L 1945.0 4938.4 L 1945.0 721.2 L 351.0 721.2 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2649.8 4920 L 2649.8 4942.6 L 2055.0 4942.6 L 2055.0 717.8 L 351.0 717.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2279.0 5235 L 2279.0 5245.0 L 3840.0 5245.0 L 3840.0 4874.0 L 2251.0 4874.0 L 2233.0 4890" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2325.0 5235 L 2325.0 5249.2 L 3856.5 5249.2 L 3856.5 3922.2 L 2251.0 3922.2 L 2233.0 3945" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 372.9 1770 L 372.9 1780.0 L 110.5 1780.0 L 110.5 457.2 L 315.0 457.2 L 333.0 480" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 444.0 1770 L 444.0 1784.2 L 154.5 1784.2 L 154.5 1087.2 L 315.0 1087.2 L 333.0 1110" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 526.7 1770 L 526.7 1788.4 L 215.0 1788.4 L 215.0 717.8 L 315.0 717.8 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 592.0 1770 L 592.0 1792.6 L 99.5 1792.6 L 99.5 714.4 L 315.0 714.4 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 663.0 1770 L 663.0 1796.8 L 226.0 1796.8 L 226.0 711.0 L 315.0 711.0 L 333.0 795" fill="none" stroke="#334155" stroke-width="1.05" stroke-opacity="0.72" marker-end="url(#arrow)"/></g>
+  <g id="strips"><text x="310" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">USER_ROLE (7)</text>
 <rect x="310.0" y="165" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="184" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="188" x2="350.0" y2="188" stroke="#111827" stroke-width="1.35"/>
@@ -106,7 +106,7 @@
 <text x="700.6" y="184" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="752.4" y="165" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="804.2" y="184" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">SHIFT (8)</text>
+<text x="310" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">SHIFT (8)</text>
 <rect x="310.0" y="480" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="503" x2="350.0" y2="503" stroke="#111827" stroke-width="1.35"/>
@@ -124,7 +124,7 @@
 <text x="772.2" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="824.0" y="480" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="875.8" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">USER (19)</text>
+<text x="310" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">USER (19)</text>
 <rect x="310.0" y="795" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="818" x2="350.0" y2="818" stroke="#111827" stroke-width="1.35"/>
@@ -167,7 +167,7 @@
 <text x="1579.0" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1630.8" y="795" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1682.6" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">SCHEDULED_SHIFT (11)</text>
+<text x="310" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">SCHEDULED_SHIFT (11)</text>
 <rect x="310.0" y="1110" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="1129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="1133" x2="350.0" y2="1133" stroke="#111827" stroke-width="1.35"/>
@@ -194,7 +194,7 @@
 <text x="865.4" y="1129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="917.2" y="1110" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="969.0" y="1129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="1415" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">TIME_ENTRY (13)</text>
+<text x="310" y="1415" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">TIME_ENTRY (13)</text>
 <rect x="310.0" y="1425" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="1448" x2="350.0" y2="1448" stroke="#111827" stroke-width="1.35"/>
@@ -225,7 +225,7 @@
 <text x="1200.6" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1252.4" y="1425" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1304.2" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="1730" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">DAY_CLOSING (20)</text>
+<text x="310" y="1730" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">DAY_CLOSING (20)</text>
 <rect x="310.0" y="1740" width="41.9" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="331.0" y="1759" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="1763" x2="345.9" y2="1763" stroke="#111827" stroke-width="1.35"/>
@@ -272,7 +272,7 @@
 <text x="1648.4" y="1759" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1695.6" y="1740" width="94.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1742.8" y="1759" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="2045" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">FLOOR (6)</text>
+<text x="310" y="2045" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">FLOOR (6)</text>
 <rect x="310.0" y="2055" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="2074" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="2078" x2="350.0" y2="2078" stroke="#111827" stroke-width="1.35"/>
@@ -286,7 +286,7 @@
 <text x="597.0" y="2074" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="648.8" y="2055" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="700.6" y="2074" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="2360" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">FLOOR_TABLE (12)</text>
+<text x="310" y="2360" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">FLOOR_TABLE (12)</text>
 <rect x="310.0" y="2370" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="2389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="2393" x2="350.0" y2="2393" stroke="#111827" stroke-width="1.35"/>
@@ -314,7 +314,7 @@
 <text x="988.2" y="2389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1040.0" y="2370" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1091.8" y="2389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="2675" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_TYPE (7)</text>
+<text x="310" y="2675" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">ORDER_TYPE (7)</text>
 <rect x="310.0" y="2685" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="2708" x2="350.0" y2="2708" stroke="#111827" stroke-width="1.35"/>
@@ -330,7 +330,7 @@
 <text x="745.4" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="797.2" y="2685" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="849.0" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="2990" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">CUSTOMER (9)</text>
+<text x="310" y="2990" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">CUSTOMER (9)</text>
 <rect x="310.0" y="3000" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="3019" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="3023" x2="350.0" y2="3023" stroke="#111827" stroke-width="1.35"/>
@@ -350,7 +350,7 @@
 <text x="728.6" y="3019" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="780.4" y="3000" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="832.2" y="3019" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="3305" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_VOID (10)</text>
+<text x="310" y="3305" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">ORDER_VOID (10)</text>
 <rect x="310.0" y="3315" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="3334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="3338" x2="350.0" y2="3338" stroke="#111827" stroke-width="1.35"/>
@@ -376,7 +376,7 @@
 <text x="883.4" y="3334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="935.2" y="3315" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="987.0" y="3334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="3620" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_REFUND (13)</text>
+<text x="310" y="3620" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">ORDER_REFUND (13)</text>
 <rect x="310.0" y="3630" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="3649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="3653" x2="350.0" y2="3653" stroke="#111827" stroke-width="1.35"/>
@@ -411,7 +411,7 @@
 <text x="1149.4" y="3649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1201.2" y="3630" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1253.0" y="3649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="3935" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_PAYMENT (15)</text>
+<text x="310" y="3935" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">ORDER_PAYMENT (15)</text>
 <rect x="310.0" y="3945" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="3964" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="3968" x2="350.0" y2="3968" stroke="#111827" stroke-width="1.35"/>
@@ -449,7 +449,7 @@
 <text x="1247.8" y="3964" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1299.6" y="3945" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1351.4" y="3964" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="4250" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER (24)</text>
+<text x="310" y="4250" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">ORDER (24)</text>
 <rect x="310.0" y="4260" width="34.5" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="327.2" y="4279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="4283" x2="338.5" y2="4283" stroke="#111827" stroke-width="1.35"/>
@@ -506,7 +506,7 @@
 <text x="1673.5" y="4279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1712.3" y="4260" width="77.7" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1751.2" y="4279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="4565" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_ITEM (16)</text>
+<text x="310" y="4565" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">ORDER_ITEM (16)</text>
 <rect x="310.0" y="4575" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="4594" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="4598" x2="350.0" y2="4598" stroke="#111827" stroke-width="1.35"/>
@@ -547,7 +547,7 @@
 <text x="1287.4" y="4594" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="1339.2" y="4575" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="1391.0" y="4594" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="4880" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_ITEM_MODIFIER (6)</text>
+<text x="310" y="4880" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">ORDER_ITEM_MODIFIER (6)</text>
 <rect x="310.0" y="4890" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="4909" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="4913" x2="350.0" y2="4913" stroke="#111827" stroke-width="1.35"/>
@@ -563,7 +563,7 @@
 <text x="597.0" y="4909" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="648.8" y="4890" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="700.6" y="4909" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="310" y="5195" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">PAYMENT_TYPE (6)</text>
+<text x="310" y="5195" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">PAYMENT_TYPE (6)</text>
 <rect x="310.0" y="5205" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="333.0" y="5224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="316.0" y1="5228" x2="350.0" y2="5228" stroke="#111827" stroke-width="1.35"/>
@@ -577,7 +577,7 @@
 <text x="577.8" y="5224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="629.6" y="5205" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="681.4" y="5224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">CATEGORY (10)</text>
+<text x="2210" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">CATEGORY (10)</text>
 <rect x="2210.0" y="165" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="184" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="188" x2="2250.0" y2="188" stroke="#111827" stroke-width="1.35"/>
@@ -602,7 +602,7 @@
 <text x="2796.2" y="184" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2848.0" y="165" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2899.8" y="184" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">KITCHEN (6)</text>
+<text x="2210" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">KITCHEN (6)</text>
 <rect x="2210.0" y="480" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="503" x2="2250.0" y2="503" stroke="#111827" stroke-width="1.35"/>
@@ -616,7 +616,7 @@
 <text x="2497.0" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2548.8" y="480" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2600.6" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_ITEM (15)</text>
+<text x="2210" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">MENU_ITEM (15)</text>
 <rect x="2210.0" y="795" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="818" x2="2250.0" y2="818" stroke="#111827" stroke-width="1.35"/>
@@ -652,7 +652,7 @@
 <text x="3083.8" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="3135.6" y="795" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="3187.4" y="814" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU (10)</text>
+<text x="2210" y="1100" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">MENU (10)</text>
 <rect x="2210.0" y="1110" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="1129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="1133" x2="2250.0" y2="1133" stroke="#111827" stroke-width="1.35"/>
@@ -676,7 +676,7 @@
 <text x="2783.4" y="1129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2835.2" y="1110" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2887.0" y="1129" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="1415" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_MENU_ITEM (9)</text>
+<text x="2210" y="1415" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">MENU_MENU_ITEM (9)</text>
 <rect x="2210.0" y="1425" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="1448" x2="2250.0" y2="1448" stroke="#111827" stroke-width="1.35"/>
@@ -700,7 +700,7 @@
 <text x="2679.8" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2731.6" y="1425" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2783.4" y="1444" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="1730" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MODIFIER_GROUP (10)</text>
+<text x="2210" y="1730" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">MODIFIER_GROUP (10)</text>
 <rect x="2210.0" y="1740" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="1759" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="1763" x2="2250.0" y2="1763" stroke="#111827" stroke-width="1.35"/>
@@ -724,7 +724,7 @@
 <text x="2809.0" y="1759" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2860.8" y="1740" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2912.6" y="1759" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="2045" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MODIFIER (9)</text>
+<text x="2210" y="2045" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">MODIFIER (9)</text>
 <rect x="2210.0" y="2055" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="2074" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="2078" x2="2250.0" y2="2078" stroke="#111827" stroke-width="1.35"/>
@@ -747,7 +747,7 @@
 <text x="2737.4" y="2074" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2789.2" y="2055" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2841.0" y="2074" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="2360" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_ITEM_MODIFIER_GROUP (8)</text>
+<text x="2210" y="2360" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">MENU_ITEM_MODIFIER_GROUP (8)</text>
 <rect x="2210.0" y="2370" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="2389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="2393" x2="2250.0" y2="2393" stroke="#111827" stroke-width="1.35"/>
@@ -768,7 +768,7 @@
 <text x="2710.6" y="2389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2762.4" y="2370" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2814.2" y="2389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="2675" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_ITEM_RECIPE (8)</text>
+<text x="2210" y="2675" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">MENU_ITEM_RECIPE (8)</text>
 <rect x="2210.0" y="2685" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="2708" x2="2250.0" y2="2708" stroke="#111827" stroke-width="1.35"/>
@@ -790,7 +790,7 @@
 <text x="2646.6" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2698.4" y="2685" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2750.2" y="2704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="2990" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_CATEGORY (5)</text>
+<text x="2210" y="2990" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_CATEGORY (5)</text>
 <rect x="2210.0" y="3000" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="3019" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="3023" x2="2250.0" y2="3023" stroke="#111827" stroke-width="1.35"/>
@@ -802,7 +802,7 @@
 <text x="2419.0" y="3019" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2470.8" y="3000" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2522.6" y="3019" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="3305" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_UOM (7)</text>
+<text x="2210" y="3305" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_UOM (7)</text>
 <rect x="2210.0" y="3315" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="3334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="3338" x2="2250.0" y2="3338" stroke="#111827" stroke-width="1.35"/>
@@ -818,7 +818,7 @@
 <text x="2555.8" y="3334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2607.6" y="3315" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2659.4" y="3334" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="3620" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_SUPPLIER (7)</text>
+<text x="2210" y="3620" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_SUPPLIER (7)</text>
 <rect x="2210.0" y="3630" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="3649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="3653" x2="2250.0" y2="3653" stroke="#111827" stroke-width="1.35"/>
@@ -834,7 +834,7 @@
 <text x="2504.6" y="3649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2556.4" y="3630" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2608.2" y="3649" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="3935" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_ITEM (10)</text>
+<text x="2210" y="3935" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_ITEM (10)</text>
 <rect x="2210.0" y="3945" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="3964" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="3968" x2="2250.0" y2="3968" stroke="#111827" stroke-width="1.35"/>
@@ -858,7 +858,7 @@
 <text x="2783.4" y="3964" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2835.2" y="3945" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2887.0" y="3964" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="4250" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_PURCHASE (11)</text>
+<text x="2210" y="4250" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_PURCHASE (11)</text>
 <rect x="2210.0" y="4260" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="4279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="4283" x2="2250.0" y2="4283" stroke="#111827" stroke-width="1.35"/>
@@ -885,7 +885,7 @@
 <text x="2925.4" y="4279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2977.2" y="4260" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="3029.0" y="4279" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="4565" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_PURCHASE_ITEM (9)</text>
+<text x="2210" y="4565" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_PURCHASE_ITEM (9)</text>
 <rect x="2210.0" y="4575" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="4594" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="4598" x2="2250.0" y2="4598" stroke="#111827" stroke-width="1.35"/>
@@ -907,7 +907,7 @@
 <text x="2724.6" y="4594" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2776.4" y="4575" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="2828.2" y="4594" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="4880" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_ISSUE (12)</text>
+<text x="2210" y="4880" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_ISSUE (12)</text>
 <rect x="2210.0" y="4890" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="4909" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="4913" x2="2250.0" y2="4913" stroke="#111827" stroke-width="1.35"/>
@@ -937,7 +937,7 @@
 <text x="2939.4" y="4909" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_created_at</text>
 <rect x="2991.2" y="4890" width="103.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>
 <text x="3043.0" y="4909" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" font-weight="400" fill="#111827">row_updated_at</text>
-<text x="2210" y="5195" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_ISSUE_ITEM (8)</text>
+<text x="2210" y="5195" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">INVENTORY_ISSUE_ITEM (8)</text>
 <rect x="2210.0" y="5205" width="46.0" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.1"/>
 <text x="2233.0" y="5224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">id</text>
 <line x1="2216.0" y1="5228" x2="2250.0" y2="5228" stroke="#111827" stroke-width="1.35"/>
