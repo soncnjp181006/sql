@@ -20,7 +20,15 @@ before(async () => {
     conn.release();
   }
   const sql = readFileSync(join(projectRoot, '004_queries.sql'), 'utf8');
-  queries = splitStatements(sql);
+  const statements = splitStatements(sql);
+  const queryIds = [...sql.matchAll(/^-- Q(\d+):/gm)].map((match) => Number(match[1]));
+  if (queryIds.length !== statements.length) {
+    throw new Error(`Query headings (${queryIds.length}) do not match SQL statements (${statements.length})`);
+  }
+  queries = new Array(statements.length);
+  queryIds.forEach((id, index) => {
+    queries[id - 1] = statements[index];
+  });
 });
 
 after(async () => {
