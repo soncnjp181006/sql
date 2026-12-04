@@ -87,7 +87,7 @@ Thêm món bằng `sp_add_order_item`. Nếu khách bỏ món trước khi trả
 
 Q49 trả chi tiết để ứng dụng dựng phiếu: số đơn, thời gian, loại/nguồn đơn, bàn, khách và liên hệ, số khách, từng món, số lượng, đơn giá, topping, thành tiền dòng, phí phục vụ, tổng đơn, đã thu/đang chờ/đã hoàn, phương thức và số còn phải thu. Mỗi dòng món lặp lại tổng đơn để ứng dụng ghép theo `so_phieu`. Schema chưa có tên/địa chỉ cửa hàng, mã số thuế, ký hiệu/số hóa đơn pháp lý hoặc VAT nên Q49 chưa phải hóa đơn điện tử.
 
-`payment_type` lưu phương thức (tiền mặt, thẻ, chuyển khoản...), còn `order_payment` lưu giao dịch. Nhân viên có quyền `payment.create` lập giao dịch. Phục vụ có thể tạo yêu cầu `pending`; Thu ngân/Quản lý/Admin có quyền `payment.receive` xác nhận bằng `sp_settle_order_payment`. Giao dịch tạo trực tiếp ở trạng thái `paid` phải có người nhận tiền hợp lệ. Khi tổng các giao dịch `paid` đủ tổng đơn, thủ tục tự chuyển đơn sang `completed`.
+`payment_type` lưu phương thức thanh toán, còn `order_payment` lưu giao dịch. Seed mẫu chỉ khai báo chuyển khoản QR và thẻ ATM/Visa. Nhân viên có quyền `payment.create` lập giao dịch. Phục vụ có thể tạo yêu cầu `pending`; Thu ngân/Quản lý/Admin có quyền `payment.receive` xác nhận bằng `sp_settle_order_payment`. Giao dịch tạo trực tiếp ở trạng thái `paid` phải có người nhận tiền hợp lệ. Khi tổng các giao dịch `paid` đủ tổng đơn, thủ tục tự chuyển đơn sang `completed`.
 
 Các bảng này ghi nhận nghiệp vụ và người tạo/người nhận, không kết nối cổng thẻ hay ngân hàng. Việc khách quét mã chuyển khoản/đưa tiền/quẹt thẻ và xác thực giao dịch thực tế phải do ứng dụng hoặc nhân viên xử lý; SQL chỉ ghi nhận kết quả. Q9 hiển thị đối soát đơn.
 
