@@ -44,8 +44,8 @@ test('toàn bộ 36 bảng đều có dữ liệu mẫu hợp lệ', async () =>
   }
 });
 
-test('file 004_queries.sql có đủ 44 truy vấn và đều chạy không lỗi', async () => {
-  assert.equal(queries.length, 44);
+test('file 004_queries.sql có đủ 47 truy vấn và đều chạy không lỗi', async () => {
+  assert.equal(queries.length, 47);
   for (let i = 0; i < queries.length; i += 1) {
     const [rows] = await pool.query(queries[i]);
     assert.ok(Array.isArray(rows) && rows.length > 0, `Query Q${i + 1} không trả về dòng nào`);
@@ -57,6 +57,8 @@ test('Q1–Q4: nhân sự login, phân ca chấm công, sơ đồ bàn và khác
   assert.equal(q1.length, 6);
   const adminRow = q1.find((r) => r.ten_dang_nhap === 'admin');
   assert.equal(adminRow.vai_tro, 'Admin');
+  assert.equal(adminRow.danh_sach_quyen, null);
+  assert.equal(adminRow.trang_thai_truy_cap, 'HOP_LE');
   assert.ok(!q1.some((r) => r.vai_tro === 'Khách hàng'));
 
   const [q2] = await pool.query(queries[1]);
@@ -122,18 +124,29 @@ test('Q9–Q15: hóa đơn, bếp KDS, truy vết tác nhân, hủy/hoàn, doanh
   assert.equal(Number(byOrder['ORD-20261203-05'].tong_thanh_toan), 75000);
   assert.equal(Number(byOrder['ORD-20261203-06'].con_phai_thu), 70000);
 
-  // Hủy theo số lượng phải trừ khỏi tiền món dù kitchen_status chưa chuyển cancelled
+  // Procedure đã giảm order_item.quantity; truy vấn hóa đơn không trừ lặp lại nhật ký order_void.
   try {
+    await pool.query("UPDATE `order_item` SET quantity = 1 WHERE id = 'oi-01'");
     await pool.query("UPDATE `order_void` SET order_item = 'oi-01', quantity = 1 WHERE id = 'void-01'");
     const [q9v] = await pool.query(queries[8]);
     const ord1v = q9v.find((r) => r.order_number === 'ORD-20261203-01');
-    assert.equal(Number(ord1v.tien_mon), 145000); // 150.000 phở + 70.000 trà - 75.000 hủy 1 phần
+    assert.equal(Number(ord1v.tien_mon), 145000); // 75.000 phở còn lại + 70.000 trà đào
+
+    await pool.query("UPDATE `order_item` SET quantity = 1 WHERE id = 'oi-04'");
+    await pool.query(
+      "INSERT INTO `order_void` (id, `order`, order_item, quantity, reason, voided_by, approved_by, created_at) VALUES ('void-q22-test', 'ord-02', 'oi-04', 1, 'Kiểm thử hủy một phần', 'u-waiter1', 'u-mgr', '2026-12-03 11:25:00')",
+    );
+    const [q22v] = await pool.query(queries[21]);
+    const ord2v = q22v.find((r) => r.ma_don === 'ORD-20261203-02');
+    assert.equal(Number(ord2v.tong_phai_thu), 95000); // 65.000 bún chả còn lại + 30.000 cà phê
 
     await pool.query("UPDATE `order_void` SET order_item = NULL, quantity = 2 WHERE id = 'void-01'");
     const [q9f] = await pool.query(queries[8]);
     assert.equal(Number(q9f.find((r) => r.order_number === 'ORD-20261203-01').tien_mon), 0);
     assert.equal(Number(q9f.find((r) => r.order_number === 'ORD-20261203-01').tien_topping), 0);
   } finally {
+    await pool.query("DELETE FROM `order_void` WHERE id = 'void-q22-test'");
+    await pool.query("UPDATE `order_item` SET quantity = 2 WHERE id IN ('oi-01', 'oi-04')");
     await pool.query("UPDATE `order_void` SET order_item = 'oi-03', quantity = 1 WHERE id = 'void-01'");
   }
 
@@ -430,6 +443,45 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   const [q44] = await pool.query(queries[43]);
   assert.equal(q44.length, 16);
   assert.ok(q44.every((r) => Number(r.dang_hoat_dong) > 0));
+
+  // Q45–Q47: doanh thu theo ngày/tháng thực thu và bảng lương theo tháng chọn được.
+  try {
+    await pool.query(
+      "INSERT INTO `order_payment` (id, `order`, payment_type, amount, status, paid_at) VALUES ('pay-next-month-test', 'ord-01', 'pt-transfer', 20000, 'paid', '2027-01-01 00:05:00')",
+    );
+    await pool.query(
+      "INSERT INTO `order_refund` (id, `order`, order_item, order_payment, payment_type, amount, reason, created_by, approved_by, created_at) VALUES ('ref-next-month-test', 'ord-04', 'oi-07', 'pay-04', 'pt-transfer', 5000, 'Kiểm thử hoàn tháng sau', 'u-cashier', 'u-mgr', '2027-01-15 10:00:00')",
+    );
+
+    const [q45] = await pool.query(queries[44]);
+    const jan1 = q45.find((r) => String(r.ngay).slice(0, 10) === '2027-01-01');
+    const jan15 = q45.find((r) => String(r.ngay).slice(0, 10) === '2027-01-15');
+    const dec3 = q45.find((r) => String(r.ngay).slice(0, 10) === '2026-12-03');
+    assert.equal(Number(jan1.tong_thuc_thu), 20000);
+    assert.equal(Number(jan15.tong_hoan), 5000);
+    assert.equal(Number(dec3.tong_thuc_thu), 558000);
+    assert.equal(Number(dec3.tong_hoan), 55000);
+    assert.equal(Number(dec3.doanh_thu_rong), 503000);
+
+    const [q46] = await pool.query(queries[45]);
+    const jan = q46.find((r) => r.thang === '2027-01');
+    const dec = q46.find((r) => r.thang === '2026-12');
+    assert.equal(Number(jan.doanh_thu_rong), 15000);
+    assert.equal(Number(dec.doanh_thu_rong), 503000);
+  } finally {
+    await pool.query("DELETE FROM `order_refund` WHERE id = 'ref-next-month-test'");
+    await pool.query("DELETE FROM `order_payment` WHERE id = 'pay-next-month-test'");
+  }
+
+  const [q47] = await pool.query(queries[46]);
+  assert.equal(q47.length, 5);
+  const payroll = Object.fromEntries(q47.map((r) => [r.ma_nv, r]));
+  assert.equal(payroll.NV002.ky_luong, '2026-12');
+  assert.equal(Number(payroll.NV002.so_ca_duyet), 1);
+  assert.equal(Number(payroll.NV002.tong_phut_lam), 487);
+  assert.equal(Number(payroll.NV002.tong_luong_du_kien), 324667);
+  assert.equal(Number(payroll.NV004.so_ca_chua_duyet), 1);
+  assert.equal(Number(payroll.NV004.tong_luong_du_kien), 0);
 });
 
 test('phiếu nhập hợp lệ, tổng thanh toán hóa đơn và cân đối tồn kho nhập - xuất', async () => {
