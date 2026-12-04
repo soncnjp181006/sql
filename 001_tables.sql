@@ -505,6 +505,7 @@ CREATE TABLE `inventory_item` (
   `name` varchar(255) COLLATE utf8mb4_bin NOT NULL,
   `category` varchar(512) COLLATE utf8mb4_bin NULL,
   `uom` varchar(512) COLLATE utf8mb4_bin NULL,
+  `opening_stock` double NOT NULL DEFAULT 0,
   `stock_quantity` double NOT NULL DEFAULT 0,
   `min_stock` double NOT NULL DEFAULT 0,
   `average_price` double NOT NULL DEFAULT 0,
