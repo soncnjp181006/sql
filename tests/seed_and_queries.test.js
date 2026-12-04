@@ -44,8 +44,8 @@ test('toàn bộ 34 bảng đều có dữ liệu mẫu hợp lệ', async () =>
   }
 });
 
-test('file 004_queries.sql có đủ 19 truy vấn và đều chạy không lỗi', async () => {
-  assert.equal(queries.length, 19);
+test('file 004_queries.sql có đủ 20 truy vấn và đều chạy không lỗi', async () => {
+  assert.equal(queries.length, 20);
   for (let i = 0; i < queries.length; i += 1) {
     const [rows] = await pool.query(queries[i]);
     assert.ok(Array.isArray(rows) && rows.length > 0, `Query Q${i + 1} không trả về dòng nào`);
@@ -177,6 +177,21 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   assert.equal(Number(q19[0].quy_chot_ca), 1428000);
   assert.equal(Number(q19[0].so_giao_dich_da_chot), 4);
   assert.equal(Number(q19[0].so_phieu_hoan_da_chot), 1);
+  assert.equal(Number(q19[0].tien_nop_quy), 215000);
+  assert.equal(Number(q19[0].tien_ban_giao_ca), 1000000);
+  assert.equal(q19[0].nguoi_nhan_ban_giao, 'Trần Thu Hà');
+
+  const [q20] = await pool.query(queries[19]);
+  assert.equal(q20.length, 6);
+  const byEmp = Object.fromEntries(q20.map((r) => [r.ma_nv, r]));
+  assert.equal(Number(byEmp['NV002'].luong_gio), 40000);
+  assert.equal(Number(byEmp['NV002'].tong_luong), 324667);
+
+  assert.equal(Number(byEmp['NV003'].luong_gio), 30000);
+  assert.equal(Number(byEmp['NV003'].tong_luong), 235000);
+
+  assert.equal(Number(byEmp['NV004'].tong_phut_lam), 0);
+  assert.equal(Number(byEmp['NV004'].tong_luong), 0);
 });
 
 test('khớp tổng tiền phiếu nhập, tổng thanh toán hóa đơn và cân đối tồn kho nhập - xuất', async () => {

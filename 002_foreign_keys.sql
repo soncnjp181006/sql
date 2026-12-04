@@ -1,4 +1,4 @@
--- Khóa ngoại cho schema chuẩn hóa Hệ thống quản lý nhà hàng (87 khóa ngoại)
+-- Khóa ngoại cho schema chuẩn hóa Hệ thống quản lý nhà hàng (88 khóa ngoại)
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- 1. Nhân sự, phân quyền & ca làm
@@ -99,5 +99,6 @@ ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_scheduled_shift_fk` FOREIG
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_opened_by_fk` FOREIGN KEY (`opened_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_closed_by_fk` FOREIGN KEY (`closed_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_approved_by_fk` FOREIGN KEY (`approved_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_handover_to_fk` FOREIGN KEY (`handover_to`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 SET FOREIGN_KEY_CHECKS = 1;

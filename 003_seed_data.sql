@@ -9,18 +9,18 @@ INSERT INTO `user_role` (`id`, `name`, `description`, `permissions`) VALUES
   ('role-waiter', 'Phục vụ', 'Nhận bàn, ghi order, phục vụ món, lập yêu cầu hủy/thanh toán', JSON_ARRAY('order.create', 'order.serve', 'order.void', 'payment.create')),
   ('role-chef', 'Đầu bếp', 'Nhận phiếu bếp, chế biến món, thiết lập định lượng và xuất kho nguyên liệu', JSON_ARRAY('kitchen.prepare', 'recipe.manage', 'inventory.issue'));
 
-INSERT INTO `shift` (`id`, `name`, `start_time`, `end_time`, `ends_next_day`) VALUES
-  ('shift-morning', 'Ca sáng', '07:00:00', '15:00:00', 0),
-  ('shift-afternoon', 'Ca chiều', '15:00:00', '23:00:00', 0),
-  ('shift-night', 'Ca đêm', '22:00:00', '06:00:00', 1);
+INSERT INTO `shift` (`id`, `name`, `start_time`, `end_time`, `ends_next_day`, `salary_multiplier`) VALUES
+  ('shift-morning', 'Ca sáng', '07:00:00', '15:00:00', 0, 1),
+  ('shift-afternoon', 'Ca chiều', '15:00:00', '23:00:00', 0, 1),
+  ('shift-night', 'Ca đêm', '22:00:00', '06:00:00', 1, 1.3);
 
-INSERT INTO `user` (`id`, `employee_number`, `login`, `password`, `first_name`, `last_name`, `gender`, `date_of_birth`, `phone`, `email`, `address`, `user_role`, `user_shift`, `created_by`, `hire_date`, `employment_status`) VALUES
-  ('u-admin', 'ADMIN01', 'admin', SHA2('Admin@123', 256), 'Hệ thống', 'Quản trị', NULL, NULL, '0901000000', 'admin@nhahang.vn', 'Số 1 Phố Huế, Hai Bà Trưng, Hà Nội', 'role-admin', NULL, NULL, '2024-01-01', 'active'),
-  ('u-mgr', 'NV001', 'quanly', SHA2('Quanly@123', 256), 'Quân', 'Nguyễn Minh', 'male', '1992-04-15', '0901000001', 'quan.nm@nhahang.vn', '12 Láng Hạ, Đống Đa, Hà Nội', 'role-mgr', 'shift-morning', 'u-admin', '2024-01-10', 'active'),
-  ('u-cashier', 'NV002', 'thungan1', SHA2('Thungan@123', 256), 'Hà', 'Trần Thu', 'female', '1998-09-20', '0901000002', 'ha.tt@nhahang.vn', '45 Kim Mã, Ba Đình, Hà Nội', 'role-cashier', 'shift-morning', 'u-admin', '2024-03-15', 'active'),
-  ('u-waiter1', 'NV003', 'phucvu1', SHA2('Phucvu@123', 256), 'Nam', 'Lê Hoàng', 'male', '2001-02-11', '0901000003', 'nam.lh@nhahang.vn', '78 Giải Phóng, Hoàng Mai, Hà Nội', 'role-waiter', 'shift-morning', 'u-admin', '2025-02-01', 'active'),
-  ('u-chef1', 'NV004', 'bep1', SHA2('Bep@123', 256), 'Bảo', 'Phạm Quốc', 'male', '1994-07-08', '0901000004', 'bao.pq@nhahang.vn', '23 Xã Đàn, Đống Đa, Hà Nội', 'role-chef', 'shift-morning', 'u-admin', '2024-06-20', 'active'),
-  ('u-bar1', 'NV005', 'phache1', SHA2('Phache@123', 256), 'Anh', 'Võ Lan', 'female', '2000-11-30', '0901000005', 'anh.vl@nhahang.vn', '56 Cầu Giấy, Hà Nội', 'role-chef', 'shift-morning', 'u-admin', '2025-05-12', 'active');
+INSERT INTO `user` (`id`, `employee_number`, `login`, `password`, `first_name`, `last_name`, `gender`, `date_of_birth`, `phone`, `email`, `address`, `user_role`, `user_shift`, `created_by`, `hire_date`, `salary`, `employment_status`) VALUES
+  ('u-admin', 'ADMIN01', 'admin', SHA2('Admin@123', 256), 'Hệ thống', 'Quản trị', NULL, NULL, '0901000000', 'admin@nhahang.vn', 'Số 1 Phố Huế, Hai Bà Trưng, Hà Nội', 'role-admin', NULL, NULL, '2024-01-01', 100000, 'active'),
+  ('u-mgr', 'NV001', 'quanly', SHA2('Quanly@123', 256), 'Quân', 'Nguyễn Minh', 'male', '1992-04-15', '0901000001', 'quan.nm@nhahang.vn', '12 Láng Hạ, Đống Đa, Hà Nội', 'role-mgr', 'shift-morning', 'u-admin', '2024-01-10', 75000, 'active'),
+  ('u-cashier', 'NV002', 'thungan1', SHA2('Thungan@123', 256), 'Hà', 'Trần Thu', 'female', '1998-09-20', '0901000002', 'ha.tt@nhahang.vn', '45 Kim Mã, Ba Đình, Hà Nội', 'role-cashier', 'shift-morning', 'u-admin', '2024-03-15', 40000, 'active'),
+  ('u-waiter1', 'NV003', 'phucvu1', SHA2('Phucvu@123', 256), 'Nam', 'Lê Hoàng', 'male', '2001-02-11', '0901000003', 'nam.lh@nhahang.vn', '78 Giải Phóng, Hoàng Mai, Hà Nội', 'role-waiter', 'shift-morning', 'u-admin', '2025-02-01', 30000, 'active'),
+  ('u-chef1', 'NV004', 'bep1', SHA2('Bep@123', 256), 'Bảo', 'Phạm Quốc', 'male', '1994-07-08', '0901000004', 'bao.pq@nhahang.vn', '23 Xã Đàn, Đống Đa, Hà Nội', 'role-chef', 'shift-morning', 'u-admin', '2024-06-20', 60000, 'active'),
+  ('u-bar1', 'NV005', 'phache1', SHA2('Phache@123', 256), 'Anh', 'Võ Lan', 'female', '2000-11-30', '0901000005', 'anh.vl@nhahang.vn', '56 Cầu Giấy, Hà Nội', 'role-chef', 'shift-morning', 'u-admin', '2025-05-12', 35000, 'active');
 
 INSERT INTO `scheduled_shift` (`id`, `user`, `shift`, `created_by`, `work_date`, `start_at`, `end_at`, `status`, `notes`) VALUES
   ('ss-01', 'u-cashier', 'shift-morning', 'u-mgr', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'completed', 'Ca mở hàng sáng'),
@@ -213,8 +213,8 @@ INSERT INTO `inventory_issue_item` (`id`, `issue`, `item`, `quantity`, `unit_cos
   ('ii-05', 'iss-02', 'ing-milk', 2.0, 24000, 'Xuất quầy pha chế');
 
 -- 6. KẾT CA CA SÁNG (chèn trước order_payment & order_refund để liên kết khóa ngoại day_closing)
-INSERT INTO `day_closing` (`id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `date_from`, `date_to`, `opening_balance`, `total_cash`, `total_other_payments`, `expenses`, `closing_balance`, `actual_cash`, `cash_variance`, `status`, `notes`, `closed_at`) VALUES
-  ('dc-20261203', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 270000, 213000, 55000, 1428000, 1215000, 0, 'closed', 'Kết ca sáng 03/12/2026: trừ 55k hoàn tiền mặt đơn 04', '2026-12-03 15:10:00');
+INSERT INTO `day_closing` (`id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `handover_to`, `date_from`, `date_to`, `opening_balance`, `total_cash`, `total_other_payments`, `expenses`, `closing_balance`, `actual_cash`, `cash_variance`, `cash_withdrawn`, `handover_cash`, `status`, `notes`, `closed_at`) VALUES
+  ('dc-20261203', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', 'u-cashier', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 270000, 213000, 55000, 1428000, 1215000, 0, 215000, 1000000, 'closed', 'Kết ca sáng 03/12/2026: trừ 55k hoàn tiền mặt đơn 04, nộp quỹ 215k, bàn giao 1.000k cho ca chiều', '2026-12-03 15:10:00');
 
 INSERT INTO `order_payment` (`id`, `order`, `payment_type`, `day_closing`, `customer`, `created_by`, `received_by`, `payer_name`, `payer_phone`, `amount`, `status`, `paid_at`, `comments`) VALUES
   ('pay-01', 'ord-01', 'pt-cash', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 'Nguyễn Văn An', '0912345001', 150000, 'paid', '2026-12-03 09:05:00', 'Tiền mặt'),

@@ -1,10 +1,10 @@
--- Bộ 19 câu truy vấn nghiệp vụ đầy đủ cho toàn bộ 34 bảng Hệ thống quản lý nhà hàng (MySQL 8.0)
+-- Bộ 20 câu truy vấn nghiệp vụ đầy đủ cho toàn bộ 34 bảng Hệ thống quản lý nhà hàng (MySQL 8.0)
 
 -- ============================================================================
 -- NHÓM 1: NHÂN SỰ, PHÂN QUYỀN, PHÂN CA & CHẤM CÔNG
 -- ============================================================================
 
--- Q1: Danh sách tài khoản đăng nhập hệ thống (chỉ Admin & Nhân viên; khách hàng không login), vai trò, quyền và người tạo
+-- Q1: Danh sách tài khoản đăng nhập hệ thống (chỉ Admin & Nhân viên; khách hàng không login), vai trò, quyền, lương và người tạo
 SELECT
   u.employee_number AS ma_nv,
   u.login AS ten_dang_nhap,
@@ -12,6 +12,7 @@ SELECT
   r.name AS vai_tro,
   r.permissions AS danh_sach_quyen,
   s.name AS ca_mac_dinh,
+  u.salary AS luong_gio,
   u.employment_status AS trang_thai_lam_viec,
   CONCAT(uc.last_name, ' ', uc.first_name) AS admin_tao_tai_khoan,
   u.hire_date AS ngay_vao_lam
@@ -473,13 +474,14 @@ ORDER BY iss.created_at, isi.id;
 -- NHÓM 6: KẾT CA & ĐỐI SOÁT QUỸ CUỐI NGÀY
 -- ============================================================================
 
--- Q19: Đối chiếu kết ca cuối ngày (ca làm, nhân sự mở/chốt/duyệt ca, doanh thu theo hình thức, hoàn tiền & chênh lệch két)
+-- Q19: Đối chiếu kết ca & bàn giao ca cuối ngày (ca làm, nhân sự mở/chốt/duyệt/nhận bàn giao, doanh thu, hoàn tiền, nộp quỹ & bàn giao ca)
 SELECT
   dc.id AS ma_ket_ca,
   s.name AS ca_lam,
   CONCAT(uo.last_name, ' ', uo.first_name) AS nguoi_mo_ca,
   CONCAT(uc.last_name, ' ', uc.first_name) AS nguoi_ket_ca,
   CONCAT(ua.last_name, ' ', ua.first_name) AS nguoi_duyet_ca,
+  CONCAT(uh.last_name, ' ', uh.first_name) AS nguoi_nhan_ban_giao,
   dc.opening_balance AS quy_dau_ca,
   dc.total_cash AS tien_mat_ghi_nhan,
   dc.total_other_payments AS thanh_toan_khac,
@@ -488,6 +490,8 @@ SELECT
   dc.closing_balance AS quy_chot_ca,
   dc.actual_cash AS tien_mat_thuc_kiem,
   dc.cash_variance AS chenh_lech_ket,
+  dc.cash_withdrawn AS tien_nop_quy,
+  dc.handover_cash AS tien_ban_giao_ca,
   COALESCE(pay_cnt.so_giao_dich, 0) AS so_giao_dich_da_chot,
   COALESCE(ref_cnt.so_phieu_hoan, 0) AS so_phieu_hoan_da_chot,
   dc.status AS trang_thai_ket_ca
@@ -496,6 +500,7 @@ LEFT JOIN `shift` s ON s.id = dc.shift
 LEFT JOIN `user` uo ON uo.id = dc.opened_by
 LEFT JOIN `user` uc ON uc.id = dc.closed_by
 LEFT JOIN `user` ua ON ua.id = dc.approved_by
+LEFT JOIN `user` uh ON uh.id = dc.handover_to
 LEFT JOIN (
   SELECT day_closing, COUNT(*) AS so_giao_dich
   FROM `order_payment`
@@ -509,3 +514,36 @@ LEFT JOIN (
   GROUP BY day_closing
 ) ref_cnt ON ref_cnt.day_closing = dc.id
 ORDER BY dc.date_from;
+
+-- Q20: Bảng tính lương nhân viên theo công thức: ca x số giờ làm việc x lương (không lương thưởng)
+-- Công thức:
+--   tong_luong = ROUND(SUM(he_so_ca * (work_minutes / 60) * user.salary), 0)
+SELECT
+  u.employee_number AS ma_nv,
+  CONCAT(u.last_name, ' ', u.first_name) AS ho_ten,
+  r.name AS vai_tro,
+  u.salary AS luong_gio,
+  COUNT(CASE WHEN te.status = 'approved' THEN 1 END) AS so_ca_duyet,
+  COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) AS tong_phut_lam,
+  ROUND(COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) / 60, 2) AS tong_gio_lam,
+  ROUND(
+    COALESCE(
+      SUM(
+        CASE
+          WHEN te.status = 'approved'
+            THEN COALESCE(s.salary_multiplier, 1) * (te.work_minutes / 60) * u.salary
+          ELSE 0
+        END
+      ),
+      0
+    ),
+    0
+  ) AS tong_luong
+FROM `user` u
+JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+LEFT JOIN `time_entry` te ON te.`user` = u.id
+LEFT JOIN `scheduled_shift` ss ON ss.id = te.scheduled_shift
+LEFT JOIN `shift` s ON s.id = ss.shift AND s.deleted_at IS NULL
+WHERE u.deleted_at IS NULL
+GROUP BY u.id, u.employee_number, u.last_name, u.first_name, r.name, u.salary
+ORDER BY u.employee_number;

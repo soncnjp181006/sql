@@ -19,9 +19,10 @@ before(async () => {
      ('role-chef', 'Đầu bếp', 'Chế biến món tại bếp, định lượng và xuất kho', JSON_ARRAY('kitchen.prepare', 'recipe.manage', 'inventory.issue'))`,
   );
   await pool.query(
-    `INSERT INTO shift (id, name, start_time, end_time) VALUES
-     ('shift-morning', 'Ca sáng', '07:00:00', '15:00:00'),
-     ('shift-afternoon', 'Ca chiều', '15:00:00', '23:00:00')`,
+    `INSERT INTO shift (id, name, start_time, end_time, ends_next_day, salary_multiplier) VALUES
+     ('shift-morning', 'Ca sáng', '07:00:00', '15:00:00', 0, 1),
+     ('shift-afternoon', 'Ca chiều', '15:00:00', '23:00:00', 0, 1),
+     ('shift-night', 'Ca đêm', '22:00:00', '06:00:00', 1, 1.3)`,
   );
 });
 
@@ -192,6 +193,42 @@ test('Bước 4.1: Quản lý nhà hàng — Phân ca, chấm công và chặn t
     work_minutes: 470,
     shift_status: 'completed',
   });
+
+  // Thiết lập lương và kiểm tra công thức tính lương: ca x số giờ làm việc x lương
+  await pool.query(
+    `INSERT INTO scheduled_shift (id, user, shift, created_by, work_date, start_at, end_at, status) VALUES
+     ('ss-04', 'u-chef1', 'shift-night', 'u-mgr', '2026-12-03', '2026-12-03 22:00:00', '2026-12-04 06:00:00', 'scheduled')`,
+  );
+  await pool.query("CALL sp_clock_in('te-04', 'u-chef1', 'ss-04', '2026-12-03 22:00:00', NULL)");
+  await pool.query("CALL sp_clock_out('u-chef1', 'te-04', '2026-12-04 06:00:00', NULL)");
+  await pool.query("CALL sp_approve_time_entry('u-mgr', 'te-04', 'approved')");
+
+  await assert.rejects(
+    pool.query("CALL sp_admin_set_employee_salary('u-waiter1', 'u-waiter1', 50000)"),
+    /Chỉ Admin/i,
+  );
+  await assert.rejects(
+    pool.query("CALL sp_admin_set_employee_salary('u-admin', 'u-waiter1', -1000)"),
+    /lớn hơn hoặc bằng 0/i,
+  );
+
+  await pool.query("CALL sp_admin_set_employee_salary('u-admin', 'u-cashier', 40000)");
+  await pool.query("CALL sp_admin_set_employee_salary('u-admin', 'u-waiter1', 30000)");
+  await pool.query("CALL sp_admin_set_employee_salary('u-admin', 'u-chef1', 60000)");
+
+  await assert.rejects(
+    pool.query("CALL sp_calculate_payroll('u-waiter1', '2026-12-01 00:00:00', '2026-12-31 23:59:59')"),
+    /Chỉ Admin hoặc Quản lý/i,
+  );
+
+  const [[payrollRows]] = await pool.query(
+    "CALL sp_calculate_payroll('u-mgr', '2026-12-01 00:00:00', '2026-12-31 23:59:59')",
+  );
+  const byEmp = Object.fromEntries(payrollRows.map((r) => [r.user_id, r]));
+  assert.equal(Number(byEmp['u-cashier'].tong_luong), 324667);
+  assert.equal(Number(byEmp['u-waiter1'].tong_luong), 235000);
+  // Ca đêm hệ số 1.3 * 8 giờ * 60.000 = 624.000
+  assert.equal(Number(byEmp['u-chef1'].tong_luong), 624000);
 });
 
 test('Bước 4.2: Khu vực, bàn ăn, khách hàng không login và Admin/Quản lý tạo thực đơn & món tách biệt giá gốc', async () => {
@@ -341,7 +378,7 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   );
 
   await pool.query("CALL sp_add_order_item('oi-01', 'ord-01', 'mi-pho', 'menu-lunch', 2, NULL, 'u-waiter1')");
-  await pool.query("CALL sp_add_order_item('oi-02', 'ord-01', 'mi-che', NULL, 1, NULL, 'u-waiter1')");
+  await pool.query("CALL sp_add_order_item('oi-02', 'ord-01', 'mi-che', NULL, 2, NULL, 'u-waiter1')");
   await pool.query(
     "INSERT INTO order_item_modifier (id, order_item, modifier, price) VALUES ('oim-01', 'oi-01', 'mod-egg', 10000)",
   );
@@ -355,14 +392,19 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   await pool.query("CALL sp_update_order_item_status('u-chef1', 'oi-01', 'ready')");
   await pool.query("CALL sp_update_order_item_status('u-waiter1', 'oi-01', 'served')");
 
-  // Hủy món có duyệt (chặn hủy chéo đơn khác)
+  // Hủy món một phần (2 -> còn 1), rồi hủy nốt phần còn lại -> thành cancelled
   await assert.rejects(
     pool.query("CALL sp_void_order_item('void-bad', 'ord-01', 'oi-qr', 1, 'Nhầm đơn', 'u-waiter1', 'u-mgr')"),
     /không thuộc đơn hàng này/i,
   );
-  await pool.query("CALL sp_void_order_item('void-01', 'ord-01', 'oi-02', 1, 'Khách hủy trước khi làm', 'u-waiter1', 'u-mgr')");
+  await pool.query("CALL sp_void_order_item('void-01a', 'ord-01', 'oi-02', 1, 'Khách giảm bớt 1 phần', 'u-waiter1', 'u-mgr')");
+  const [[oi02Mid]] = await pool.query("SELECT quantity, kitchen_status FROM order_item WHERE id = 'oi-02'");
+  assert.deepEqual(oi02Mid, { quantity: 1, kitchen_status: 'pending' });
+  await pool.query("CALL sp_void_order_item('void-01b', 'ord-01', 'oi-02', 1, 'Khách hủy phần còn lại', 'u-waiter1', 'u-mgr')");
+  const [[oi02After]] = await pool.query("SELECT kitchen_status FROM order_item WHERE id = 'oi-02'");
+  assert.equal(oi02After.kitchen_status, 'cancelled');
 
-  // Đầu bếp không được tạo thanh toán; Phục vụ không được tự xác nhận thu tiền
+  // Đầu bếp không được tạo thanh toán; Phục vụ không được tự xác nhận thu tiền; Chặn thu vượt quá tổng đơn
   await assert.rejects(
     pool.query(
       "CALL sp_create_order_payment('pay-bad', 'ord-01', 'pt-cash', NULL, 'u-chef1', 'u-cashier', NULL, NULL, 10000, 'paid', '2026-12-03 12:00:00', NULL)",
@@ -375,11 +417,18 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
     ),
     /quyền xác nhận thu tiền/i,
   );
-
-  // Thu đủ 2*70k + 10k topping + 10k phí = 160k => tự chốt đơn completed và trả bàn 101 về available
-  await pool.query(
-    "CALL sp_create_order_payment('pay-01', 'ord-01', 'pt-cash', NULL, 'u-waiter1', 'u-cashier', NULL, NULL, 90000, 'paid', '2026-12-03 12:00:00', 'Tiền mặt')",
+  await assert.rejects(
+    pool.query(
+      "CALL sp_create_order_payment('pay-over', 'ord-01', 'pt-cash', NULL, 'u-cashier', 'u-cashier', NULL, NULL, 999999, 'paid', '2026-12-03 12:00:00', NULL)",
+    ),
+    /vượt quá số tiền còn phải thu/i,
   );
+
+  // Phục vụ tạo yêu cầu thanh toán pending 90k -> Thu ngân xác nhận thu 90k + thu thêm 70k CK = 160k => tự chốt đơn & trả bàn 101
+  await pool.query(
+    "CALL sp_create_order_payment('pay-01', 'ord-01', 'pt-cash', NULL, 'u-waiter1', NULL, NULL, NULL, 90000, 'pending', '2026-12-03 11:59:00', 'Yêu cầu thu tiền mặt')",
+  );
+  await pool.query("CALL sp_settle_order_payment('pay-01', 'u-cashier', '2026-12-03 12:00:00')");
   await pool.query(
     "CALL sp_create_order_payment('pay-02', 'ord-01', 'pt-transfer', NULL, 'u-waiter1', 'u-cashier', NULL, NULL, 70000, 'paid', '2026-12-03 12:02:00', 'Chuyển khoản')",
   );
@@ -403,18 +452,18 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   // Đầu bếp không được kết ca
   await assert.rejects(
     pool.query(
-      "CALL sp_close_day('dc-bad', 'shift-morning', 'ss-01', 'u-cashier', 'u-chef1', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, NULL)",
+      "CALL sp_close_day('dc-bad', 'shift-morning', 'ss-01', 'u-cashier', 'u-chef1', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, 80000, 'u-cashier', NULL)",
     ),
     /quyền kết ca/i,
   );
 
-  // Thu ngân kết ca, Quản lý duyệt
+  // Thu ngân kết ca sáng, rút/nộp quỹ 80k, bàn giao lại két 1.000k cho u-cashier, Quản lý duyệt
   await pool.query(
-    "CALL sp_close_day('dc-01', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, 'Kết ca sáng')",
+    "CALL sp_close_day('dc-01', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, 80000, 'u-cashier', 'Kết ca sáng')",
   );
 
   const [dcRows] = await pool.query(
-    `SELECT total_cash, total_other_payments, expenses, closing_balance, actual_cash, cash_variance, status
+    `SELECT total_cash, total_other_payments, expenses, closing_balance, actual_cash, cash_variance, cash_withdrawn, handover_cash, handover_to, status
      FROM day_closing WHERE id = 'dc-01'`,
   );
   assert.deepEqual(dcRows[0], {
@@ -424,15 +473,49 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
     closing_balance: 1150000,
     actual_cash: 1080000,
     cash_variance: 0,
+    cash_withdrawn: 80000,
+    handover_cash: 1000000,
+    handover_to: 'u-cashier',
     status: 'closed',
   });
 
-  // Chặn ghi nhận thanh toán lọt vào ca đã chốt quỹ
+  // Kiểm tra bàn giao ca: mở ca chiều sai tiền bàn giao hoặc sai người nhận đều bị chặn
+  await assert.rejects(
+    pool.query("CALL sp_open_day('dc-02-bad', 'shift-afternoon', NULL, 'u-cashier', '2026-12-03 15:00:00', 500000, NULL)"),
+    /khớp với tiền bàn giao/i,
+  );
+  await assert.rejects(
+    pool.query("CALL sp_open_day('dc-02-bad2', 'shift-afternoon', NULL, 'u-mgr', '2026-12-03 15:00:00', 1000000, NULL)"),
+    /nhân viên nhận bàn giao/i,
+  );
+  await pool.query("CALL sp_open_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', '2026-12-03 15:00:00', 1000000, 'Nhận bàn giao ca chiều')");
+
+  // Chặn ghi nhận thanh toán lọt vào ca sáng đã chốt quỹ (13:00:00 < 15:00:00)
   await assert.rejects(
     pool.query(
       "CALL sp_create_order_payment('pay-late', 'ord-qr', 'pt-cash', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 70000, 'paid', '2026-12-03 13:00:00', NULL)",
     ),
     /ca đã chốt quỹ kết ca/i,
+  );
+
+  // Thanh toán đơn QR đúng mốc 15:00:00 (thuộc ca chiều, không bị ca sáng chặn) và đóng/duyệt ca chiều 2 bước
+  await pool.query(
+    "CALL sp_create_order_payment('pay-qr-afternoon', 'ord-qr', 'pt-cash', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 70000, 'paid', '2026-12-03 15:00:00', NULL)",
+  );
+  await pool.query(
+    "CALL sp_close_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', 'u-cashier', NULL, '2026-12-03 15:00:00', '2026-12-03 23:00:00', 1000000, 1070000, 70000, 'u-mgr', 'Chờ duyệt kết ca chiều')",
+  );
+  await pool.query("CALL sp_approve_day_closing('dc-02', 'u-mgr')");
+
+  const [[dc2]] = await pool.query("SELECT status, total_cash, handover_cash FROM day_closing WHERE id = 'dc-02'");
+  assert.deepEqual(dc2, { status: 'closed', total_cash: 70000, handover_cash: 1000000 });
+
+  // Chặn thu tiền thêm khi đơn đã completed
+  await assert.rejects(
+    pool.query(
+      "CALL sp_create_order_payment('pay-after-done', 'ord-qr', 'pt-cash', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 1000, 'paid', '2026-12-03 15:05:00', NULL)",
+    ),
+    /không ở trạng thái mở/i,
   );
 });
 

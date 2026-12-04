@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
 const EXPECTED_TABLES = 34;
-const EXPECTED_FOREIGN_KEYS = 87;
-const EXPECTED_PROCEDURES = 20;
+const EXPECTED_FOREIGN_KEYS = 88;
+const EXPECTED_PROCEDURES = 25;
 
 const CORE_TABLES = [
   'user_role', 'user', 'shift', 'scheduled_shift', 'time_entry',
@@ -47,7 +47,7 @@ test('nạp đủ 34 bảng của hệ thống quản lý nhà hàng', async () 
   assert.equal(found.length, CORE_TABLES.length);
 });
 
-test('đủ 87 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
+test('đủ 88 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
   const [rows] = await pool.query(
     `SELECT COUNT(*) AS total FROM information_schema.table_constraints
      WHERE table_schema = ? AND constraint_type = 'FOREIGN KEY'`,
@@ -106,7 +106,39 @@ test('bảng customer không chứa cột login/password và tách biệt với 
   assert.ok(colNames.includes('address'));
 });
 
-test('đủ 20 Stored Procedures xác thực, phân quyền và nghiệp vụ', async () => {
+test('bảng user có cột lương (salary) và bảng shift có hệ số ca (salary_multiplier)', async () => {
+  const [userCols] = await pool.query(
+    `SELECT column_name AS col
+     FROM information_schema.columns
+     WHERE table_schema = ? AND table_name = 'user'`,
+    [dbName],
+  );
+  const userColNames = userCols.map((c) => c.col ?? c.COL);
+  assert.ok(userColNames.includes('salary'));
+  assert.ok(!userColNames.includes('allowance'));
+
+  const [shiftCols] = await pool.query(
+    `SELECT column_name AS col
+     FROM information_schema.columns
+     WHERE table_schema = ? AND table_name = 'shift'`,
+    [dbName],
+  );
+  const shiftColNames = shiftCols.map((c) => c.col ?? c.COL);
+  assert.ok(shiftColNames.includes('salary_multiplier'));
+
+  const [dcCols] = await pool.query(
+    `SELECT column_name AS col
+     FROM information_schema.columns
+     WHERE table_schema = ? AND table_name = 'day_closing'`,
+    [dbName],
+  );
+  const dcColNames = dcCols.map((c) => c.col ?? c.COL);
+  assert.ok(dcColNames.includes('cash_withdrawn'));
+  assert.ok(dcColNames.includes('handover_cash'));
+  assert.ok(dcColNames.includes('handover_to'));
+});
+
+test('đủ 25 Stored Procedures xác thực, phân quyền và nghiệp vụ', async () => {
   const [procs] = await pool.query(
     `SELECT routine_name AS name FROM information_schema.routines
      WHERE routine_schema = ? AND routine_type = 'PROCEDURE'`,

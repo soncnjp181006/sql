@@ -19,6 +19,11 @@
 --   18. sp_post_inventory_purchase    : Duyệt & ghi sổ phiếu nhập kho
 --   19. sp_post_inventory_issue       : Duyệt & ghi sổ phiếu xuất kho (kiểm tra đủ tồn)
 --   20. sp_close_day                  : Kết ca / chốt quỹ & đối soát cuối ngày
+--   21. sp_admin_set_employee_salary  : Admin thiết lập hình thức & mức lương nhân viên
+--   22. sp_calculate_payroll          : Tính lương nhân viên theo công đã duyệt
+--   23. sp_settle_order_payment       : Thu ngân xác nhận thu tiền cho giao dịch pending
+--   24. sp_open_day                   : Mở ca / nhận bàn giao quỹ đầu ca
+--   25. sp_approve_day_closing        : Quản lý duyệt phiếu kết ca pending_approval
 
 DROP PROCEDURE IF EXISTS `sp_login`;
 DROP PROCEDURE IF EXISTS `sp_bootstrap_admin`;
@@ -40,6 +45,11 @@ DROP PROCEDURE IF EXISTS `sp_create_order_refund`;
 DROP PROCEDURE IF EXISTS `sp_post_inventory_purchase`;
 DROP PROCEDURE IF EXISTS `sp_post_inventory_issue`;
 DROP PROCEDURE IF EXISTS `sp_close_day`;
+DROP PROCEDURE IF EXISTS `sp_admin_set_employee_salary`;
+DROP PROCEDURE IF EXISTS `sp_calculate_payroll`;
+DROP PROCEDURE IF EXISTS `sp_settle_order_payment`;
+DROP PROCEDURE IF EXISTS `sp_open_day`;
+DROP PROCEDURE IF EXISTS `sp_approve_day_closing`;
 
 DELIMITER $$
 
@@ -1027,7 +1037,7 @@ BEGIN
   END IF;
 END$$
 
--- 15. Hủy món hoặc hủy toàn bộ đơn (có duyệt)
+-- 15. Hủy món hoặc hủy toàn bộ đơn (có duyệt, hỗ trợ hủy một phần số lượng)
 CREATE PROCEDURE `sp_void_order_item`(
   IN p_void_id VARCHAR(512),
   IN p_order_id VARCHAR(512),
@@ -1043,8 +1053,17 @@ BEGIN
   DECLARE v_order_status VARCHAR(32);
   DECLARE v_table_id VARCHAR(512);
   DECLARE v_item_status VARCHAR(32);
+  DECLARE v_item_qty DOUBLE DEFAULT 0;
+  DECLARE v_void_qty DOUBLE DEFAULT 1;
   DECLARE v_paid_cnt INT DEFAULT 0;
+  DECLARE v_active_items INT DEFAULT 0;
   DECLARE v_other_open INT DEFAULT 0;
+
+  SET v_void_qty = COALESCE(p_quantity, 1);
+
+  IF v_void_qty <= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số lượng hủy phải lớn hơn 0';
+  END IF;
 
   IF p_reason IS NULL OR CHAR_LENGTH(TRIM(p_reason)) = 0 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lý do hủy không được để trống';
@@ -1081,8 +1100,13 @@ BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Đơn hàng không tồn tại hoặc không còn ở trạng thái mở để hủy';
   END IF;
 
+  SELECT COUNT(*) INTO v_paid_cnt FROM `order_payment` WHERE `order` = p_order_id AND `status` = 'paid';
+  IF v_paid_cnt > 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Đơn hàng đã có thanh toán, hãy lập hoàn tiền thay vì hủy';
+  END IF;
+
   IF p_order_item_id IS NOT NULL THEN
-    SELECT `kitchen_status` INTO v_item_status
+    SELECT `kitchen_status`, `quantity` INTO v_item_status, v_item_qty
     FROM `order_item`
     WHERE id = p_order_item_id AND `order` = p_order_id AND deleted_at IS NULL
     LIMIT 1;
@@ -1093,14 +1117,30 @@ BEGIN
     IF v_item_status = 'cancelled' THEN
       SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Món này đã được hủy trước đó';
     END IF;
-
-    UPDATE `order_item` SET `kitchen_status` = 'cancelled' WHERE id = p_order_item_id;
-  ELSE
-    SELECT COUNT(*) INTO v_paid_cnt FROM `order_payment` WHERE `order` = p_order_id AND `status` = 'paid';
-    IF v_paid_cnt > 0 THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Đơn hàng đã có thanh toán, hãy lập hoàn tiền thay vì hủy đơn';
+    IF v_void_qty > v_item_qty THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số lượng hủy vượt quá số lượng món hiện có';
     END IF;
 
+    IF v_void_qty < v_item_qty THEN
+      UPDATE `order_item` SET `quantity` = `quantity` - v_void_qty WHERE id = p_order_item_id;
+    ELSE
+      UPDATE `order_item` SET `kitchen_status` = 'cancelled' WHERE id = p_order_item_id;
+
+      SELECT COUNT(*) INTO v_active_items
+      FROM `order_item`
+      WHERE `order` = p_order_id AND deleted_at IS NULL AND `kitchen_status` <> 'cancelled';
+
+      IF v_active_items = 0 THEN
+        UPDATE `order` SET `status` = 'voided' WHERE id = p_order_id;
+        IF v_table_id IS NOT NULL THEN
+          SELECT COUNT(*) INTO v_other_open FROM `order` WHERE `table` = v_table_id AND id <> p_order_id AND `status` = 'open' AND deleted_at IS NULL;
+          IF v_other_open = 0 THEN
+            UPDATE `floor_table` SET `status` = 'available' WHERE id = v_table_id;
+          END IF;
+        END IF;
+      END IF;
+    END IF;
+  ELSE
     UPDATE `order` SET `status` = 'voided' WHERE id = p_order_id;
     UPDATE `order_item` SET `kitchen_status` = 'cancelled' WHERE `order` = p_order_id AND `kitchen_status` <> 'cancelled';
 
@@ -1115,7 +1155,7 @@ BEGIN
   INSERT INTO `order_void` (
     `id`, `order`, `order_item`, `quantity`, `reason`, `voided_by`, `approved_by`, `created_at`
   ) VALUES (
-    p_void_id, p_order_id, p_order_item_id, COALESCE(p_quantity, 1), p_reason, p_voided_by, p_approved_by, NOW(3)
+    p_void_id, p_order_id, p_order_item_id, v_void_qty, p_reason, p_voided_by, p_approved_by, NOW(3)
   );
 END$$
 
@@ -1171,9 +1211,9 @@ BEGIN
   WHERE id = p_order_id AND deleted_at IS NULL
   LIMIT 1;
 
-  IF v_order_status IS NULL OR v_order_status = 'voided' THEN
+  IF v_order_status IS NULL OR v_order_status <> 'open' THEN
     SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Đơn hàng không tồn tại hoặc đã bị hủy';
+      SET MESSAGE_TEXT = 'Đơn hàng không tồn tại hoặc không ở trạng thái mở để thanh toán';
   END IF;
 
   SELECT COUNT(*) INTO v_pt_ok FROM `payment_type` WHERE id = p_payment_type_id AND deleted_at IS NULL;
@@ -1185,6 +1225,31 @@ BEGIN
   IF p_amount IS NULL OR p_amount <= 0 THEN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'Số tiền thanh toán phải lớn hơn 0';
+  END IF;
+
+  SELECT COALESCE(SUM(oi.quantity * oi.price), 0) INTO v_items_total
+  FROM `order_item` oi
+  WHERE oi.`order` = p_order_id AND oi.deleted_at IS NULL AND oi.kitchen_status <> 'cancelled';
+
+  SELECT COALESCE(SUM(oim.price), 0) INTO v_mods_total
+  FROM `order_item_modifier` oim
+  JOIN `order_item` oi ON oi.id = oim.order_item
+  WHERE oi.`order` = p_order_id AND oi.deleted_at IS NULL AND oi.kitchen_status <> 'cancelled';
+
+  SET v_order_total = v_items_total + v_mods_total + COALESCE(v_order_svc, 0);
+
+  IF v_order_total <= 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Đơn hàng chưa có món hợp lệ để thanh toán';
+  END IF;
+
+  SELECT COALESCE(SUM(amount), 0) INTO v_paid_total
+  FROM `order_payment`
+  WHERE `order` = p_order_id AND `status` = 'paid';
+
+  IF v_final_status = 'paid' AND (v_paid_total + p_amount) > (v_order_total + 0.01) THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Số tiền thanh toán vượt quá số tiền còn phải thu của đơn hàng';
   END IF;
 
   SELECT COUNT(*) INTO v_creator_ok
@@ -1226,7 +1291,7 @@ BEGIN
     FROM `day_closing`
     WHERE `status` = 'closed'
       AND v_final_paid_at >= `date_from`
-      AND v_final_paid_at <= `date_to`;
+      AND v_final_paid_at < `date_to`;
 
     IF v_closed_conflict > 0 THEN
       SIGNAL SQLSTATE '45000'
@@ -1265,22 +1330,9 @@ BEGIN
     SET `cashier` = COALESCE(`cashier`, p_received_by)
     WHERE id = p_order_id;
 
-    SELECT COALESCE(SUM(oi.quantity * oi.price), 0) INTO v_items_total
-    FROM `order_item` oi
-    WHERE oi.`order` = p_order_id AND oi.deleted_at IS NULL AND oi.kitchen_status <> 'cancelled';
+    SET v_paid_total = v_paid_total + p_amount;
 
-    SELECT COALESCE(SUM(oim.price), 0) INTO v_mods_total
-    FROM `order_item_modifier` oim
-    JOIN `order_item` oi ON oi.id = oim.order_item
-    WHERE oi.`order` = p_order_id AND oi.deleted_at IS NULL AND oi.kitchen_status <> 'cancelled';
-
-    SET v_order_total = v_items_total + v_mods_total + COALESCE(v_order_svc, 0);
-
-    SELECT COALESCE(SUM(amount), 0) INTO v_paid_total
-    FROM `order_payment`
-    WHERE `order` = p_order_id AND `status` = 'paid';
-
-    IF v_order_status = 'open' AND v_order_total > 0 AND v_paid_total >= (v_order_total - 0.01) THEN
+    IF v_paid_total >= (v_order_total - 0.01) THEN
       UPDATE `order`
       SET `status` = 'completed',
           `completed_at` = COALESCE(`completed_at`, v_final_paid_at)
@@ -1293,6 +1345,112 @@ BEGIN
         IF v_other_open = 0 THEN
           UPDATE `floor_table` SET `status` = 'available' WHERE id = v_order_table;
         END IF;
+      END IF;
+    END IF;
+  END IF;
+END$$
+
+-- 23. Thu ngân xác nhận thu tiền cho giao dịch thanh toán đang chờ (pending -> paid)
+CREATE PROCEDURE `sp_settle_order_payment`(
+  IN p_payment_id VARCHAR(512),
+  IN p_received_by VARCHAR(512),
+  IN p_paid_at DATETIME(3)
+)
+BEGIN
+  DECLARE v_order_id VARCHAR(512);
+  DECLARE v_amount DOUBLE DEFAULT 0;
+  DECLARE v_pay_status VARCHAR(32);
+  DECLARE v_order_status VARCHAR(32);
+  DECLARE v_order_table VARCHAR(512);
+  DECLARE v_order_svc DOUBLE DEFAULT 0;
+  DECLARE v_receiver_ok INT DEFAULT 0;
+  DECLARE v_closed_conflict INT DEFAULT 0;
+  DECLARE v_items_total DOUBLE DEFAULT 0;
+  DECLARE v_mods_total DOUBLE DEFAULT 0;
+  DECLARE v_order_total DOUBLE DEFAULT 0;
+  DECLARE v_paid_total DOUBLE DEFAULT 0;
+  DECLARE v_other_open INT DEFAULT 0;
+  DECLARE v_final_paid_at DATETIME(3);
+
+  SET v_final_paid_at = COALESCE(p_paid_at, NOW(3));
+
+  SELECT op.`order`, op.amount, op.status, o.status, o.`table`, o.service_charge
+  INTO v_order_id, v_amount, v_pay_status, v_order_status, v_order_table, v_order_svc
+  FROM `order_payment` op
+  JOIN `order` o ON o.id = op.`order` AND o.deleted_at IS NULL
+  WHERE op.id = p_payment_id
+  LIMIT 1;
+
+  IF v_order_id IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Không tìm thấy giao dịch thanh toán';
+  END IF;
+
+  IF v_pay_status <> 'pending' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chỉ có thể xác nhận thu tiền cho giao dịch ở trạng thái pending';
+  END IF;
+
+  IF v_order_status <> 'open' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Đơn hàng không còn ở trạng thái mở để thu tiền';
+  END IF;
+
+  SELECT COUNT(*) INTO v_receiver_ok
+  FROM `user` u
+  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  WHERE u.id = p_received_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
+    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('payment.receive')), 0) = 1);
+
+  IF v_receiver_ok = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chỉ Thu ngân, Quản lý hoặc Admin mới có quyền xác nhận thu tiền';
+  END IF;
+
+  SELECT COUNT(*) INTO v_closed_conflict
+  FROM `day_closing`
+  WHERE `status` = 'closed' AND v_final_paid_at >= `date_from` AND v_final_paid_at < `date_to`;
+
+  IF v_closed_conflict > 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Thời điểm thanh toán nằm trong ca đã chốt quỹ kết ca';
+  END IF;
+
+  SELECT COALESCE(SUM(oi.quantity * oi.price), 0) INTO v_items_total
+  FROM `order_item` oi
+  WHERE oi.`order` = v_order_id AND oi.deleted_at IS NULL AND oi.kitchen_status <> 'cancelled';
+
+  SELECT COALESCE(SUM(oim.price), 0) INTO v_mods_total
+  FROM `order_item_modifier` oim
+  JOIN `order_item` oi ON oi.id = oim.order_item
+  WHERE oi.`order` = v_order_id AND oi.deleted_at IS NULL AND oi.kitchen_status <> 'cancelled';
+
+  SET v_order_total = v_items_total + v_mods_total + COALESCE(v_order_svc, 0);
+
+  SELECT COALESCE(SUM(amount), 0) INTO v_paid_total
+  FROM `order_payment`
+  WHERE `order` = v_order_id AND `status` = 'paid';
+
+  IF (v_paid_total + v_amount) > (v_order_total + 0.01) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số tiền thanh toán vượt quá số tiền còn phải thu của đơn hàng';
+  END IF;
+
+  UPDATE `order_payment`
+  SET `status` = 'paid',
+      `received_by` = p_received_by,
+      `paid_at` = v_final_paid_at
+  WHERE id = p_payment_id;
+
+  UPDATE `order` SET `cashier` = COALESCE(`cashier`, p_received_by) WHERE id = v_order_id;
+
+  IF (v_paid_total + v_amount) >= (v_order_total - 0.01) THEN
+    UPDATE `order`
+    SET `status` = 'completed',
+        `completed_at` = COALESCE(`completed_at`, v_final_paid_at)
+    WHERE id = v_order_id;
+
+    IF v_order_table IS NOT NULL THEN
+      SELECT COUNT(*) INTO v_other_open
+      FROM `order`
+      WHERE `table` = v_order_table AND id <> v_order_id AND `status` = 'open' AND deleted_at IS NULL;
+      IF v_other_open = 0 THEN
+        UPDATE `floor_table` SET `status` = 'available' WHERE id = v_order_table;
       END IF;
     END IF;
   END IF;
@@ -1374,16 +1532,18 @@ BEGIN
     END IF;
   END IF;
 
-  IF p_payment_type_id IS NOT NULL THEN
-    SELECT COUNT(*) INTO v_pt_ok FROM `payment_type` WHERE id = p_payment_type_id AND deleted_at IS NULL;
-    IF v_pt_ok = 0 THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Hình thức hoàn tiền không tồn tại';
-    END IF;
+  IF p_payment_type_id IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Hình thức hoàn tiền không được để trống';
+  END IF;
+
+  SELECT COUNT(*) INTO v_pt_ok FROM `payment_type` WHERE id = p_payment_type_id AND deleted_at IS NULL;
+  IF v_pt_ok = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Hình thức hoàn tiền không tồn tại';
   END IF;
 
   SELECT COUNT(*) INTO v_closed_conflict
   FROM `day_closing`
-  WHERE `status` = 'closed' AND v_created >= `date_from` AND v_created <= `date_to`;
+  WHERE `status` = 'closed' AND v_created >= `date_from` AND v_created < `date_to`;
   IF v_closed_conflict > 0 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Thời điểm hoàn tiền nằm trong ca đã chốt quỹ kết ca';
   END IF;
@@ -1446,14 +1606,23 @@ BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phiếu nhập kho không tồn tại hoặc không ở trạng thái draft';
   END IF;
 
-  SELECT COUNT(*), COALESCE(SUM(total_cost), 0)
-  INTO v_item_cnt, v_total
+  SELECT COUNT(*)
+  INTO v_item_cnt
   FROM `inventory_purchase_item`
   WHERE `purchase` = p_purchase_id AND `quantity` > 0;
 
   IF v_item_cnt = 0 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phiếu nhập kho chưa có dòng nguyên liệu hợp lệ';
   END IF;
+
+  UPDATE `inventory_purchase_item`
+  SET `total_cost` = `quantity` * `unit_price`
+  WHERE `purchase` = p_purchase_id AND `quantity` > 0 AND `unit_price` >= 0;
+
+  SELECT COALESCE(SUM(total_cost), 0)
+  INTO v_total
+  FROM `inventory_purchase_item`
+  WHERE `purchase` = p_purchase_id AND `quantity` > 0;
 
   UPDATE `inventory_item` ii
   JOIN (
@@ -1538,6 +1707,11 @@ BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nguyên liệu trong kho không đủ số lượng để xuất';
   END IF;
 
+  UPDATE `inventory_issue_item` isi
+  JOIN `inventory_item` ii ON ii.id = isi.`item`
+  SET isi.`unit_cost` = ii.`average_price`
+  WHERE isi.`issue` = p_issue_id AND isi.`unit_cost` <= 0;
+
   UPDATE `inventory_item` ii
   JOIN (
     SELECT `item`, SUM(`quantity`) AS req_qty
@@ -1553,7 +1727,89 @@ BEGIN
   WHERE id = p_issue_id;
 END$$
 
--- 20. Kết ca / chốt quỹ cuối ngày (tách hoàn tiền mặt vs phi tiền mặt, kiểm tra chồng lấn)
+-- 24. Mở ca & nhận tiền bàn giao từ ca trước
+CREATE PROCEDURE `sp_open_day`(
+  IN p_closing_id VARCHAR(512),
+  IN p_shift_id VARCHAR(512),
+  IN p_scheduled_shift_id VARCHAR(512),
+  IN p_opened_by VARCHAR(512),
+  IN p_date_from DATETIME(3),
+  IN p_opening_balance DOUBLE,
+  IN p_notes TEXT
+)
+BEGIN
+  DECLARE v_can_open INT DEFAULT 0;
+  DECLARE v_shift_ok INT DEFAULT 0;
+  DECLARE v_sched_shift VARCHAR(512);
+  DECLARE v_open_cnt INT DEFAULT 0;
+  DECLARE v_prev_id VARCHAR(512);
+  DECLARE v_prev_handover DOUBLE DEFAULT 0;
+  DECLARE v_prev_handover_to VARCHAR(512);
+  DECLARE v_start_at DATETIME(3);
+
+  SET v_start_at = COALESCE(p_date_from, NOW(3));
+
+  SELECT COUNT(*) INTO v_can_open
+  FROM `user` u
+  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  WHERE u.id = p_opened_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
+    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('day_closing.open')), 0) = 1);
+
+  IF v_can_open = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chỉ Thu ngân, Quản lý hoặc Admin mới có quyền mở ca';
+  END IF;
+
+  IF COALESCE(p_opening_balance, 0) < 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca không được âm';
+  END IF;
+
+  SELECT COUNT(*) INTO v_open_cnt FROM `day_closing` WHERE `status` = 'open';
+  IF v_open_cnt > 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Đang có ca mở chưa kết ca';
+  END IF;
+
+  IF p_shift_id IS NOT NULL THEN
+    SELECT COUNT(*) INTO v_shift_ok FROM `shift` WHERE id = p_shift_id AND deleted_at IS NULL;
+    IF v_shift_ok = 0 THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Ca làm không tồn tại';
+    END IF;
+  END IF;
+
+  IF p_scheduled_shift_id IS NOT NULL THEN
+    SELECT `shift` INTO v_sched_shift FROM `scheduled_shift` WHERE id = p_scheduled_shift_id LIMIT 1;
+    IF v_sched_shift IS NULL THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lịch phân ca không tồn tại';
+    END IF;
+    IF p_shift_id IS NOT NULL AND v_sched_shift <> p_shift_id THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lịch phân ca không khớp với ca làm';
+    END IF;
+  END IF;
+
+  SELECT `id`, `handover_cash`, `handover_to`
+  INTO v_prev_id, v_prev_handover, v_prev_handover_to
+  FROM `day_closing`
+  WHERE `status` = 'closed' AND `date_to` <= v_start_at
+  ORDER BY `date_to` DESC
+  LIMIT 1;
+
+  IF v_prev_id IS NOT NULL THEN
+    IF ABS(COALESCE(p_opening_balance, 0) - v_prev_handover) > 0.01 THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca phải khớp với tiền bàn giao của ca trước';
+    END IF;
+    IF v_prev_handover_to IS NOT NULL AND v_prev_handover_to <> p_opened_by THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Người mở ca không khớp với nhân viên nhận bàn giao ca trước';
+    END IF;
+  END IF;
+
+  INSERT INTO `day_closing` (
+    `id`, `shift`, `scheduled_shift`, `opened_by`, `date_from`, `opening_balance`, `status`, `notes`
+  ) VALUES (
+    p_closing_id, p_shift_id, p_scheduled_shift_id, p_opened_by, v_start_at, COALESCE(p_opening_balance, 0), 'open', p_notes
+  );
+END$$
+
+-- 20. Kết ca / chốt quỹ cuối ngày (tách hoàn tiền mặt vs phi tiền mặt, kiểm tra chồng lấn & tiền bàn giao ca)
 CREATE PROCEDURE `sp_close_day`(
   IN p_closing_id VARCHAR(512),
   IN p_shift_id VARCHAR(512),
@@ -1565,27 +1821,41 @@ CREATE PROCEDURE `sp_close_day`(
   IN p_date_to DATETIME(3),
   IN p_opening_balance DOUBLE,
   IN p_actual_cash DOUBLE,
+  IN p_cash_withdrawn DOUBLE,
+  IN p_handover_to VARCHAR(512),
   IN p_notes TEXT
 )
 BEGIN
   DECLARE v_can_close INT DEFAULT 0;
   DECLARE v_can_approve INT DEFAULT 0;
   DECLARE v_opener_ok INT DEFAULT 0;
+  DECLARE v_handover_ok INT DEFAULT 0;
   DECLARE v_approver_is_admin INT DEFAULT 0;
   DECLARE v_shift_ok INT DEFAULT 0;
   DECLARE v_sched_shift VARCHAR(512);
+  DECLARE v_existing_status VARCHAR(32);
+  DECLARE v_existing_open_bal DOUBLE DEFAULT 0;
+  DECLARE v_existing_opened_by VARCHAR(512);
+  DECLARE v_existing_date_from DATETIME(3);
+  DECLARE v_prev_id VARCHAR(512);
+  DECLARE v_prev_handover DOUBLE DEFAULT 0;
+  DECLARE v_prev_handover_to VARCHAR(512);
   DECLARE v_overlap_cnt INT DEFAULT 0;
   DECLARE v_total_cash DOUBLE DEFAULT 0;
   DECLARE v_total_other DOUBLE DEFAULT 0;
   DECLARE v_cash_refunds DOUBLE DEFAULT 0;
   DECLARE v_other_refunds DOUBLE DEFAULT 0;
   DECLARE v_expenses DOUBLE DEFAULT 0;
+  DECLARE v_opening_bal DOUBLE DEFAULT 0;
   DECLARE v_closing_balance DOUBLE DEFAULT 0;
   DECLARE v_expected_cash DOUBLE DEFAULT 0;
+  DECLARE v_actual_cash DOUBLE DEFAULT 0;
+  DECLARE v_withdrawn DOUBLE DEFAULT 0;
+  DECLARE v_handover_cash DOUBLE DEFAULT 0;
   DECLARE v_variance DOUBLE DEFAULT 0;
   DECLARE v_final_status VARCHAR(32);
 
-  IF p_date_from IS NULL OR p_date_to IS NULL OR p_date_to < p_date_from THEN
+  IF p_date_from IS NULL OR p_date_to IS NULL OR p_date_to <= p_date_from THEN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'Khoảng thời gian kết ca không hợp lệ';
   END IF;
@@ -1613,6 +1883,16 @@ BEGIN
     WHERE u.id = p_opened_by AND u.employment_status = 'active' AND u.deleted_at IS NULL;
     IF v_opener_ok = 0 THEN
       SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên mở ca không hợp lệ hoặc đã ngừng hoạt động';
+    END IF;
+  END IF;
+
+  IF p_handover_to IS NOT NULL THEN
+    SELECT COUNT(*) INTO v_handover_ok
+    FROM `user` u
+    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+    WHERE u.id = p_handover_to AND u.employment_status = 'active' AND u.deleted_at IS NULL;
+    IF v_handover_ok = 0 THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên nhận bàn giao ca không hợp lệ hoặc đã ngừng hoạt động';
     END IF;
   END IF;
 
@@ -1657,15 +1937,59 @@ BEGIN
     END IF;
   END IF;
 
+  SELECT `status`, `opening_balance`, `opened_by`, `date_from`
+  INTO v_existing_status, v_existing_open_bal, v_existing_opened_by, v_existing_date_from
+  FROM `day_closing`
+  WHERE `id` = p_closing_id
+  LIMIT 1;
+
+  IF v_existing_status IS NOT NULL AND v_existing_status <> 'open' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phiếu kết ca đã tồn tại và không ở trạng thái mở';
+  END IF;
+
+  IF v_existing_status = 'open' THEN
+    SET v_opening_bal = v_existing_open_bal;
+    IF p_opening_balance IS NOT NULL AND ABS(p_opening_balance - v_opening_bal) > 0.01 THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca không khớp với phiếu đã mở ca';
+    END IF;
+  ELSE
+    SET v_opening_bal = COALESCE(p_opening_balance, 0);
+    IF v_opening_bal < 0 THEN
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca không được âm';
+    END IF;
+
+    SELECT `id`, `handover_cash`, `handover_to`
+    INTO v_prev_id, v_prev_handover, v_prev_handover_to
+    FROM `day_closing`
+    WHERE `status` = 'closed' AND `date_to` <= p_date_from
+    ORDER BY `date_to` DESC
+    LIMIT 1;
+
+    IF v_prev_id IS NOT NULL THEN
+      IF ABS(v_opening_bal - v_prev_handover) > 0.01 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca phải khớp với tiền bàn giao của ca trước';
+      END IF;
+      IF v_prev_handover_to IS NOT NULL AND COALESCE(p_opened_by, p_closed_by) <> v_prev_handover_to THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Người mở ca không khớp với nhân viên nhận bàn giao ca trước';
+      END IF;
+    END IF;
+  END IF;
+
   SELECT COUNT(*) INTO v_overlap_cnt
   FROM `day_closing`
-  WHERE `status` = 'closed'
-    AND p_date_from < `date_to`
+  WHERE `id` <> p_closing_id
+    AND `status` IN ('open', 'pending_approval', 'closed')
+    AND p_date_from < COALESCE(`date_to`, p_date_to)
     AND p_date_to > `date_from`;
 
   IF v_overlap_cnt > 0 THEN
     SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Khoảng thời gian này bị chồng lấn với phiếu kết ca đã chốt trước đó';
+      SET MESSAGE_TEXT = 'Khoảng thời gian này bị chồng lấn với ca đang mở hoặc phiếu kết ca khác';
+  END IF;
+
+  SET v_withdrawn = COALESCE(p_cash_withdrawn, 0);
+  IF v_withdrawn < 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tiền rút/nộp quỹ không được âm';
   END IF;
 
   SELECT
@@ -1676,7 +2000,8 @@ BEGIN
   JOIN `payment_type` pt ON pt.id = op.payment_type
   WHERE op.status = 'paid'
     AND op.day_closing IS NULL
-    AND op.paid_at BETWEEN p_date_from AND p_date_to;
+    AND op.paid_at >= p_date_from
+    AND op.paid_at < p_date_to;
 
   SELECT
     COALESCE(SUM(CASE WHEN pt.type = 'cash' OR rf.payment_type IS NULL THEN rf.amount ELSE 0 END), 0),
@@ -1685,36 +2010,280 @@ BEGIN
   FROM `order_refund` rf
   LEFT JOIN `payment_type` pt ON pt.id = rf.payment_type
   WHERE rf.day_closing IS NULL
-    AND rf.created_at BETWEEN p_date_from AND p_date_to;
+    AND rf.created_at >= p_date_from
+    AND rf.created_at < p_date_to;
 
   SET v_expenses = v_cash_refunds + v_other_refunds;
-  SET v_closing_balance = COALESCE(p_opening_balance, 0) + v_total_cash + v_total_other - v_expenses;
-  SET v_expected_cash = COALESCE(p_opening_balance, 0) + v_total_cash - v_cash_refunds;
-  SET v_variance = COALESCE(p_actual_cash, v_expected_cash) - v_expected_cash;
+  SET v_closing_balance = v_opening_bal + v_total_cash + v_total_other - v_expenses;
+  SET v_expected_cash = v_opening_bal + v_total_cash - v_cash_refunds;
+  SET v_actual_cash = COALESCE(p_actual_cash, v_expected_cash);
+  SET v_variance = v_actual_cash - v_expected_cash;
+
+  IF v_withdrawn > (v_actual_cash + 0.01) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tiền rút/nộp quỹ không được vượt quá tiền mặt thực kiểm';
+  END IF;
+
+  SET v_handover_cash = v_actual_cash - v_withdrawn;
   SET v_final_status = IF(p_approved_by IS NULL, 'pending_approval', 'closed');
 
-  INSERT INTO `day_closing` (
-    `id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`,
-    `date_from`, `date_to`, `opening_balance`, `total_cash`, `total_other_payments`,
-    `expenses`, `closing_balance`, `actual_cash`, `cash_variance`,
-    `status`, `notes`, `closed_at`
-  ) VALUES (
-    p_closing_id, p_shift_id, p_scheduled_shift_id, p_opened_by, p_closed_by, p_approved_by,
-    p_date_from, p_date_to, COALESCE(p_opening_balance, 0), v_total_cash, v_total_other,
-    v_expenses, v_closing_balance, COALESCE(p_actual_cash, v_expected_cash), v_variance,
-    v_final_status, p_notes, NOW(3)
-  );
+  IF v_existing_status = 'open' THEN
+    UPDATE `day_closing`
+    SET `shift` = COALESCE(p_shift_id, `shift`),
+        `scheduled_shift` = COALESCE(p_scheduled_shift_id, `scheduled_shift`),
+        `opened_by` = COALESCE(p_opened_by, `opened_by`),
+        `closed_by` = p_closed_by,
+        `approved_by` = p_approved_by,
+        `handover_to` = p_handover_to,
+        `date_from` = COALESCE(p_date_from, `date_from`),
+        `date_to` = p_date_to,
+        `total_cash` = v_total_cash,
+        `total_other_payments` = v_total_other,
+        `expenses` = v_expenses,
+        `closing_balance` = v_closing_balance,
+        `actual_cash` = v_actual_cash,
+        `cash_variance` = v_variance,
+        `cash_withdrawn` = v_withdrawn,
+        `handover_cash` = v_handover_cash,
+        `status` = v_final_status,
+        `notes` = COALESCE(p_notes, `notes`),
+        `closed_at` = NOW(3)
+    WHERE `id` = p_closing_id;
+  ELSE
+    INSERT INTO `day_closing` (
+      `id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `handover_to`,
+      `date_from`, `date_to`, `opening_balance`, `total_cash`, `total_other_payments`,
+      `expenses`, `closing_balance`, `actual_cash`, `cash_variance`,
+      `cash_withdrawn`, `handover_cash`, `status`, `notes`, `closed_at`
+    ) VALUES (
+      p_closing_id, p_shift_id, p_scheduled_shift_id, COALESCE(p_opened_by, p_closed_by), p_closed_by, p_approved_by, p_handover_to,
+      p_date_from, p_date_to, v_opening_bal, v_total_cash, v_total_other,
+      v_expenses, v_closing_balance, v_actual_cash, v_variance,
+      v_withdrawn, v_handover_cash, v_final_status, p_notes, NOW(3)
+    );
+  END IF;
+
+  IF v_final_status = 'closed' THEN
+    UPDATE `order_payment`
+    SET `day_closing` = p_closing_id
+    WHERE `status` = 'paid'
+      AND `day_closing` IS NULL
+      AND `paid_at` >= p_date_from
+      AND `paid_at` < p_date_to;
+
+    UPDATE `order_refund`
+    SET `day_closing` = p_closing_id
+    WHERE `day_closing` IS NULL
+      AND `created_at` >= p_date_from
+      AND `created_at` < p_date_to;
+  END IF;
+END$$
+
+-- 25. Quản lý / Admin duyệt phiếu kết ca đang chờ duyệt (pending_approval -> closed)
+CREATE PROCEDURE `sp_approve_day_closing`(
+  IN p_closing_id VARCHAR(512),
+  IN p_approved_by VARCHAR(512)
+)
+BEGIN
+  DECLARE v_can_approve INT DEFAULT 0;
+  DECLARE v_approver_is_admin INT DEFAULT 0;
+  DECLARE v_status VARCHAR(32);
+  DECLARE v_closed_by VARCHAR(512);
+  DECLARE v_date_from DATETIME(3);
+  DECLARE v_date_to DATETIME(3);
+  DECLARE v_opening_bal DOUBLE DEFAULT 0;
+  DECLARE v_actual_cash DOUBLE DEFAULT 0;
+  DECLARE v_withdrawn DOUBLE DEFAULT 0;
+  DECLARE v_total_cash DOUBLE DEFAULT 0;
+  DECLARE v_total_other DOUBLE DEFAULT 0;
+  DECLARE v_cash_refunds DOUBLE DEFAULT 0;
+  DECLARE v_other_refunds DOUBLE DEFAULT 0;
+  DECLARE v_expenses DOUBLE DEFAULT 0;
+  DECLARE v_closing_balance DOUBLE DEFAULT 0;
+  DECLARE v_expected_cash DOUBLE DEFAULT 0;
+  DECLARE v_variance DOUBLE DEFAULT 0;
+
+  SELECT COUNT(*), MAX(IF(u.user_role = 'role-admin', 1, 0))
+  INTO v_can_approve, v_approver_is_admin
+  FROM `user` u
+  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  WHERE u.id = p_approved_by AND u.employment_status = 'active' AND u.deleted_at IS NULL
+    AND (COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('day_closing.approve')), 0) = 1);
+
+  IF v_can_approve = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chỉ Quản lý hoặc Admin mới có quyền duyệt kết ca';
+  END IF;
+
+  SELECT `status`, `closed_by`, `date_from`, `date_to`, `opening_balance`, `actual_cash`, `cash_withdrawn`
+  INTO v_status, v_closed_by, v_date_from, v_date_to, v_opening_bal, v_actual_cash, v_withdrawn
+  FROM `day_closing`
+  WHERE id = p_closing_id
+  LIMIT 1;
+
+  IF v_status IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Không tìm thấy phiếu kết ca';
+  END IF;
+
+  IF v_status <> 'pending_approval' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chỉ có thể duyệt phiếu kết ca ở trạng thái pending_approval';
+  END IF;
+
+  IF p_approved_by = v_closed_by AND v_approver_is_admin = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên không được tự duyệt phiếu kết ca của chính mình';
+  END IF;
+
+  SELECT
+    COALESCE(SUM(CASE WHEN pt.type = 'cash' THEN op.amount ELSE 0 END), 0),
+    COALESCE(SUM(CASE WHEN pt.type <> 'cash' THEN op.amount ELSE 0 END), 0)
+  INTO v_total_cash, v_total_other
+  FROM `order_payment` op
+  JOIN `payment_type` pt ON pt.id = op.payment_type
+  WHERE op.status = 'paid' AND op.day_closing IS NULL
+    AND op.paid_at >= v_date_from AND op.paid_at < v_date_to;
+
+  SELECT
+    COALESCE(SUM(CASE WHEN pt.type = 'cash' OR rf.payment_type IS NULL THEN rf.amount ELSE 0 END), 0),
+    COALESCE(SUM(CASE WHEN pt.type <> 'cash' AND rf.payment_type IS NOT NULL THEN rf.amount ELSE 0 END), 0)
+  INTO v_cash_refunds, v_other_refunds
+  FROM `order_refund` rf
+  LEFT JOIN `payment_type` pt ON pt.id = rf.payment_type
+  WHERE rf.day_closing IS NULL
+    AND rf.created_at >= v_date_from AND rf.created_at < v_date_to;
+
+  SET v_expenses = v_cash_refunds + v_other_refunds;
+  SET v_closing_balance = v_opening_bal + v_total_cash + v_total_other - v_expenses;
+  SET v_expected_cash = v_opening_bal + v_total_cash - v_cash_refunds;
+  SET v_variance = v_actual_cash - v_expected_cash;
+
+  UPDATE `day_closing`
+  SET `approved_by` = p_approved_by,
+      `total_cash` = v_total_cash,
+      `total_other_payments` = v_total_other,
+      `expenses` = v_expenses,
+      `closing_balance` = v_closing_balance,
+      `cash_variance` = v_variance,
+      `handover_cash` = v_actual_cash - v_withdrawn,
+      `status` = 'closed'
+  WHERE id = p_closing_id;
 
   UPDATE `order_payment`
   SET `day_closing` = p_closing_id
-  WHERE `status` = 'paid'
-    AND `day_closing` IS NULL
-    AND `paid_at` BETWEEN p_date_from AND p_date_to;
+  WHERE `status` = 'paid' AND `day_closing` IS NULL
+    AND `paid_at` >= v_date_from AND `paid_at` < v_date_to;
 
   UPDATE `order_refund`
   SET `day_closing` = p_closing_id
   WHERE `day_closing` IS NULL
-    AND `created_at` BETWEEN p_date_from AND p_date_to;
+    AND `created_at` >= v_date_from AND `created_at` < v_date_to;
+END$$
+
+-- 21. Admin thiết lập mức lương theo giờ cho nhân viên
+CREATE PROCEDURE `sp_admin_set_employee_salary`(
+  IN p_admin_id VARCHAR(512),
+  IN p_target_user_id VARCHAR(512),
+  IN p_salary DOUBLE
+)
+BEGIN
+  DECLARE v_is_admin INT DEFAULT 0;
+  DECLARE v_target_exists INT DEFAULT 0;
+
+  SELECT COUNT(*) INTO v_is_admin
+  FROM `user` u
+  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  WHERE u.id = p_admin_id
+    AND u.employment_status = 'active'
+    AND u.deleted_at IS NULL
+    AND (u.user_role = 'role-admin' OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1);
+
+  IF v_is_admin = 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Chỉ Admin mới có quyền thiết lập lương nhân viên';
+  END IF;
+
+  SELECT COUNT(*) INTO v_target_exists
+  FROM `user`
+  WHERE id = p_target_user_id AND deleted_at IS NULL;
+
+  IF v_target_exists = 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Không tìm thấy tài khoản nhân viên';
+  END IF;
+
+  IF p_salary IS NULL OR p_salary < 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Lương phải lớn hơn hoặc bằng 0';
+  END IF;
+
+  UPDATE `user`
+  SET `salary` = p_salary
+  WHERE id = p_target_user_id;
+END$$
+
+-- 22. Tính lương nhân viên theo công thức: ca x số giờ làm việc x lương (không lương thưởng)
+-- Công thức:
+--   tong_luong = ROUND(SUM(he_so_ca * (work_minutes / 60) * user.salary), 0)
+--   (chỉ tính các bản ghi chấm công đã duyệt time_entry.status = 'approved')
+CREATE PROCEDURE `sp_calculate_payroll`(
+  IN p_actor_id VARCHAR(512),
+  IN p_date_from DATETIME(3),
+  IN p_date_to DATETIME(3)
+)
+BEGIN
+  DECLARE v_has_perm INT DEFAULT 0;
+
+  SELECT COUNT(*) INTO v_has_perm
+  FROM `user` u
+  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  WHERE u.id = p_actor_id
+    AND u.employment_status = 'active'
+    AND u.deleted_at IS NULL
+    AND (
+      COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1
+      OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('attendance.approve')), 0) = 1
+    );
+
+  IF v_has_perm = 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Chỉ Admin hoặc Quản lý mới có quyền tính lương nhân viên';
+  END IF;
+
+  IF p_date_from IS NULL OR p_date_to IS NULL OR p_date_to < p_date_from THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Khoảng thời gian tính lương không hợp lệ';
+  END IF;
+
+  SELECT
+    u.id AS user_id,
+    u.employee_number AS ma_nv,
+    CONCAT(u.last_name, ' ', u.first_name) AS ho_ten,
+    r.name AS vai_tro,
+    u.salary AS luong_gio,
+    COUNT(CASE WHEN te.status = 'approved' THEN 1 END) AS so_ca_duyet,
+    COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) AS tong_phut_lam,
+    ROUND(COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) / 60, 2) AS tong_gio_lam,
+    ROUND(
+      COALESCE(
+        SUM(
+          CASE
+            WHEN te.status = 'approved'
+              THEN COALESCE(s.salary_multiplier, 1) * (te.work_minutes / 60) * u.salary
+            ELSE 0
+          END
+        ),
+        0
+      ),
+      0
+    ) AS tong_luong
+  FROM `user` u
+  JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  LEFT JOIN `time_entry` te
+    ON te.`user` = u.id
+    AND te.clock_in BETWEEN p_date_from AND p_date_to
+  LEFT JOIN `scheduled_shift` ss ON ss.id = te.scheduled_shift
+  LEFT JOIN `shift` s ON s.id = ss.shift AND s.deleted_at IS NULL
+  WHERE u.deleted_at IS NULL
+  GROUP BY u.id, u.employee_number, u.last_name, u.first_name, r.name, u.salary
+  ORDER BY u.employee_number;
 END$$
 
 DELIMITER ;
