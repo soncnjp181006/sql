@@ -1,6 +1,3 @@
--- Schema tối giản cho Hệ thống quản lý nhà hàng (MySQL 8.0 / InnoDB / utf8mb4_bin)
--- Tổng cộng: 33 bảng vật lý chia thành 6 nhóm nghiệp vụ cốt lõi.
-
 SET NAMES utf8mb4;
 
 -- ============================================================================
@@ -97,7 +94,7 @@ CREATE TABLE `time_entry` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 -- ============================================================================
--- 2. KHU VỰC & BÀN ĂN (3 bảng)
+-- 2. KHU VỰC, BÀN ĂN & KHÁCH HÀNG KHÔNG LOGIN (4 bảng)
 -- ============================================================================
 
 CREATE TABLE `floor` (
@@ -140,8 +137,22 @@ CREATE TABLE `order_type` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
+CREATE TABLE `customer` (
+  `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_bin NOT NULL,
+  `phone` varchar(32) COLLATE utf8mb4_bin NULL,
+  `email` varchar(255) COLLATE utf8mb4_bin NULL,
+  `address` text COLLATE utf8mb4_bin NULL,
+  `notes` text COLLATE utf8mb4_bin NULL,
+  `deleted_at` datetime(3) NULL,
+  `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  KEY `customer_phone_idx` (`phone`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
 -- ============================================================================
--- 3. THỰC ĐƠN, MÓN ĂN, TÙY CHỌN & ĐỊNH LƯỢNG (8 bảng)
+-- 3. THỰC ĐƠN, MÓN ĂN, TÙY CHỌN & ĐỊNH LƯỢNG (9 bảng)
 -- ============================================================================
 
 CREATE TABLE `category` (
@@ -235,11 +246,13 @@ CREATE TABLE `modifier_group` (
   `max_select` int NOT NULL DEFAULT 1,
   `priority` int NOT NULL DEFAULT 0,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
+  `updated_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
-  KEY `modifier_group_created_by_idx` (`created_by`)
+  KEY `modifier_group_created_by_idx` (`created_by`),
+  KEY `modifier_group_updated_by_idx` (`updated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `modifier` (
@@ -248,12 +261,14 @@ CREATE TABLE `modifier` (
   `name` varchar(255) COLLATE utf8mb4_bin NOT NULL,
   `price` double NOT NULL DEFAULT 0,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
+  `updated_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   KEY `modifier_group_idx` (`modifier_group`),
-  KEY `modifier_created_by_idx` (`created_by`)
+  KEY `modifier_created_by_idx` (`created_by`),
+  KEY `modifier_updated_by_idx` (`updated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `menu_item_modifier_group` (
@@ -277,16 +292,18 @@ CREATE TABLE `menu_item_recipe` (
   `item` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `quantity` double NOT NULL DEFAULT 0,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
+  `updated_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   UNIQUE KEY `menu_item_recipe_unique` (`menu_item`(250), `item`(250)),
   KEY `menu_item_recipe_item_idx` (`item`),
-  KEY `menu_item_recipe_created_by_idx` (`created_by`)
+  KEY `menu_item_recipe_created_by_idx` (`created_by`),
+  KEY `menu_item_recipe_updated_by_idx` (`updated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 -- ============================================================================
--- 4. ĐƠN HÀNG, BẾP, THANH TOÁN & HỦY/HOÀN (7 bảng + kitchen ở trên)
+-- 4. ĐƠN HÀNG, BẾP, THANH TOÁN & HỦY/HOÀN (7 bảng)
 -- ============================================================================
 
 CREATE TABLE `order` (
@@ -295,11 +312,14 @@ CREATE TABLE `order` (
   `table` varchar(512) COLLATE utf8mb4_bin NULL,
   `order_type` varchar(512) COLLATE utf8mb4_bin NULL,
   `scheduled_shift` varchar(512) COLLATE utf8mb4_bin NULL,
-  `user` varchar(512) COLLATE utf8mb4_bin NULL,
+  `customer` varchar(512) COLLATE utf8mb4_bin NULL,
+  `waiter` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `cashier` varchar(512) COLLATE utf8mb4_bin NULL,
   `order_source` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'pos',
   `customer_name` varchar(255) COLLATE utf8mb4_bin NULL,
+  `customer_phone` varchar(32) COLLATE utf8mb4_bin NULL,
+  `delivery_address` text COLLATE utf8mb4_bin NULL,
   `customer_arrived_at` datetime(3) NULL,
   `customer_type` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'walk_in',
   `covers` int NOT NULL DEFAULT 1,
@@ -317,7 +337,8 @@ CREATE TABLE `order` (
   KEY `order_table_idx` (`table`),
   KEY `order_type_idx` (`order_type`),
   KEY `order_scheduled_shift_idx` (`scheduled_shift`),
-  KEY `order_user_idx` (`user`),
+  KEY `order_customer_idx` (`customer`),
+  KEY `order_waiter_idx` (`waiter`),
   KEY `order_created_by_idx` (`created_by`),
   KEY `order_cashier_idx` (`cashier`),
   KEY `order_customer_arrived_idx` (`customer_arrived_at`)
@@ -377,9 +398,11 @@ CREATE TABLE `order_payment` (
   `order` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `payment_type` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `day_closing` varchar(512) COLLATE utf8mb4_bin NULL,
+  `customer` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `received_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `payer_name` varchar(255) COLLATE utf8mb4_bin NULL,
+  `payer_phone` varchar(32) COLLATE utf8mb4_bin NULL,
   `amount` double NOT NULL DEFAULT 0,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'paid',
   `paid_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -390,6 +413,7 @@ CREATE TABLE `order_payment` (
   KEY `order_payment_order_idx` (`order`),
   KEY `order_payment_payment_type_idx` (`payment_type`),
   KEY `order_payment_day_closing_idx` (`day_closing`),
+  KEY `order_payment_customer_idx` (`customer`),
   KEY `order_payment_created_by_idx` (`created_by`),
   KEY `order_payment_received_by_idx` (`received_by`),
   KEY `order_payment_status_paid_at_idx` (`status`, `paid_at`)

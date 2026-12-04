@@ -43,11 +43,13 @@ JOIN `floor` f ON f.id = ft.`floor`
 WHERE ft.deleted_at IS NULL
 ORDER BY f.priority, ft.priority;
 
--- Q4: Chi tiết hóa đơn (gồm tên & thời gian khách, tiền món hợp lệ + tiền topping/tùy chọn + phí phục vụ)
+-- Q4: Chi tiết hóa đơn (gồm thông tin khách hàng không login, tiền món hợp lệ + tiền topping/tùy chọn + phí phục vụ)
 SELECT
   o.order_number,
-  o.customer_name AS khach_hang,
+  COALESCE(cust.name, o.customer_name) AS khach_hang,
+  COALESCE(cust.phone, o.customer_phone) AS sdt_khach,
   o.customer_arrived_at AS thoi_gian_khach,
+  o.order_source AS nguon_don,
   COALESCE(ft.name, ot.name) AS vi_tri_hoac_loai,
   o.status,
   COALESCE(SUM(CASE WHEN oi.kitchen_status <> 'cancelled' THEN oi.quantity * oi.price ELSE 0 END), 0) AS tien_mon,
@@ -56,6 +58,7 @@ SELECT
   COALESCE(SUM(CASE WHEN oi.kitchen_status <> 'cancelled' THEN oi.quantity * oi.price ELSE 0 END), 0)
     + COALESCE(mod_sum.tien_topping, 0) + o.service_charge AS tong_thanh_toan
 FROM `order` o
+LEFT JOIN customer cust ON cust.id = o.customer
 LEFT JOIN floor_table ft ON ft.id = o.`table`
 LEFT JOIN order_type ot ON ot.id = o.order_type
 LEFT JOIN order_item oi ON oi.`order` = o.id
@@ -66,7 +69,7 @@ LEFT JOIN (
   WHERE oi2.kitchen_status <> 'cancelled'
   GROUP BY oi2.`order`
 ) mod_sum ON mod_sum.`order` = o.id
-GROUP BY o.id, o.order_number, khach_hang, thoi_gian_khach, vi_tri_hoac_loai, o.status, mod_sum.tien_topping, o.service_charge
+GROUP BY o.id, o.order_number, khach_hang, sdt_khach, thoi_gian_khach, nguon_don, vi_tri_hoac_loai, o.status, mod_sum.tien_topping, o.service_charge
 ORDER BY o.created_at;
 
 -- Q5: Danh sách món đang chờ / đang nấu tại từng trạm bếp (màn hình KDS bếp)
@@ -187,11 +190,13 @@ LEFT JOIN scheduled_shift ss ON ss.id = te.scheduled_shift
 LEFT JOIN shift s ON s.id = ss.shift
 ORDER BY te.clock_in;
 
--- Q13: Truy vết đầy đủ các tác nhân trên đơn hàng & thanh toán (tên & thời gian khách, ai tạo đơn, ai order món, ai chế biến, ai phục vụ, ai tạo thanh toán, ai thu tiền, ai trả tiền)
+-- Q13: Truy vết đầy đủ các tác nhân trên đơn hàng & thanh toán (khách hàng không login, người lên đơn, phục vụ, order món, bếp, thanh toán, thu ngân)
 SELECT
   o.order_number AS ma_don,
+  o.order_source AS nguon_don,
   COALESCE(ft.name, ot.name) AS ban_hoac_loai,
-  o.customer_name AS khach_hang,
+  COALESCE(cust.name, o.customer_name) AS khach_hang,
+  COALESCE(cust.phone, o.customer_phone) AS sdt_khach,
   o.customer_arrived_at AS thoi_gian_khach_den,
   o.customer_type AS loai_khach,
   CONCAT(ucr.last_name, ' ', ucr.first_name) AS nguoi_tao_don,
@@ -204,15 +209,17 @@ SELECT
   CONCAT(userv.last_name, ' ', userv.first_name) AS nguoi_phuc_vu_mon,
   pt.name AS hinh_thuc_thanh_toan,
   op.amount AS so_tien_tra,
-  op.payer_name AS nguoi_thanh_toan,
+  COALESCE(cust_pay.name, op.payer_name) AS nguoi_thanh_toan,
+  COALESCE(cust_pay.phone, op.payer_phone) AS sdt_nguoi_thanh_toan,
   CONCAT(upaycr.last_name, ' ', upaycr.first_name) AS nguoi_tao_thanh_toan,
   CONCAT(urec.last_name, ' ', urec.first_name) AS thu_ngan_nhan_tien,
   op.paid_at AS thoi_gian_thanh_toan
 FROM `order` o
+LEFT JOIN customer cust ON cust.id = o.customer
 LEFT JOIN floor_table ft ON ft.id = o.`table`
 LEFT JOIN order_type ot ON ot.id = o.order_type
 LEFT JOIN `user` ucr ON ucr.id = o.created_by
-LEFT JOIN `user` uw ON uw.id = o.user
+LEFT JOIN `user` uw ON uw.id = o.waiter
 LEFT JOIN order_item oi ON oi.`order` = o.id
 LEFT JOIN menu m ON m.id = oi.menu
 LEFT JOIN menu_item mi ON mi.id = oi.item
@@ -220,6 +227,7 @@ LEFT JOIN `user` uoi ON uoi.id = oi.created_by
 LEFT JOIN `user` uprep ON uprep.id = oi.prepared_by
 LEFT JOIN `user` userv ON userv.id = oi.served_by
 LEFT JOIN order_payment op ON op.`order` = o.id
+LEFT JOIN customer cust_pay ON cust_pay.id = op.customer
 LEFT JOIN payment_type pt ON pt.id = op.payment_type
 LEFT JOIN `user` upaycr ON upaycr.id = op.created_by
 LEFT JOIN `user` urec ON urec.id = op.received_by

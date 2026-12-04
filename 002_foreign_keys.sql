@@ -1,4 +1,4 @@
--- Khóa ngoại cho schema tối giản Hệ thống quản lý nhà hàng (82 khóa ngoại)
+-- Khóa ngoại cho schema chuẩn hóa Hệ thống quản lý nhà hàng (87 khóa ngoại)
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- 1. Nhân sự, phân quyền & ca làm
@@ -31,20 +31,24 @@ ALTER TABLE `menu_menu_item` ADD CONSTRAINT `menu_menu_item_menu_item_fk` FOREIG
 ALTER TABLE `menu_menu_item` ADD CONSTRAINT `menu_menu_item_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `menu_menu_item` ADD CONSTRAINT `menu_menu_item_updated_by_fk` FOREIGN KEY (`updated_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `modifier_group` ADD CONSTRAINT `modifier_group_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `modifier_group` ADD CONSTRAINT `modifier_group_updated_by_fk` FOREIGN KEY (`updated_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `modifier` ADD CONSTRAINT `modifier_group_fk` FOREIGN KEY (`modifier_group`) REFERENCES `modifier_group` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE `modifier` ADD CONSTRAINT `modifier_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `modifier` ADD CONSTRAINT `modifier_updated_by_fk` FOREIGN KEY (`updated_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `menu_item_modifier_group` ADD CONSTRAINT `menu_item_modifier_group_menu_item_fk` FOREIGN KEY (`menu_item`) REFERENCES `menu_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE `menu_item_modifier_group` ADD CONSTRAINT `menu_item_modifier_group_modifier_group_fk` FOREIGN KEY (`modifier_group`) REFERENCES `modifier_group` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE `menu_item_modifier_group` ADD CONSTRAINT `menu_item_modifier_group_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `menu_item_recipe` ADD CONSTRAINT `menu_item_recipe_menu_item_fk` FOREIGN KEY (`menu_item`) REFERENCES `menu_item` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE `menu_item_recipe` ADD CONSTRAINT `menu_item_recipe_item_fk` FOREIGN KEY (`item`) REFERENCES `inventory_item` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 ALTER TABLE `menu_item_recipe` ADD CONSTRAINT `menu_item_recipe_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `menu_item_recipe` ADD CONSTRAINT `menu_item_recipe_updated_by_fk` FOREIGN KEY (`updated_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- 4. Đơn hàng, bếp, thanh toán & hủy/hoàn
 ALTER TABLE `order` ADD CONSTRAINT `order_table_fk` FOREIGN KEY (`table`) REFERENCES `floor_table` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order` ADD CONSTRAINT `order_order_type_fk` FOREIGN KEY (`order_type`) REFERENCES `order_type` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order` ADD CONSTRAINT `order_scheduled_shift_fk` FOREIGN KEY (`scheduled_shift`) REFERENCES `scheduled_shift` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE `order` ADD CONSTRAINT `order_user_fk` FOREIGN KEY (`user`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `order` ADD CONSTRAINT `order_customer_fk` FOREIGN KEY (`customer`) REFERENCES `customer` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `order` ADD CONSTRAINT `order_waiter_fk` FOREIGN KEY (`waiter`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order` ADD CONSTRAINT `order_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order` ADD CONSTRAINT `order_cashier_fk` FOREIGN KEY (`cashier`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order_item` ADD CONSTRAINT `order_item_order_fk` FOREIGN KEY (`order`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
@@ -59,6 +63,7 @@ ALTER TABLE `order_item_modifier` ADD CONSTRAINT `order_item_modifier_modifier_f
 ALTER TABLE `order_payment` ADD CONSTRAINT `order_payment_order_fk` FOREIGN KEY (`order`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE `order_payment` ADD CONSTRAINT `order_payment_payment_type_fk` FOREIGN KEY (`payment_type`) REFERENCES `payment_type` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 ALTER TABLE `order_payment` ADD CONSTRAINT `order_payment_day_closing_fk` FOREIGN KEY (`day_closing`) REFERENCES `day_closing` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `order_payment` ADD CONSTRAINT `order_payment_customer_fk` FOREIGN KEY (`customer`) REFERENCES `customer` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order_payment` ADD CONSTRAINT `order_payment_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order_payment` ADD CONSTRAINT `order_payment_received_by_fk` FOREIGN KEY (`received_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order_void` ADD CONSTRAINT `order_void_order_fk` FOREIGN KEY (`order`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
