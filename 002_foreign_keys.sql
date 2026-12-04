@@ -1,7 +1,9 @@
--- Khóa ngoại cho schema chuẩn hóa Hệ thống quản lý nhà hàng (88 khóa ngoại)
+-- Khóa ngoại cho schema chuẩn hóa Hệ thống quản lý nhà hàng (87 khóa ngoại)
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- 1. Nhân sự, phân quyền & ca làm
+ALTER TABLE `employee` ADD CONSTRAINT `employee_account_fk` FOREIGN KEY (`id`) REFERENCES `account` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE `admin` ADD CONSTRAINT `admin_account_fk` FOREIGN KEY (`id`) REFERENCES `account` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE `employee` ADD CONSTRAINT `employee_user_role_fk` FOREIGN KEY (`user_role`) REFERENCES `user_role` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `employee` ADD CONSTRAINT `employee_user_shift_fk` FOREIGN KEY (`user_shift`) REFERENCES `shift` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `account` ADD CONSTRAINT `account_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `account` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
@@ -99,6 +101,3 @@ ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_closed_by_fk` FOREIGN KEY 
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_approved_by_fk` FOREIGN KEY (`approved_by`) REFERENCES `account` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 SET FOREIGN_KEY_CHECKS = 1;
-
-ALTER TABLE `employee` ADD CONSTRAINT `employee_account_fk` FOREIGN KEY (`id`) REFERENCES `account` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
-ALTER TABLE `admin` ADD CONSTRAINT `admin_account_fk` FOREIGN KEY (`id`) REFERENCES `account` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
