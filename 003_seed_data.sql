@@ -21,8 +21,8 @@ INSERT INTO `account` (`id`, `login`, `password`, `first_name`, `last_name`, `ph
   ('u-chef1', 'bep1', SHA2('Bep@123', 256), 'Bảo', 'Phạm Quốc', '0901000004', 'bao.pq@nhahang.vn', 'u-admin'),
   ('u-bar1', 'phache1', SHA2('Phache@123', 256), 'Anh', 'Võ Lan', '0901000005', 'anh.vl@nhahang.vn', 'u-admin');
 
-INSERT INTO `admin` (`id`, `notes`) VALUES
-  ('u-admin', 'Tài khoản quản trị hệ thống (không phải nhân viên)');
+INSERT INTO `admin` (`id`) VALUES
+  ('u-admin');
 
 INSERT INTO `employee` (`id`, `employee_number`, `gender`, `date_of_birth`, `address`, `user_role`, `user_shift`, `hire_date`, `salary`, `employment_status`) VALUES
   ('u-mgr', 'NV001', 'male', '1992-04-15', '12 Láng Hạ, Đống Đa, Hà Nội', 'role-mgr', 'shift-morning', '2024-01-10', 75000, 'active'),
@@ -38,23 +38,23 @@ INSERT INTO `scheduled_shift` (`id`, `user`, `shift`, `created_by`, `work_date`,
   ('ss-04', 'u-bar1', 'shift-morning', 'u-mgr', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'in_progress', 'Quầy pha chế ca sáng'),
   ('ss-05', 'u-bar1', 'shift-afternoon', 'u-mgr', '2026-12-03', '2026-12-03 15:00:00', '2026-12-03 23:00:00', 'scheduled', 'Tăng ca chiều quầy bar');
 
-INSERT INTO `time_entry` (`id`, `user`, `scheduled_shift`, `clock_in`, `clock_out`, `late_minutes`, `early_leave_minutes`, `work_minutes`, `status`, `approved_by`, `notes`) VALUES
-  ('te-01', 'u-cashier', 'ss-01', '2026-12-03 06:58:00', '2026-12-03 15:05:00', 0, 0, 487, 'approved', 'u-mgr', 'Đúng giờ'),
-  ('te-02', 'u-waiter1', 'ss-02', '2026-12-03 07:10:00', '2026-12-03 15:00:00', 10, 0, 470, 'approved', 'u-mgr', 'Đi muộn 10 phút do kẹt xe'),
-  ('te-03', 'u-chef1', 'ss-03', '2026-12-03 06:55:00', NULL, 0, 0, 0, 'open', NULL, 'Đang trong ca bếp'),
-  ('te-04', 'u-bar1', 'ss-04', '2026-12-03 06:57:00', NULL, 0, 0, 0, 'open', NULL, 'Đang trực quầy pha chế');
+INSERT INTO `time_entry` (`id`, `user`, `scheduled_shift`, `clock_in`, `clock_out`, `status`, `approved_by`, `notes`) VALUES
+  ('te-01', 'u-cashier', 'ss-01', '2026-12-03 06:58:00', '2026-12-03 15:05:00', 'approved', 'u-mgr', 'Đúng giờ'),
+  ('te-02', 'u-waiter1', 'ss-02', '2026-12-03 07:10:00', '2026-12-03 15:00:00', 'approved', 'u-mgr', 'Đi muộn 10 phút do kẹt xe'),
+  ('te-03', 'u-chef1', 'ss-03', '2026-12-03 06:55:00', NULL, 'open', NULL, 'Đang trong ca bếp'),
+  ('te-04', 'u-bar1', 'ss-04', '2026-12-03 06:57:00', NULL, 'open', NULL, 'Đang trực quầy pha chế');
 
 -- 2. KHU VỰC, BÀN ĂN & KHÁCH HÀNG KHÔNG LOGIN (4 bảng)
 INSERT INTO `floor` (`id`, `name`, `priority`) VALUES
   ('floor-1', 'Tầng 1 - Sảnh chính', 1),
   ('floor-2', 'Tầng 2 - Phòng VIP', 2);
 
-INSERT INTO `floor_table` (`id`, `floor`, `assigned_waiter`, `name`, `number`, `capacity`, `status`, `qr_token`, `priority`) VALUES
-  ('tbl-101', 'floor-1', 'u-waiter1', 'Bàn 101', '101', 4, 'available', 'QR-101', 1),
-  ('tbl-102', 'floor-1', 'u-waiter1', 'Bàn 102', '102', 4, 'occupied', 'QR-102', 2),
-  ('tbl-103', 'floor-1', 'u-waiter1', 'Bàn 103', '103', 6, 'available', 'QR-103', 3),
-  ('tbl-201', 'floor-2', 'u-waiter1', 'VIP 201', '201', 8, 'reserved', 'QR-201', 1),
-  ('tbl-202', 'floor-2', 'u-waiter1', 'VIP 202', '202', 10, 'occupied', 'QR-202', 2);
+INSERT INTO `floor_table` (`id`, `floor`, `assigned_waiter`, `name`, `number`, `capacity`, `qr_token`, `priority`) VALUES
+  ('tbl-101', 'floor-1', 'u-waiter1', 'Bàn 101', '101', 4, 'QR-101', 1),
+  ('tbl-102', 'floor-1', 'u-waiter1', 'Bàn 102', '102', 4, 'QR-102', 2),
+  ('tbl-103', 'floor-1', 'u-waiter1', 'Bàn 103', '103', 6, 'QR-103', 3),
+  ('tbl-201', 'floor-2', 'u-waiter1', 'VIP 201', '201', 8, 'QR-201', 1),
+  ('tbl-202', 'floor-2', 'u-waiter1', 'VIP 202', '202', 10, 'QR-202', 2);
 
 INSERT INTO `order_type` (`id`, `name`, `allow_service_charges`, `priority`) VALUES
   ('ot-dinein', 'Tại bàn', 1, 1),
@@ -120,13 +120,13 @@ INSERT INTO `modifier` (`id`, `modifier_group`, `name`, `price`, `created_by`, `
   ('mod-ice-normal', 'mg-ice', 'Đá bình thường', 0, 'u-admin', 'u-admin'),
   ('mod-sugar-50', 'mg-sugar', '50% đường', 0, 'u-admin', 'u-admin');
 
-INSERT INTO `menu_item_modifier_group` (`id`, `menu_item`, `modifier_group`, `is_required`, `priority`, `created_by`) VALUES
-  ('mimg-01', 'mi-pho', 'mg-topping', 0, 1, 'u-admin'),
-  ('mimg-02', 'mi-tradao', 'mg-topping', 0, 1, 'u-admin'),
-  ('mimg-03', 'mi-tradao', 'mg-ice', 1, 2, 'u-admin'),
-  ('mimg-04', 'mi-tradao', 'mg-sugar', 1, 3, 'u-admin'),
-  ('mimg-05', 'mi-caphe', 'mg-ice', 1, 1, 'u-admin'),
-  ('mimg-06', 'mi-caphe', 'mg-sugar', 1, 2, 'u-admin');
+INSERT INTO `menu_item_modifier_group` (`id`, `menu_item`, `modifier_group`, `priority`, `created_by`) VALUES
+  ('mimg-01', 'mi-pho', 'mg-topping', 1, 'u-admin'),
+  ('mimg-02', 'mi-tradao', 'mg-topping', 1, 'u-admin'),
+  ('mimg-03', 'mi-tradao', 'mg-ice', 2, 'u-admin'),
+  ('mimg-04', 'mi-tradao', 'mg-sugar', 3, 'u-admin'),
+  ('mimg-05', 'mi-caphe', 'mg-ice', 1, 'u-admin'),
+  ('mimg-06', 'mi-caphe', 'mg-sugar', 2, 'u-admin');
 
 -- 5. KHO NGUYÊN LIỆU & NHÀ CUNG CẤP (nhập - xuất khớp tồn kho thực tế)
 INSERT INTO `inventory_category` (`id`, `name`, `priority`) VALUES
@@ -162,31 +162,31 @@ INSERT INTO `menu_item_recipe` (`id`, `menu_item`, `item`, `quantity`, `created_
   ('mir-06', 'mi-tradao', 'ing-peach', 0.10, 'u-bar1', 'u-mgr'),
   ('mir-07', 'mi-caphe', 'ing-milk', 0.08, 'u-bar1', 'u-mgr');
 
-INSERT INTO `inventory_purchase` (`id`, `invoice_number`, `supplier`, `created_by`, `approved_by`, `status`, `total_amount`, `comments`, `created_at`) VALUES
-  ('pur-01', 'PN-202612-01', 'sup-meat', 'u-mgr', 'u-admin', 'posted', 6672000, 'Nhập thịt tươi & bánh phở đầu ngày', '2026-12-03 06:30:00'),
-  ('pur-02', 'PN-202612-02', 'sup-bev', 'u-mgr', 'u-admin', 'posted', 1438000, 'Nhập nguyên liệu quầy bar', '2026-12-03 06:45:00');
+INSERT INTO `inventory_purchase` (`id`, `invoice_number`, `supplier`, `created_by`, `approved_by`, `status`, `comments`, `created_at`) VALUES
+  ('pur-01', 'PN-202612-01', 'sup-meat', 'u-mgr', 'u-admin', 'posted', 'Nhập thịt tươi & bánh phở đầu ngày', '2026-12-03 06:30:00'),
+  ('pur-02', 'PN-202612-02', 'sup-bev', 'u-mgr', 'u-admin', 'posted', 'Nhập nguyên liệu quầy bar', '2026-12-03 06:45:00');
 
-INSERT INTO `inventory_purchase_item` (`id`, `purchase`, `item`, `quantity`, `unit_price`, `total_cost`, `expiry_date`) VALUES
-  ('pi-01', 'pur-01', 'ing-beef', 20, 240000, 4800000, '2026-12-06'),
-  ('pi-02', 'pur-01', 'ing-pork', 12, 145000, 1740000, '2026-12-05'),
-  ('pi-03', 'pur-01', 'ing-noodle', 6, 22000, 132000, '2026-12-04'),
-  ('pi-04', 'pur-02', 'ing-tea', 10, 65000, 650000, '2027-06-01'),
-  ('pi-05', 'pur-02', 'ing-peach', 5, 52000, 260000, '2027-03-01'),
-  ('pi-06', 'pur-02', 'ing-milk', 22, 24000, 528000, '2027-05-01');
+INSERT INTO `inventory_purchase_item` (`id`, `purchase`, `item`, `quantity`, `unit_price`, `expiry_date`) VALUES
+  ('pi-01', 'pur-01', 'ing-beef', 20, 240000, '2026-12-06'),
+  ('pi-02', 'pur-01', 'ing-pork', 12, 145000, '2026-12-05'),
+  ('pi-03', 'pur-01', 'ing-noodle', 6, 22000, '2026-12-04'),
+  ('pi-04', 'pur-02', 'ing-tea', 10, 65000, '2027-06-01'),
+  ('pi-05', 'pur-02', 'ing-peach', 5, 52000, '2027-03-01'),
+  ('pi-06', 'pur-02', 'ing-milk', 22, 24000, '2027-05-01');
 
 -- 4. ĐƠN HÀNG, MÓN TRONG ĐƠN, TÙY CHỌN, THANH TOÁN, HỦY/HOÀN & KẾT CA
-INSERT INTO `payment_type` (`id`, `name`, `type`) VALUES
-  ('pt-transfer', 'Chuyển khoản QR', 'bank_transfer'),
-  ('pt-card', 'Thẻ ATM / Visa', 'card');
+INSERT INTO `payment_type` (`id`, `name`) VALUES
+  ('pt-transfer', 'Chuyển khoản QR'),
+  ('pt-card', 'Thẻ ATM / Visa');
 
 -- Đơn hàng gắn khách hàng không login (`customer` + snapshot thông tin) & đầy đủ tác nhân nhân viên
-INSERT INTO `order` (`id`, `order_number`, `table`, `order_type`, `scheduled_shift`, `customer`, `waiter`, `created_by`, `cashier`, `order_source`, `customer_name`, `customer_phone`, `delivery_address`, `customer_arrived_at`, `customer_type`, `covers`, `status`, `service_charge`, `notes`, `created_at`, `completed_at`) VALUES
-  ('ord-01', 'ORD-20261203-01', 'tbl-101', 'ot-dinein', 'ss-02', 'cust-01', 'u-waiter1', 'u-waiter1', 'u-cashier', 'pos', 'Nguyễn Văn An', '0912345001', NULL, '2026-12-03 08:05:00', 'walk_in', 3, 'completed', 10000, 'Khách bàn 101 ăn sáng', '2026-12-03 08:10:00', '2026-12-03 09:05:00'),
-  ('ord-02', 'ORD-20261203-02', 'tbl-102', 'ot-dinein', 'ss-02', 'cust-03', 'u-waiter1', 'u-waiter1', NULL, 'pos', 'Anh Tuấn', '0912345003', NULL, '2026-12-03 11:15:00', 'walk_in', 2, 'open', 0, 'Đang phục vụ bàn 102', '2026-12-03 11:20:00', NULL),
-  ('ord-03', 'ORD-20261203-03', NULL, 'ot-takeaway', 'ss-01', 'cust-02', NULL, 'u-cashier', 'u-cashier', 'counter', 'Trần Thị Bình', '0912345002', NULL, '2026-12-03 11:42:00', 'takeaway', 1, 'completed', 0, 'Khách đặt mang về', '2026-12-03 11:45:00', '2026-12-03 12:00:00'),
-  ('ord-04', 'ORD-20261203-04', 'tbl-103', 'ot-dinein', 'ss-02', 'cust-04', 'u-waiter1', 'u-waiter1', 'u-cashier', 'pos', 'Chị Lan', '0912345004', NULL, '2026-12-03 12:10:00', 'walk_in', 2, 'refunded', 0, 'Hoàn tiền 1 món gỏi cuốn', '2026-12-03 12:15:00', '2026-12-03 12:50:00'),
-  ('ord-05', 'ORD-20261203-05', NULL, 'ot-delivery', 'ss-05', 'cust-05', NULL, 'u-cashier', 'u-cashier', 'phone', 'Hoàng Quốc Việt', '0912345005', '120 Hoàng Quốc Việt, Cầu Giấy, Hà Nội', '2026-12-03 15:10:00', 'delivery', 1, 'completed', 0, 'Giao hàng ca chiều', '2026-12-03 15:12:00', '2026-12-03 15:35:00'),
-  ('ord-06', 'ORD-20261203-06', 'tbl-202', 'ot-dinein', 'ss-05', NULL, 'u-waiter1', NULL, NULL, 'qr', 'Khách QR VIP 202', NULL, NULL, '2026-12-03 15:20:00', 'qr_guest', 4, 'open', 0, 'Khách quét QR bàn tự gọi món không login', '2026-12-03 15:20:00', NULL);
+INSERT INTO `order` (`id`, `order_number`, `table`, `order_type`, `scheduled_shift`, `customer`, `waiter`, `created_by`, `order_source`, `customer_name`, `customer_phone`, `delivery_address`, `customer_arrived_at`, `customer_type`, `covers`, `status`, `service_charge`, `notes`, `created_at`, `completed_at`) VALUES
+  ('ord-01', 'ORD-20261203-01', 'tbl-101', 'ot-dinein', 'ss-02', 'cust-01', 'u-waiter1', 'u-waiter1', 'pos', 'Nguyễn Văn An', '0912345001', NULL, '2026-12-03 08:05:00', 'walk_in', 3, 'completed', 10000, 'Khách bàn 101 ăn sáng', '2026-12-03 08:10:00', '2026-12-03 09:05:00'),
+  ('ord-02', 'ORD-20261203-02', 'tbl-102', 'ot-dinein', 'ss-02', 'cust-03', 'u-waiter1', 'u-waiter1', 'pos', 'Anh Tuấn', '0912345003', NULL, '2026-12-03 11:15:00', 'walk_in', 2, 'open', 0, 'Đang phục vụ bàn 102', '2026-12-03 11:20:00', NULL),
+  ('ord-03', 'ORD-20261203-03', NULL, 'ot-takeaway', 'ss-01', 'cust-02', NULL, 'u-cashier', 'counter', 'Trần Thị Bình', '0912345002', NULL, '2026-12-03 11:42:00', 'takeaway', 1, 'completed', 0, 'Khách đặt mang về', '2026-12-03 11:45:00', '2026-12-03 12:00:00'),
+  ('ord-04', 'ORD-20261203-04', 'tbl-103', 'ot-dinein', 'ss-02', 'cust-04', 'u-waiter1', 'u-waiter1', 'pos', 'Chị Lan', '0912345004', NULL, '2026-12-03 12:10:00', 'walk_in', 2, 'refunded', 0, 'Hoàn tiền 1 món gỏi cuốn', '2026-12-03 12:15:00', '2026-12-03 12:50:00'),
+  ('ord-05', 'ORD-20261203-05', NULL, 'ot-delivery', 'ss-05', 'cust-05', NULL, 'u-cashier', 'phone', 'Hoàng Quốc Việt', '0912345005', '120 Hoàng Quốc Việt, Cầu Giấy, Hà Nội', '2026-12-03 15:10:00', 'delivery', 1, 'completed', 0, 'Giao hàng ca chiều', '2026-12-03 15:12:00', '2026-12-03 15:35:00'),
+  ('ord-06', 'ORD-20261203-06', 'tbl-202', 'ot-dinein', 'ss-05', NULL, 'u-waiter1', NULL, 'qr', 'Khách QR VIP 202', NULL, NULL, '2026-12-03 15:20:00', 'qr_guest', 4, 'open', 0, 'Khách quét QR bàn tự gọi món không login', '2026-12-03 15:20:00', NULL);
 
 INSERT INTO `order_item` (`id`, `order`, `item`, `menu`, `kitchen`, `quantity`, `price`, `kitchen_status`, `comments`, `created_by`, `prepared_by`, `served_by`, `completed_at`) VALUES
   ('oi-01', 'ord-01', 'mi-pho', 'menu-all', 'kit-hot', 2, 75000, 'served', 'Không hành', 'u-waiter1', 'u-chef1', 'u-waiter1', '2026-12-03 08:22:00'),
@@ -221,15 +221,15 @@ INSERT INTO `inventory_issue_item` (`id`, `issue`, `item`, `quantity`, `unit_cos
   ('ii-05', 'iss-02', 'ing-milk', 2.0, 24000, 'Xuất quầy pha chế');
 
 -- 6. KẾT CA CA SÁNG (chèn trước order_payment & order_refund để liên kết khóa ngoại day_closing)
-INSERT INTO `day_closing` (`id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `date_from`, `date_to`, `status`, `notes`, `closed_at`) VALUES
-  ('dc-20261203', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'closed', 'Kết ca sáng 03/12/2026', '2026-12-03 15:10:00');
+INSERT INTO `day_closing` (`id`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `date_from`, `date_to`, `status`, `notes`, `closed_at`) VALUES
+  ('dc-20261203', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'closed', 'Kết ca sáng 03/12/2026', '2026-12-03 15:10:00');
 
-INSERT INTO `order_payment` (`id`, `order`, `payment_type`, `day_closing`, `customer`, `created_by`, `received_by`, `payer_name`, `payer_phone`, `amount`, `status`, `paid_at`, `comments`) VALUES
-  ('pay-01', 'ord-01', 'pt-transfer', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 'Nguyễn Văn An', '0912345001', 150000, 'paid', '2026-12-03 09:05:00', 'Chuyển khoản'),
-  ('pay-02', 'ord-01', 'pt-transfer', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 'Nguyễn Văn An', '0912345001', 123000, 'paid', '2026-12-03 09:05:00', 'Chuyển khoản phần còn lại'),
-  ('pay-03', 'ord-03', 'pt-transfer', 'dc-20261203', 'cust-02', 'u-cashier', 'u-cashier', 'Trần Thị Bình', '0912345002', 120000, 'paid', '2026-12-03 12:00:00', 'Thanh toán mang đi'),
-  ('pay-04', 'ord-04', 'pt-card', 'dc-20261203', 'cust-04', 'u-waiter1', 'u-cashier', 'Chị Lan', '0912345004', 90000, 'paid', '2026-12-03 12:45:00', 'Quẹt thẻ trước khi hoàn món'),
-  ('pay-05', 'ord-05', 'pt-transfer', NULL, 'cust-05', 'u-cashier', 'u-cashier', 'Hoàng Quốc Việt', '0912345005', 75000, 'paid', '2026-12-03 15:35:00', 'Chuyển khoản đơn giao hàng ca chiều');
+INSERT INTO `order_payment` (`id`, `order`, `payment_type`, `day_closing`, `customer`, `created_by`, `received_by`, `amount`, `status`, `paid_at`, `comments`) VALUES
+  ('pay-01', 'ord-01', 'pt-transfer', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 150000, 'paid', '2026-12-03 09:05:00', 'Chuyển khoản'),
+  ('pay-02', 'ord-01', 'pt-transfer', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 123000, 'paid', '2026-12-03 09:05:00', 'Chuyển khoản phần còn lại'),
+  ('pay-03', 'ord-03', 'pt-transfer', 'dc-20261203', 'cust-02', 'u-cashier', 'u-cashier', 120000, 'paid', '2026-12-03 12:00:00', 'Thanh toán mang đi'),
+  ('pay-04', 'ord-04', 'pt-card', 'dc-20261203', 'cust-04', 'u-waiter1', 'u-cashier', 90000, 'paid', '2026-12-03 12:45:00', 'Quẹt thẻ trước khi hoàn món'),
+  ('pay-05', 'ord-05', 'pt-transfer', NULL, 'cust-05', 'u-cashier', 'u-cashier', 75000, 'paid', '2026-12-03 15:35:00', 'Chuyển khoản đơn giao hàng ca chiều');
 
 INSERT INTO `order_void` (`id`, `order`, `order_item`, `quantity`, `reason`, `voided_by`, `approved_by`, `created_at`) VALUES
   ('void-01', 'ord-01', 'oi-03', 1, 'Khách đổi ý trước khi bếp chế biến', 'u-waiter1', 'u-mgr', '2026-12-03 08:25:00');

@@ -50,7 +50,6 @@ ALTER TABLE `order` ADD CONSTRAINT `order_scheduled_shift_fk` FOREIGN KEY (`sche
 ALTER TABLE `order` ADD CONSTRAINT `order_customer_fk` FOREIGN KEY (`customer`) REFERENCES `customer` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order` ADD CONSTRAINT `order_waiter_fk` FOREIGN KEY (`waiter`) REFERENCES `employee` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order` ADD CONSTRAINT `order_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `account` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE `order` ADD CONSTRAINT `order_cashier_fk` FOREIGN KEY (`cashier`) REFERENCES `employee` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `order_item` ADD CONSTRAINT `order_item_order_fk` FOREIGN KEY (`order`) REFERENCES `order` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 ALTER TABLE `order_item` ADD CONSTRAINT `order_item_item_fk` FOREIGN KEY (`item`) REFERENCES `menu_item` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 ALTER TABLE `order_item` ADD CONSTRAINT `order_item_menu_fk` FOREIGN KEY (`menu`) REFERENCES `menu` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
@@ -94,7 +93,6 @@ ALTER TABLE `inventory_issue_item` ADD CONSTRAINT `inventory_issue_item_issue_fk
 ALTER TABLE `inventory_issue_item` ADD CONSTRAINT `inventory_issue_item_item_fk` FOREIGN KEY (`item`) REFERENCES `inventory_item` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- 6. Kết ca cuối ngày
-ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_shift_fk` FOREIGN KEY (`shift`) REFERENCES `shift` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_scheduled_shift_fk` FOREIGN KEY (`scheduled_shift`) REFERENCES `scheduled_shift` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_opened_by_fk` FOREIGN KEY (`opened_by`) REFERENCES `employee` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_closed_by_fk` FOREIGN KEY (`closed_by`) REFERENCES `employee` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;

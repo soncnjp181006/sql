@@ -177,7 +177,9 @@ test('Bước 4.1: Quản lý nhà hàng — Phân ca, chấm công và chặn t
   );
 
   const [rows] = await pool.query(
-    `SELECT u.login, r.name AS role_name, s.name AS shift_name, te.late_minutes, te.work_minutes, ss.status AS shift_status
+    `SELECT u.login, r.name AS role_name, s.name AS shift_name,
+       GREATEST(TIMESTAMPDIFF(MINUTE, ss.start_at, te.clock_in), 0) AS late_minutes,
+       IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) AS work_minutes, ss.status AS shift_status
      FROM time_entry te
      JOIN \`v_actor\` u ON u.id = te.user
      JOIN user_role r ON r.id = u.user_role
@@ -265,7 +267,7 @@ test('Bước 4.2: Khu vực, bàn ăn, khách hàng không login và Admin/Qu�
     "INSERT INTO modifier (id, modifier_group, name, price, created_by, updated_by) VALUES ('mod-egg', 'mg-topping', 'Trứng chần', 10000, 'u-admin', 'u-admin')",
   );
   await pool.query(
-    "INSERT INTO menu_item_modifier_group (id, menu_item, modifier_group, is_required, created_by) VALUES ('mimg-01', 'mi-pho', 'mg-topping', 0, 'u-admin')",
+    "INSERT INTO menu_item_modifier_group (id, menu_item, modifier_group, created_by) VALUES ('mimg-01', 'mi-pho', 'mg-topping', 'u-admin')",
   );
 
   const [menuRows] = await pool.query(
@@ -296,12 +298,12 @@ test('Bước 4.3: Kho nguyên liệu — Định lượng, duyệt nhập kho c
   );
 
   await pool.query(
-    `INSERT INTO inventory_purchase (id, invoice_number, supplier, created_by, status, total_amount)
-     VALUES ('pur-01', 'PN-001', 'sup-01', 'u-mgr', 'draft', 0)`,
+    `INSERT INTO inventory_purchase (id, invoice_number, supplier, created_by, status)
+     VALUES ('pur-01', 'PN-001', 'sup-01', 'u-mgr', 'draft')`,
   );
   await pool.query(
-    `INSERT INTO inventory_purchase_item (id, purchase, item, quantity, unit_price, total_cost)
-     VALUES ('pi-01', 'pur-01', 'ing-beef', 20, 240000, 4800000)`,
+    `INSERT INTO inventory_purchase_item (id, purchase, item, quantity, unit_price)
+     VALUES ('pi-01', 'pur-01', 'ing-beef', 20, 240000)`,
   );
 
   // Ghi sổ phiếu nhập tự cộng tồn và tính giá bình quân
@@ -337,8 +339,8 @@ test('Bước 4.3: Kho nguyên liệu — Định lượng, duyệt nhập kho c
 
 test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy/hoàn, thanh toán & kết ca tự động', async () => {
   await pool.query(
-    `INSERT INTO payment_type (id, name, type) VALUES
-     ('pt-transfer', 'Chuyển khoản QR', 'bank_transfer')`,
+    `INSERT INTO payment_type (id, name) VALUES
+     ('pt-transfer', 'Chuyển khoản QR')`,
   );
 
   // Đầu bếp không được lên đơn cho khách
@@ -361,8 +363,8 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   await pool.query(
     "CALL sp_create_order('ord-01', 'ORD-001', 'tbl-101', 'ot-dinein', 'ss-02', 'cust-01', 'u-waiter1', 'u-waiter1', 'pos', NULL, NULL, NULL, '2026-12-03 11:10:00', 'walk_in', 2, 10000, NULL)",
   );
-  const [[tbl101]] = await pool.query("SELECT status FROM floor_table WHERE id = 'tbl-101'");
-  assert.equal(tbl101.status, 'occupied');
+  const [[tbl101]] = await pool.query("SELECT COUNT(*) AS cnt FROM `order` WHERE `table` = 'tbl-101' AND status = 'open'");
+  assert.equal(Number(tbl101.cnt), 1);
 
   // Khách quét QR bàn 102 tự gọi món không cần login (created_by = NULL)
   await pool.query(
@@ -432,10 +434,10 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
     "CALL sp_create_order_payment('pay-02', 'ord-01', 'pt-transfer', NULL, 'u-waiter1', 'u-cashier', NULL, NULL, 70000, 'paid', '2026-12-03 12:02:00', 'Chuyển khoản')",
   );
 
-  const [[ordAfterPay]] = await pool.query("SELECT status, cashier, customer FROM `order` WHERE id = 'ord-01'");
-  assert.deepEqual(ordAfterPay, { status: 'completed', cashier: 'u-cashier', customer: 'cust-01' });
-  const [[tbl101After]] = await pool.query("SELECT status FROM floor_table WHERE id = 'tbl-101'");
-  assert.equal(tbl101After.status, 'available');
+  const [[ordAfterPay]] = await pool.query("SELECT status, customer FROM `order` WHERE id = 'ord-01'");
+  assert.deepEqual(ordAfterPay, { status: 'completed', customer: 'cust-01' });
+  const [[tbl101After]] = await pool.query("SELECT COUNT(*) AS cnt FROM `order` WHERE `table` = 'tbl-101' AND status = 'open'");
+  assert.equal(Number(tbl101After.cnt), 0);
 
   // Lập & duyệt hoàn tiền topping 10k (chặn hoàn vượt tổng đã thu)
   await assert.rejects(

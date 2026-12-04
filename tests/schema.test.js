@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
 const EXPECTED_TABLES = 36;
-const EXPECTED_FOREIGN_KEYS = 89;
+const EXPECTED_FOREIGN_KEYS = 87;
 const EXPECTED_PROCEDURES = 25;
 
 const CORE_TABLES = [
@@ -47,7 +47,7 @@ test('nạp đủ 36 bảng của hệ thống quản lý nhà hàng', async () 
   assert.equal(found.length, CORE_TABLES.length);
 });
 
-test('đủ 89 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
+test('đủ 87 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
   const [rows] = await pool.query(
     `SELECT COUNT(*) AS total FROM information_schema.table_constraints
      WHERE table_schema = ? AND constraint_type = 'FOREIGN KEY'`,

@@ -66,7 +66,6 @@ CREATE TABLE `employee` (
 
 CREATE TABLE `admin` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `notes` text COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`)
@@ -125,9 +124,6 @@ CREATE TABLE `time_entry` (
   `scheduled_shift` varchar(512) COLLATE utf8mb4_bin NULL,
   `clock_in` datetime(3) NOT NULL,
   `clock_out` datetime(3) NULL,
-  `late_minutes` int NOT NULL DEFAULT 0,
-  `early_leave_minutes` int NOT NULL DEFAULT 0,
-  `work_minutes` int NOT NULL DEFAULT 0,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'open',
   `approved_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `notes` text COLLATE utf8mb4_bin NULL,
@@ -160,7 +156,6 @@ CREATE TABLE `floor_table` (
   `name` varchar(128) COLLATE utf8mb4_bin NOT NULL,
   `number` varchar(64) COLLATE utf8mb4_bin NULL,
   `capacity` int NOT NULL DEFAULT 4,
-  `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'available',
   `qr_token` varchar(64) COLLATE utf8mb4_bin NULL,
   `priority` int NOT NULL DEFAULT 0,
   `deleted_at` datetime(3) NULL,
@@ -321,7 +316,6 @@ CREATE TABLE `menu_item_modifier_group` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `menu_item` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `modifier_group` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `is_required` tinyint(1) NOT NULL DEFAULT 0,
   `priority` int NOT NULL DEFAULT 0,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -361,7 +355,6 @@ CREATE TABLE `order` (
   `customer` varchar(512) COLLATE utf8mb4_bin NULL,
   `waiter` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
-  `cashier` varchar(512) COLLATE utf8mb4_bin NULL,
   `order_source` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'pos',
   `customer_name` varchar(255) COLLATE utf8mb4_bin NULL,
   `customer_phone` varchar(32) COLLATE utf8mb4_bin NULL,
@@ -386,7 +379,6 @@ CREATE TABLE `order` (
   KEY `order_customer_idx` (`customer`),
   KEY `order_waiter_idx` (`waiter`),
   KEY `order_created_by_idx` (`created_by`),
-  KEY `order_cashier_idx` (`cashier`),
   KEY `order_customer_arrived_idx` (`customer_arrived_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
@@ -432,7 +424,6 @@ CREATE TABLE `order_item_modifier` (
 CREATE TABLE `payment_type` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `name` varchar(128) COLLATE utf8mb4_bin NOT NULL,
-  `type` varchar(64) COLLATE utf8mb4_bin NOT NULL,
   `deleted_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
@@ -447,8 +438,6 @@ CREATE TABLE `order_payment` (
   `customer` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `received_by` varchar(512) COLLATE utf8mb4_bin NULL,
-  `payer_name` varchar(255) COLLATE utf8mb4_bin NULL,
-  `payer_phone` varchar(32) COLLATE utf8mb4_bin NULL,
   `amount` double NOT NULL DEFAULT 0,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'paid',
   `paid_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -568,7 +557,6 @@ CREATE TABLE `inventory_purchase` (
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `approved_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'draft',
-  `total_amount` double NOT NULL DEFAULT 0,
   `comments` text COLLATE utf8mb4_bin NULL,
   `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -586,7 +574,6 @@ CREATE TABLE `inventory_purchase_item` (
   `item` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `quantity` double NOT NULL DEFAULT 0,
   `unit_price` double NOT NULL DEFAULT 0,
-  `total_cost` double NOT NULL DEFAULT 0,
   `expiry_date` date NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
@@ -636,7 +623,6 @@ CREATE TABLE `inventory_issue_item` (
 
 CREATE TABLE `day_closing` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
-  `shift` varchar(512) COLLATE utf8mb4_bin NULL,
   `scheduled_shift` varchar(512) COLLATE utf8mb4_bin NULL,
   `opened_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `closed_by` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -649,7 +635,6 @@ CREATE TABLE `day_closing` (
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
-  KEY `day_closing_shift_idx` (`shift`),
   KEY `day_closing_scheduled_shift_idx` (`scheduled_shift`),
   KEY `day_closing_opened_by_idx` (`opened_by`),
   KEY `day_closing_closed_by_idx` (`closed_by`),

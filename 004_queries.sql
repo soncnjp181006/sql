@@ -35,9 +35,9 @@ SELECT
   COALESCE(ss.status, 'unscheduled') AS trang_thai_lich_ca,
   te.clock_in AS gio_vao_ca,
   te.clock_out AS gio_ra_ca,
-  te.late_minutes AS phut_di_muon,
-  te.early_leave_minutes AS phut_ve_som,
-  te.work_minutes AS tong_phut_lam,
+  GREATEST(TIMESTAMPDIFF(MINUTE, ss.start_at, te.clock_in), 0) AS phut_di_muon,
+  GREATEST(TIMESTAMPDIFF(MINUTE, te.clock_out, ss.end_at), 0) AS phut_ve_som,
+  IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) AS tong_phut_lam,
   te.status AS trang_thai_cham_cong,
   CONCAT(uap.last_name, ' ', uap.first_name) AS nguoi_duyet_cong
 FROM `time_entry` te
@@ -76,24 +76,19 @@ ORDER BY ngay_lam, ma_nv;
 -- NHÓM 2: KHU VỰC, BÀN ĂN & KHÁCH HÀNG KHÔNG LOGIN
 -- ============================================================================
 
--- Q3: Sơ đồ bàn theo từng khu vực, phục vụ phụ trách, mã QR, đơn mở & cảnh báo lệch trạng thái bàn
+-- Q3: Sơ đồ bàn theo từng khu vực, phục vụ phụ trách, mã QR và đơn mở
 SELECT
   f.name AS khu_vuc,
   ft.name AS ban,
   ft.number AS so_ban,
   ft.capacity AS suc_chua,
-  ft.status AS trang_thai_ban,
+  IF(COUNT(o.id) > 0, 'occupied', 'available') AS trang_thai_ban,
   ft.qr_token AS ma_qr_ban,
   CONCAT(uw.last_name, ' ', uw.first_name) AS phuc_vu_phu_trach_ban,
   COUNT(o.id) AS so_don_dang_mo,
   GROUP_CONCAT(DISTINCT o.order_number ORDER BY o.created_at SEPARATOR ', ') AS don_dang_mo,
   GROUP_CONCAT(DISTINCT o.order_source ORDER BY o.created_at SEPARATOR ', ') AS nguon_don_dang_mo,
-  COALESCE(SUM(o.covers), 0) AS tong_so_khach_hien_tai,
-  CASE
-    WHEN ft.status = 'available' AND COUNT(o.id) > 0 THEN 'LECH_CO_DON_MO'
-    WHEN ft.status = 'occupied' AND COUNT(o.id) = 0 THEN 'LECH_KHONG_CO_DON'
-    ELSE 'DONG_BO'
-  END AS trang_thai_dong_bo
+  COALESCE(SUM(o.covers), 0) AS tong_so_khach_hien_tai
 FROM `floor_table` ft
 JOIN `floor` f ON f.id = ft.`floor` AND f.deleted_at IS NULL
 LEFT JOIN `v_actor` uw ON uw.id = ft.assigned_waiter
@@ -101,7 +96,7 @@ LEFT JOIN `order` o ON o.`table` = ft.id AND o.status = 'open' AND o.deleted_at 
 WHERE ft.deleted_at IS NULL
 GROUP BY
   f.priority, f.name, ft.priority, ft.id, ft.name, ft.number,
-  ft.capacity, ft.status, ft.qr_token, phuc_vu_phu_trach_ban
+  ft.capacity, ft.qr_token, phuc_vu_phu_trach_ban
 ORDER BY f.priority, ft.priority;
 
 -- Q4: Hồ sơ khách hàng không login (`customer`), thống kê số đơn, đã thanh toán, đã hoàn và chi tiêu ròng
@@ -209,7 +204,7 @@ SELECT
   mi.number AS ma_mon,
   mi.name AS ten_mon,
   mg.name AS nhom_tuy_chon,
-  mimg.is_required AS bat_buoc_chon,
+  IF(mg.min_select > 0, 1, 0) AS bat_buoc_chon,
   mg.min_select AS chon_toi_thieu,
   mg.max_select AS chon_toi_da,
   md.name AS tuy_chon_cu_the,
@@ -435,8 +430,8 @@ LEFT JOIN (
     op.`order`,
     GROUP_CONCAT(DISTINCT pt.name ORDER BY op.paid_at SEPARATOR ', ') AS hinh_thuc_thanh_toan,
     SUM(CASE WHEN op.status = 'paid' THEN op.amount ELSE 0 END) AS tong_da_thu_don,
-    MAX(COALESCE(cust_pay.name, op.payer_name)) AS nguoi_thanh_toan,
-    MAX(COALESCE(cust_pay.phone, op.payer_phone)) AS sdt_nguoi_thanh_toan,
+    MAX(cust_pay.name) AS nguoi_thanh_toan,
+    MAX(cust_pay.phone) AS sdt_nguoi_thanh_toan,
     GROUP_CONCAT(DISTINCT CONCAT(upaycr.last_name, ' ', upaycr.first_name) SEPARATOR ', ') AS nguoi_tao_thanh_toan,
     GROUP_CONCAT(DISTINCT CONCAT(urec.last_name, ' ', urec.first_name) SEPARATOR ', ') AS thu_ngan_nhan_tien,
     MAX(op.paid_at) AS thoi_gian_thanh_toan
@@ -502,7 +497,6 @@ ORDER BY rf.created_at;
 -- Q14: Doanh thu và hoàn tiền theo từng hình thức thanh toán (lọc chặt đơn hợp lệ chưa hủy)
 SELECT
   pt.name AS hinh_thuc_thanh_toan,
-  pt.type AS nhom_phuong_thuc,
   COALESCE(pay.so_giao_dich, 0) AS so_giao_dich_thu,
   COALESCE(pay.tong_thu, 0) AS tong_tien_thu,
   COALESCE(ref.tong_hoan, 0) AS tong_tien_hoan,
@@ -597,7 +591,7 @@ SELECT
   s.name AS nha_cung_cap,
   COUNT(DISTINCT CASE WHEN ip.status = 'posted' THEN ip.id END) AS so_phieu_nhap,
   COUNT(DISTINCT CASE WHEN ip.status = 'draft' THEN ip.id END) AS so_phieu_nhap_cho_duyet,
-  COALESCE(SUM(CASE WHEN ip.status = 'posted' THEN ipi.total_cost ELSE 0 END), 0) AS tong_gia_tri_nhap,
+  COALESCE(SUM(CASE WHEN ip.status = 'posted' THEN ipi.quantity * ipi.unit_price ELSE 0 END), 0) AS tong_gia_tri_nhap,
   GROUP_CONCAT(DISTINCT CONCAT(uc.last_name, ' ', uc.first_name) SEPARATOR ', ') AS nguoi_lap_phieu,
   GROUP_CONCAT(DISTINCT CONCAT(ua.last_name, ' ', ua.first_name) SEPARATOR ', ') AS nguoi_duyet_nhap
 FROM `inventory_purchase` ip
@@ -651,14 +645,15 @@ SELECT
   dc.notes AS ghi_chu,
   dc.closed_at AS thoi_gian_chot
 FROM `day_closing` dc
-LEFT JOIN `shift` s ON s.id = dc.shift
+LEFT JOIN `scheduled_shift` ss ON ss.id = dc.scheduled_shift
+LEFT JOIN `shift` s ON s.id = ss.shift
 LEFT JOIN `v_actor` uo ON uo.id = dc.opened_by
 LEFT JOIN `v_actor` uc ON uc.id = dc.closed_by
 LEFT JOIN `v_actor` ua ON ua.id = dc.approved_by
 ORDER BY dc.date_from;
 
 -- Q20: Bảng tính lương nhân viên theo công thức: ca x số giờ làm việc x lương (không lương thưởng)
--- Công thức: tong_luong = ROUND(SUM(he_so_ca * (work_minutes / 60) * user.salary), 0)
+-- Công thức: tong_luong = ROUND(SUM(he_so_ca * (phút làm thực tế / 60) * user.salary), 0)
 SELECT
   u.employee_number AS ma_nv,
   CONCAT(u.last_name, ' ', u.first_name) AS ho_ten,
@@ -669,14 +664,14 @@ SELECT
   u.salary AS luong_gio,
   COUNT(CASE WHEN te.status = 'approved' THEN 1 END) AS so_ca_duyet,
   COUNT(CASE WHEN te.status IN ('open', 'pending_approval') THEN 1 END) AS so_ca_chua_duyet,
-  COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) AS tong_phut_lam,
-  ROUND(COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) / 60, 2) AS tong_gio_lam,
+  COALESCE(SUM(CASE WHEN te.status = 'approved' THEN IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) ELSE 0 END), 0) AS tong_phut_lam,
+  ROUND(COALESCE(SUM(CASE WHEN te.status = 'approved' THEN IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) ELSE 0 END), 0) / 60, 2) AS tong_gio_lam,
   ROUND(
     COALESCE(
       SUM(
         CASE
           WHEN te.status = 'approved'
-            THEN COALESCE(s.salary_multiplier, 1) * (te.work_minutes / 60) * u.salary
+            THEN COALESCE(s.salary_multiplier, 1) * (IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) / 60) * u.salary
           ELSE 0
         END
       ),
@@ -1006,18 +1001,6 @@ SELECT
   IF(chk.so_loi = 0, 'HOP_LE', 'CO_BAT_THUONG') AS trang_thai
 FROM (
   SELECT
-    'Ban an vs Don dang mo' AS hang_muc_kiem_tra,
-    (
-      SELECT COUNT(*)
-      FROM `floor_table` ft
-      WHERE ft.deleted_at IS NULL
-        AND (
-          (ft.status = 'available' AND EXISTS (SELECT 1 FROM `order` o WHERE o.`table` = ft.id AND o.status = 'open' AND o.deleted_at IS NULL))
-          OR (ft.status = 'occupied' AND NOT EXISTS (SELECT 1 FROM `order` o WHERE o.`table` = ft.id AND o.status = 'open' AND o.deleted_at IS NULL))
-        )
-    ) AS so_loi
-  UNION ALL
-  SELECT
     'Don completed/refunded vs Tong tien da thu' AS hang_muc_kiem_tra,
     (
       SELECT COUNT(*)
@@ -1155,7 +1138,7 @@ SELECT
   ip.id,
   ip.invoice_number,
   ip.created_at,
-  ip.total_amount,
+  COALESCE((SELECT SUM(ipt.quantity * ipt.unit_price) FROM `inventory_purchase_item` ipt WHERE ipt.purchase = ip.id), 0),
   ip.status,
   CONCAT(uc.last_name, ' ', uc.first_name),
   CONCAT(ua.last_name, ' ', ua.first_name)
@@ -1207,9 +1190,9 @@ SELECT
   r.name AS vai_tro,
   te.clock_in AS gio_vao,
   te.clock_out AS gio_ra,
-  te.late_minutes AS phut_di_muon,
-  te.early_leave_minutes AS phut_ve_som,
-  te.work_minutes AS phut_lam,
+  GREATEST(TIMESTAMPDIFF(MINUTE, ss.start_at, te.clock_in), 0) AS phut_di_muon,
+  GREATEST(TIMESTAMPDIFF(MINUTE, te.clock_out, ss.end_at), 0) AS phut_ve_som,
+  IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) AS phut_lam,
   te.status AS trang_thai_cham_cong,
   te.notes AS ghi_chu_cham_cong,
   CONCAT(ua.last_name, ' ', ua.first_name) AS nguoi_duyet_cong,
@@ -1241,13 +1224,10 @@ SELECT
   o.created_at AS tao_luc,
   o.completed_at AS hoan_tat_luc,
   CONCAT(uc.last_name, ' ', uc.first_name) AS nguoi_tao_don,
-  CONCAT(ucash.last_name, ' ', ucash.first_name) AS thu_ngan,
+  CONCAT(urec.last_name, ' ', urec.first_name) AS thu_ngan,
   pt.name AS hinh_thuc_thu,
-  pt.type AS nhom_hinh_thuc,
   op.amount AS so_tien_thu,
   op.status AS trang_thai_thu,
-  op.payer_name AS nguoi_tra,
-  op.payer_phone AS sdt_nguoi_tra,
   op.comments AS ghi_chu_thu,
   op.paid_at AS thoi_diem_thu,
   rf.amount AS so_tien_hoan,
@@ -1259,8 +1239,8 @@ FROM `order` o
 LEFT JOIN `order_type` ot ON ot.id = o.order_type
 LEFT JOIN `customer` c ON c.id = o.`customer`
 LEFT JOIN `v_actor` uc ON uc.id = o.created_by
-LEFT JOIN `v_actor` ucash ON ucash.id = o.cashier
 LEFT JOIN `order_payment` op ON op.`order` = o.id
+LEFT JOIN `v_actor` urec ON urec.id = op.received_by
 LEFT JOIN `payment_type` pt ON pt.id = op.payment_type
 LEFT JOIN `order_refund` rf ON rf.`order` = o.id
 LEFT JOIN `day_closing` dc ON dc.id = op.day_closing
@@ -1274,7 +1254,7 @@ SELECT
   ft.name AS ban,
   ft.number AS so_ban,
   ft.capacity AS suc_chua,
-  ft.status AS trang_thai_ban,
+  IF(EXISTS (SELECT 1 FROM `order` o2 WHERE o2.`table` = ft.id AND o2.status = 'open' AND o2.deleted_at IS NULL), 'occupied', 'available') AS trang_thai_ban,
   ft.qr_token AS ma_qr,
   ft.priority AS uu_tien_ban,
   CONCAT(uw.last_name, ' ', uw.first_name) AS phuc_vu_phu_trach,
@@ -1305,7 +1285,7 @@ LEFT JOIN `order_item_modifier` oim ON oim.order_item = oi.id
 LEFT JOIN `modifier` md ON md.id = oim.modifier
 WHERE ft.deleted_at IS NULL
 GROUP BY
-  f.name, f.priority, ft.id, ft.name, ft.number, ft.capacity, ft.status, ft.qr_token,
+  f.name, f.priority, ft.id, ft.name, ft.number, ft.capacity, ft.qr_token,
   ft.priority, phuc_vu_phu_trach, o.id, o.order_number, o.order_source, o.covers,
   o.customer_type, c.name, o.customer_name, o.notes, mi.number, mi.name,
   oi.id, oi.quantity, oi.price, oi.kitchen_status, oi.comments, oi.completed_at,
@@ -1367,7 +1347,7 @@ SELECT
   mg.priority AS uu_tien_nhom,
   md.name AS tuy_chon,
   md.price AS gia_tuy_chon,
-  mimg.is_required AS bat_buoc,
+  IF(mg.min_select > 0, 1, 0) AS bat_buoc,
   mimg.priority AS uu_tien_gan
 FROM `menu_item` mi
 LEFT JOIN `category` c ON c.id = mi.category AND c.deleted_at IS NULL
@@ -1400,12 +1380,12 @@ SELECT
   ii.average_price AS gia_binh_quan,
   ip.invoice_number AS so_hoa_don,
   ip.status AS trang_thai_nhap,
-  ip.total_amount AS tong_tien_nhap,
+  COALESCE((SELECT SUM(ipt.quantity * ipt.unit_price) FROM `inventory_purchase_item` ipt WHERE ipt.purchase = ip.id), 0) AS tong_tien_nhap,
   ip.comments AS ghi_chu_nhap,
   ip.created_at AS nhap_luc,
   ipi.quantity AS so_luong_nhap,
   ipi.unit_price AS don_gia_nhap,
-  ipi.total_cost AS thanh_tien_nhap,
+  (ipi.quantity * ipi.unit_price) AS thanh_tien_nhap,
   ipi.expiry_date AS han_su_dung,
   iss.issue_number AS so_phieu_xuat,
   iss.issue_type AS loai_xuat,

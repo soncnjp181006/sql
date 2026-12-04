@@ -121,8 +121,8 @@ BEGIN
   INSERT INTO `account` (`id`, `login`, `password`, `first_name`, `last_name`)
   VALUES (p_user_id, p_login, SHA2(p_password, 256), p_first_name, p_last_name);
 
-  INSERT INTO `admin` (`id`, `notes`)
-  VALUES (p_user_id, 'Tài khoản quản trị khởi tạo');
+  INSERT INTO `admin` (`id`)
+  VALUES (p_user_id);
 END$$
 
 -- 3. Admin tạo tài khoản nhân viên
@@ -560,17 +560,15 @@ BEGIN
         SET MESSAGE_TEXT = 'Lịch phân ca này đã được chấm công trước đó';
     END IF;
 
-    SET v_late = GREATEST(0, TIMESTAMPDIFF(MINUTE, v_shift_start, v_clock_in));
-
     UPDATE `scheduled_shift`
     SET `status` = 'in_progress'
     WHERE id = p_scheduled_shift_id;
   END IF;
 
   INSERT INTO `time_entry` (
-    `id`, `user`, `scheduled_shift`, `clock_in`, `late_minutes`, `status`, `notes`
+    `id`, `user`, `scheduled_shift`, `clock_in`, `status`, `notes`
   ) VALUES (
-    p_entry_id, p_user_id, p_scheduled_shift_id, v_clock_in, v_late, 'open', p_notes
+    p_entry_id, p_user_id, p_scheduled_shift_id, v_clock_in, 'open', p_notes
   );
 END$$
 
@@ -625,8 +623,6 @@ BEGIN
 
   UPDATE `time_entry`
   SET `clock_out` = v_clock_out,
-      `early_leave_minutes` = v_early,
-      `work_minutes` = v_work,
       `status` = 'pending_approval',
       `notes` = COALESCE(p_notes, `notes`)
   WHERE id = p_time_entry_id;
@@ -865,9 +861,6 @@ BEGIN
     COALESCE(p_covers, 1), 'open', COALESCE(p_service_charge, 0), p_notes, NOW(3)
   );
 
-  IF p_table_id IS NOT NULL THEN
-    UPDATE `floor_table` SET `status` = 'occupied' WHERE id = p_table_id;
-  END IF;
 END$$
 
 -- 13. Thêm món vào đơn (kiểm tra trạng thái đơn, thực đơn áp dụng và trạm bếp)
@@ -1126,24 +1119,12 @@ BEGIN
 
       IF v_active_items = 0 THEN
         UPDATE `order` SET `status` = 'voided' WHERE id = p_order_id;
-        IF v_table_id IS NOT NULL THEN
-          SELECT COUNT(*) INTO v_other_open FROM `order` WHERE `table` = v_table_id AND id <> p_order_id AND `status` = 'open' AND deleted_at IS NULL;
-          IF v_other_open = 0 THEN
-            UPDATE `floor_table` SET `status` = 'available' WHERE id = v_table_id;
-          END IF;
-        END IF;
       END IF;
     END IF;
   ELSE
     UPDATE `order` SET `status` = 'voided' WHERE id = p_order_id;
     UPDATE `order_item` SET `kitchen_status` = 'cancelled' WHERE `order` = p_order_id AND `kitchen_status` <> 'cancelled';
 
-    IF v_table_id IS NOT NULL THEN
-      SELECT COUNT(*) INTO v_other_open FROM `order` WHERE `table` = v_table_id AND id <> p_order_id AND `status` = 'open' AND deleted_at IS NULL;
-      IF v_other_open = 0 THEN
-        UPDATE `floor_table` SET `status` = 'available' WHERE id = v_table_id;
-      END IF;
-    END IF;
   END IF;
 
   INSERT INTO `order_void` (
@@ -1294,8 +1275,6 @@ BEGIN
   END IF;
 
   SET v_final_cust = COALESCE(p_customer_id, v_order_customer);
-  SET v_final_pname = p_payer_name;
-  SET v_final_pphone = p_payer_phone;
 
   IF v_final_cust IS NOT NULL THEN
     SELECT COUNT(*), MAX(`name`), MAX(`phone`)
@@ -1308,22 +1287,16 @@ BEGIN
     END IF;
   END IF;
 
-  SET v_final_pname = COALESCE(p_payer_name, v_order_cname);
-  SET v_final_pphone = COALESCE(p_payer_phone, v_order_cphone);
 
   INSERT INTO `order_payment` (
     `id`, `order`, `payment_type`, `customer`, `created_by`, `received_by`,
-    `payer_name`, `payer_phone`, `amount`, `status`, `paid_at`, `comments`
+    `amount`, `status`, `paid_at`, `comments`
   ) VALUES (
     p_payment_id, p_order_id, p_payment_type_id, v_final_cust, p_created_by, p_received_by,
-    v_final_pname, v_final_pphone, p_amount, v_final_status, v_final_paid_at, p_comments
+    p_amount, v_final_status, v_final_paid_at, p_comments
   );
 
   IF v_final_status = 'paid' THEN
-    UPDATE `order`
-    SET `cashier` = COALESCE(`cashier`, p_received_by)
-    WHERE id = p_order_id;
-
     SET v_paid_total = v_paid_total + p_amount;
 
     IF v_paid_total >= (v_order_total - 0.01) THEN
@@ -1332,14 +1305,6 @@ BEGIN
           `completed_at` = COALESCE(`completed_at`, v_final_paid_at)
       WHERE id = p_order_id;
 
-      IF v_order_table IS NOT NULL THEN
-        SELECT COUNT(*) INTO v_other_open
-        FROM `order`
-        WHERE `table` = v_order_table AND id <> p_order_id AND `status` = 'open' AND deleted_at IS NULL;
-        IF v_other_open = 0 THEN
-          UPDATE `floor_table` SET `status` = 'available' WHERE id = v_order_table;
-        END IF;
-      END IF;
     END IF;
   END IF;
 END$$
@@ -1431,22 +1396,12 @@ BEGIN
       `paid_at` = v_final_paid_at
   WHERE id = p_payment_id;
 
-  UPDATE `order` SET `cashier` = COALESCE(`cashier`, p_received_by) WHERE id = v_order_id;
-
   IF (v_paid_total + v_amount) >= (v_order_total - 0.01) THEN
     UPDATE `order`
     SET `status` = 'completed',
         `completed_at` = COALESCE(`completed_at`, v_final_paid_at)
     WHERE id = v_order_id;
 
-    IF v_order_table IS NOT NULL THEN
-      SELECT COUNT(*) INTO v_other_open
-      FROM `order`
-      WHERE `table` = v_order_table AND id <> v_order_id AND `status` = 'open' AND deleted_at IS NULL;
-      IF v_other_open = 0 THEN
-        UPDATE `floor_table` SET `status` = 'available' WHERE id = v_order_table;
-      END IF;
-    END IF;
   END IF;
 END$$
 
@@ -1609,18 +1564,9 @@ BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phiếu nhập kho chưa có dòng nguyên liệu hợp lệ';
   END IF;
 
-  UPDATE `inventory_purchase_item`
-  SET `total_cost` = `quantity` * `unit_price`
-  WHERE `purchase` = p_purchase_id AND `quantity` > 0 AND `unit_price` >= 0;
-
-  SELECT COALESCE(SUM(total_cost), 0)
-  INTO v_total
-  FROM `inventory_purchase_item`
-  WHERE `purchase` = p_purchase_id AND `quantity` > 0;
-
   UPDATE `inventory_item` ii
   JOIN (
-    SELECT `item`, SUM(`quantity`) AS add_qty, SUM(`total_cost`) AS add_cost
+    SELECT `item`, SUM(`quantity`) AS add_qty, SUM(`quantity` * `unit_price`) AS add_cost
     FROM `inventory_purchase_item`
     WHERE `purchase` = p_purchase_id AND `quantity` > 0
     GROUP BY `item`
@@ -1633,8 +1579,7 @@ BEGIN
       ii.`stock_quantity` = ii.`stock_quantity` + p.add_qty;
 
   UPDATE `inventory_purchase`
-  SET `total_amount` = v_total,
-      `approved_by` = p_approver_id,
+  SET `approved_by` = p_approver_id,
       `status` = 'posted'
   WHERE id = p_purchase_id;
 END$$
@@ -1773,9 +1718,9 @@ BEGIN
   END IF;
 
   INSERT INTO `day_closing` (
-    `id`, `shift`, `scheduled_shift`, `opened_by`, `date_from`, `status`, `notes`
+    `id`, `scheduled_shift`, `opened_by`, `date_from`, `status`, `notes`
   ) VALUES (
-    p_closing_id, p_shift_id, p_scheduled_shift_id, p_opened_by, v_start_at, 'open', p_notes
+    p_closing_id, p_scheduled_shift_id, p_opened_by, v_start_at, 'open', p_notes
   );
 END$$
 
@@ -1900,8 +1845,7 @@ BEGIN
 
   IF v_existing_status = 'open' THEN
     UPDATE `day_closing`
-    SET `shift` = COALESCE(p_shift_id, `shift`),
-        `scheduled_shift` = COALESCE(p_scheduled_shift_id, `scheduled_shift`),
+    SET `scheduled_shift` = COALESCE(p_scheduled_shift_id, `scheduled_shift`),
         `opened_by` = COALESCE(p_opened_by, `opened_by`),
         `closed_by` = p_closed_by,
         `approved_by` = p_approved_by,
@@ -1913,11 +1857,11 @@ BEGIN
     WHERE `id` = p_closing_id;
   ELSE
     INSERT INTO `day_closing` (
-      `id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`,
+      `id`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`,
       `date_from`, `date_to`,
       `status`, `notes`, `closed_at`
     ) VALUES (
-      p_closing_id, p_shift_id, p_scheduled_shift_id, COALESCE(p_opened_by, p_closed_by), p_closed_by, p_approved_by,
+      p_closing_id, p_scheduled_shift_id, COALESCE(p_opened_by, p_closed_by), p_closed_by, p_approved_by,
       p_date_from, p_date_to,
       v_final_status, p_notes, NOW(3)
     );
@@ -2041,7 +1985,7 @@ END$$
 
 -- 22. Tính lương nhân viên theo công thức: ca x số giờ làm việc x lương (không lương thưởng)
 -- Công thức:
---   tong_luong = ROUND(SUM(he_so_ca * (work_minutes / 60) * user.salary), 0)
+--   tong_luong = ROUND(SUM(he_so_ca * (phút làm thực tế / 60) * user.salary), 0)
 --   (chỉ tính các bản ghi chấm công đã duyệt time_entry.status = 'approved')
 CREATE PROCEDURE `sp_calculate_payroll`(
   IN p_actor_id VARCHAR(512),
@@ -2079,14 +2023,14 @@ BEGIN
     r.name AS vai_tro,
     u.salary AS luong_gio,
     COUNT(CASE WHEN te.status = 'approved' THEN 1 END) AS so_ca_duyet,
-    COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) AS tong_phut_lam,
-    ROUND(COALESCE(SUM(CASE WHEN te.status = 'approved' THEN te.work_minutes ELSE 0 END), 0) / 60, 2) AS tong_gio_lam,
+    COALESCE(SUM(CASE WHEN te.status = 'approved' THEN IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) ELSE 0 END), 0) AS tong_phut_lam,
+    ROUND(COALESCE(SUM(CASE WHEN te.status = 'approved' THEN IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) ELSE 0 END), 0) / 60, 2) AS tong_gio_lam,
     ROUND(
       COALESCE(
         SUM(
           CASE
             WHEN te.status = 'approved'
-              THEN COALESCE(s.salary_multiplier, 1) * (te.work_minutes / 60) * u.salary
+              THEN COALESCE(s.salary_multiplier, 1) * (IFNULL(TIMESTAMPDIFF(MINUTE, te.clock_in, te.clock_out), 0) / 60) * u.salary
             ELSE 0
           END
         ),

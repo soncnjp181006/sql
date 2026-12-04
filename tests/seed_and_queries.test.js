@@ -238,14 +238,14 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   // Kỳ lương phải lọc đúng tháng: ca tháng 11 không được cộng, ca tháng 12 thì có
   try {
     await pool.query(
-      "INSERT INTO `time_entry` (id, `user`, scheduled_shift, clock_in, clock_out, work_minutes, status, approved_by) VALUES ('te-nov', 'u-cashier', NULL, '2026-11-05 07:00:00', '2026-11-05 15:00:00', 480, 'approved', 'u-mgr')",
+      "INSERT INTO `time_entry` (id, `user`, scheduled_shift, clock_in, clock_out, status, approved_by) VALUES ('te-nov', 'u-cashier', NULL, '2026-11-05 07:00:00', '2026-11-05 15:00:00', 'approved', 'u-mgr')",
     );
     let [q20p] = await pool.query(queries[19]);
     assert.equal(Number(q20p.find((r) => r.ma_nv === 'NV002').tong_luong), 324667);
 
     await pool.query("DELETE FROM `time_entry` WHERE id = 'te-nov'");
     await pool.query(
-      "INSERT INTO `time_entry` (id, `user`, scheduled_shift, clock_in, clock_out, work_minutes, status, approved_by) VALUES ('te-dec', 'u-cashier', NULL, '2026-12-10 07:00:00', '2026-12-10 08:00:00', 60, 'approved', 'u-mgr')",
+      "INSERT INTO `time_entry` (id, `user`, scheduled_shift, clock_in, clock_out, status, approved_by) VALUES ('te-dec', 'u-cashier', NULL, '2026-12-10 07:00:00', '2026-12-10 08:00:00', 'approved', 'u-mgr')",
     );
     [q20p] = await pool.query(queries[19]);
     assert.equal(Number(q20p.find((r) => r.ma_nv === 'NV002').tong_luong), 364667);
@@ -332,7 +332,7 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   }
 
   const [q28] = await pool.query(queries[27]);
-  assert.equal(q28.length, 3);
+  assert.equal(q28.length, 2);
   for (const row of q28) {
     assert.equal(row.trang_thai, 'HOP_LE', `Bất thường tại ${row.hang_muc_kiem_tra}`);
   }
@@ -407,15 +407,13 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
   assert.ok(q39.some((r) => r.field === 'password' && r.bang === 'account'));
 });
 
-test('khớp tổng tiền phiếu nhập, tổng thanh toán hóa đơn và cân đối tồn kho nhập - xuất', async () => {
-  const [mismatchPur] = await pool.query(
-    `SELECT ip.id, ip.total_amount, SUM(ipi.total_cost) AS sum_items
-     FROM inventory_purchase ip
-     JOIN inventory_purchase_item ipi ON ipi.purchase = ip.id
-     GROUP BY ip.id, ip.total_amount
-     HAVING ABS(ip.total_amount - sum_items) > 0.01`,
+test('phiếu nhập hợp lệ, tổng thanh toán hóa đơn và cân đối tồn kho nhập - xuất', async () => {
+  const [badLines] = await pool.query(
+    `SELECT id, quantity, unit_price
+     FROM inventory_purchase_item
+     WHERE quantity <= 0 OR unit_price < 0`,
   );
-  assert.deepEqual(mismatchPur, []);
+  assert.deepEqual(badLines, []);
 
   const [mismatchOrd] = await pool.query(
     `SELECT o.id,
