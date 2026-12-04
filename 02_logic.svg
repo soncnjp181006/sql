@@ -1,717 +1,690 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="3508" viewBox="0 0 2480 3508">
-  <rect x="0" y="0" width="2480" height="3508" fill="#ffffff"/>
-  <g id="edges"><path d="M 1461.6 97 L 1461.6 111 L 1328 111 L 1328 102" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 295 1694.9579831932774 L 295 1708.9579831932774 L 192 1708.9579831932774 L 192 1549.873949579832 L 239 1549.873949579832 L 239 1540.873949579832" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1587.6 2350 L 1587.6 2364 L 2353.8 2364 L 2353.8 2188.970588235294 L 1349 2188.970588235294 L 1349 2179.970588235294" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1531.6 2800.8823529411766 L 1531.6 2814.8823529411766 L 2359.6 2814.8823529411766 L 2359.6 2639.8529411764707 L 1349 2639.8529411764707 L 1349 2630.8529411764707" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1405 697.7058823529412 L 1405 711.7058823529412 L 2365.4 711.7058823529412 L 2365.4 536.6764705882354 L 1349 536.6764705882354 L 1349 527.6764705882354" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 964.9808135072908 437.18487394957987 L 964.9808135072908 451.18487394957987 L 186.2 451.18487394957987 L 186.2 270.0840336134454 L 218 270.0840336134454 L 218 261.0840336134454" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1472.4 697.7058823529412 L 1472.4 718.7058823529412 L 2371.2 718.7058823529412 L 2371.2 911.9411764705883 L 1328 911.9411764705883 L 1328 902.9411764705883" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1436.4 1399.235294117647 L 1436.4 1413.235294117647 L 2377 1413.235294117647 L 2377 1213 L 1328 1213 L 1328 1204" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 384 1151.655462184874 L 384 1165.655462184874 L 180.4 1165.655462184874 L 180.4 962.5378151260504 L 239 962.5378151260504 L 239 953.5378151260504" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 366 2913.663865546219 L 366 2927.663865546219 L 174.6 2927.663865546219 L 174.6 3152.7983193277314 L 218 3152.7983193277314 L 218 3143.7983193277314" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1414.8 3026.323529411765 L 1414.8 3040.323529411765 L 2382.8 3040.323529411765 L 2382.8 2821.8823529411766 L 1349 2821.8823529411766 L 1349 2805.8823529411766" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1405 3452 L 1405 3466 L 2388.6 3466 L 2388.6 3240.5588235294117 L 1349 3240.5588235294117 L 1349 3231.5588235294117" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 312 3452.0000000000005 L 312 3466.0000000000005 L 168.8 3466.0000000000005 L 168.8 3159.7983193277314 L 239.5 3159.7983193277314 L 239.5 3143.7983193277314" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 295 2507.428571428572 L 295 2521.428571428572 L 163 2521.428571428572 L 163 2208.226890756303 L 218 2208.226890756303 L 218 2199.226890756303" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 478.4 2194.226890756303 L 478.4 2215.226890756303 L 157.2 2215.226890756303 L 157.2 1890.058823529412 L 239 1890.058823529412 L 239 1881.058823529412" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 883.2041442824252 437.18487394957987 L 883.2041442824252 458.18487394957987 L 151.4 458.18487394957987 L 151.4 111 L 239 111 L 239 102" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1523.8 2350 L 1523.8 2371 L 2394.4 2371 L 2394.4 2013.9411764705883 L 1349 2013.9411764705883 L 1349 2004.9411764705883" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1517.2 1599.4705882352941 L 1517.2 1613.4705882352941 L 2400.2 1613.4705882352941 L 2400.2 1220 L 1370 1220 L 1370 1204" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 366 2688.5294117647063 L 366 2702.5294117647063 L 145.6 2702.5294117647063 L 145.6 3166.7983193277314 L 261 3166.7983193277314 L 261 3143.7983193277314" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 373.2 2507.428571428572 L 373.2 2528.428571428572 L 139.8 2528.428571428572 L 139.8 2049.1428571428573 L 239 2049.1428571428573 L 239 2040.1428571428573" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 295 2688.5294117647063 L 295 2709.5294117647063 L 134 2709.5294117647063 L 134 2222.226890756303 L 235.33333333333334 2222.226890756303 L 235.33333333333334 2199.226890756303" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 407.4 2194.226890756303 L 407.4 2229.226890756303 L 128.2 2229.226890756303 L 128.2 1715.9579831932774 L 239 1715.9579831932774 L 239 1699.9579831932774" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 295 948.5378151260504 L 295 969.5378151260504 L 122.4 969.5378151260504 L 122.4 465.18487394957987 L 218 465.18487394957987 L 218 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1485.8 1799.7058823529412 L 1485.8 1813.7058823529412 L 2406 1813.7058823529412 L 2406 2378 L 1328 2378 L 1328 2355" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1608 897.9411764705883 L 1608 918.9411764705883 L 2411.8 918.9411764705883 L 2411.8 311.2352941176471 L 1328 311.2352941176471 L 1328 302.2352941176471" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1478.6 3026.323529411765 L 1478.6 3047.323529411765 L 2417.6 3047.323529411765 L 2417.6 2385 L 1349.5 2385 L 1349.5 2355" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 349 948.5378151260504 L 349 976.5378151260504 L 116.60000000000001 976.5378151260504 L 116.60000000000001 277.0840336134454 L 260 277.0840336134454 L 260 261.0840336134454" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1418.4 1599.4705882352941 L 1418.4 1620.4705882352941 L 2423.4 1620.4705882352941 L 2423.4 925.9411764705883 L 1345.3333333333333 925.9411764705883 L 1345.3333333333333 902.9411764705883" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 295 1151.655462184874 L 295 1172.655462184874 L 110.8 1172.655462184874 L 110.8 472.18487394957987 L 225.5774037934437 472.18487394957987 L 225.5774037934437 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 962.4 1151.655462184874 L 962.4 1179.655462184874 L 105 1179.655462184874 L 105 479.18487394957987 L 233.15480758688742 479.18487394957987 L 233.15480758688742 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 295 2913.663865546219 L 295 2934.663865546219 L 99.2 2934.663865546219 L 99.2 2236.226890756303 L 252.66666666666666 2236.226890756303 L 252.66666666666666 2199.226890756303" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1538 897.9411764705883 L 1538 932.9411764705883 L 2429.2 932.9411764705883 L 2429.2 125 L 1370 125 L 1370 102" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1418.4 1799.7058823529412 L 1418.4 1820.7058823529412 L 2435 1820.7058823529412 L 2435 939.9411764705883 L 1362.6666666666667 939.9411764705883 L 1362.6666666666667 902.9411764705883" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 297.9193205944798 1354.7731092436975 L 297.9193205944798 1368.7731092436975 L 93.4 1368.7731092436975 L 93.4 486.18487394957987 L 240.7322113803311 486.18487394957987 L 240.7322113803311 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 370.1132342533616 1354.7731092436975 L 370.1132342533616 1375.7731092436975 L 87.60000000000001 1375.7731092436975 L 87.60000000000001 493.18487394957987 L 248.3096151737748 493.18487394957987 L 248.3096151737748 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 296 3138.7983193277314 L 296 3173.7983193277314 L 81.8 3173.7983193277314 L 81.8 2243.226890756303 L 270 2243.226890756303 L 270 2199.226890756303" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1459 3452 L 1459 3473 L 2440.8 3473 L 2440.8 2392 L 1371 2392 L 1371 2355" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 549.4 2194.226890756303 L 549.4 2250.226890756303 L 76 2250.226890756303 L 76 500.18487394957987 L 255.88701896721852 500.18487394957987 L 255.88701896721852 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 609.6 2194.226890756303 L 609.6 2257.226890756303 L 70.2 2257.226890756303 L 70.2 507.18487394957987 L 263.4644227606622 507.18487394957987 L 263.4644227606622 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 392.8 3452.0000000000005 L 392.8 3473.0000000000005 L 1238 3473.0000000000005 L 1238 1420.235294117647 L 1349 1420.235294117647 L 1349 1404.235294117647" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 350 3138.7983193277314 L 350 3180.7983193277314 L 1250 3180.7983193277314 L 1250 946.9411764705883 L 1380 946.9411764705883 L 1380 902.9411764705883" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 583.2 2688.5294117647063 L 583.2 2716.5294117647063 L 64.4 2716.5294117647063 L 64.4 514.1848739495799 L 271.0418265541059 514.1848739495799 L 271.0418265541059 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 671.2 2688.5294117647063 L 671.2 2723.5294117647063 L 58.599999999999994 2723.5294117647063 L 58.599999999999994 521.1848739495799 L 278.6192303475496 521.1848739495799 L 278.6192303475496 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1612.3999999999999 2800.8823529411766 L 1612.3999999999999 2828.8823529411766 L 1262 2828.8823529411766 L 1262 528.1848739495799 L 286.1966341409933 528.1848739495799 L 286.1966341409933 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 572.4 2913.663865546219 L 572.4 2941.663865546219 L 52.80000000000001 2941.663865546219 L 52.80000000000001 535.1848739495799 L 293.77403793443705 535.1848739495799 L 293.77403793443705 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 664 2913.663865546219 L 664 2948.663865546219 L 47 2948.663865546219 L 47 542.1848739495799 L 301.35144172788074 542.1848739495799 L 301.35144172788074 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 805.4 3138.7983193277314 L 805.4 3187.7983193277314 L 41.20000000000002 3187.7983193277314 L 41.20000000000002 549.1848739495799 L 308.92884552132443 549.1848739495799 L 308.92884552132443 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 897 3138.7983193277314 L 897 3194.7983193277314 L 35.400000000000006 3194.7983193277314 L 35.400000000000006 556.1848739495799 L 316.5062493147681 556.1848739495799 L 316.5062493147681 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1678.8000000000002 3226.5588235294117 L 1678.8000000000002 3247.5588235294117 L 1274 3247.5588235294117 L 1274 563.1848739495799 L 324.0836531082118 563.1848739495799 L 324.0836531082118 442.18487394957987" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 410.2 3138.7983193277314 L 410.2 3201.7983193277314 L 1286 3201.7983193277314 L 1286 318.2352941176471 L 1349.5 318.2352941176471 L 1349.5 302.2352941176471" fill="none" stroke="#334155" stroke-width="1.25"/>
-<path d="M 1601.6000000000001 3226.5588235294117 L 1601.6000000000001 3254.5588235294117 L 2446.6 3254.5588235294117 L 2446.6 325.2352941176471 L 1371 325.2352941176471 L 1371 302.2352941176471" fill="none" stroke="#334155" stroke-width="1.25"/></g>
-  <g id="strips"><g>
-<text x="210" y="61" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">USER_ROLE</text>
-<rect x="210" y="67" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="89" x2="245.44" y2="89" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="67" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="322" y="67" width="95.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="369.6" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">description</text>
-</g>
-<g>
-<text x="210" y="220.0840336134454" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">SHIFT</text>
-<rect x="210" y="226.0840336134454" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="245.0840336134454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="248.0840336134454" x2="245.44" y2="248.0840336134454" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="226.0840336134454" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="245.0840336134454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="322" y="226.0840336134454" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="366" y="245.0840336134454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">start_time</text>
-<rect x="410" y="226.0840336134454" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="446.8" y="245.0840336134454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">end_time</text>
-<rect x="483.6" y="226.0840336134454" width="109.60000000000001" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="538.4" y="245.0840336134454" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">ends_next_day</text>
-</g>
-<g>
-<text x="210" y="401.18487394957987" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">USER</text>
-<rect x="210" y="407.18487394957987" width="122.08365310821183" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="271.0418265541059" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="264.6018265541059" y1="429.18487394957987" x2="277.4818265541059" y2="429.18487394957987" stroke="#111827" stroke-width="1.3"/>
-<rect x="332.0836531082118" y="407.18487394957987" width="120.14581734458943" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="392.15656178050654" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">employee_number</text>
-<rect x="452.22947045280125" y="407.18487394957987" width="52.32156561780508" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="478.3902532617038" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">login</text>
-<rect x="504.5510360706063" y="407.18487394957987" width="71.31235610130469" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="540.2072141212586" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">password</text>
-<rect x="575.863392171911" y="407.18487394957987" width="85.26477359938605" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="618.495778971604" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">first_name</text>
-<rect x="661.1281657712971" y="407.18487394957987" width="78.28856485034537" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="700.2724481964698" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">last_name</text>
-<rect x="739.4167306216424" y="407.18487394957987" width="52.32156561780508" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="765.577513430545" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">phone</text>
-<rect x="791.7382962394474" y="407.18487394957987" width="52.32156561780508" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="817.89907904835" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">email</text>
-<rect x="844.0598618572525" y="407.18487394957987" width="78.28856485034537" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="883.2041442824252" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">user_role</text>
-<line x1="854.2241442824252" y1="429.18487394957987" x2="912.1841442824252" y2="429.18487394957987" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="922.3484267075978" y="407.18487394957987" width="85.26477359938605" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="964.9808135072908" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">user_shift</text>
-<line x1="932.7808135072908" y1="429.18487394957987" x2="997.1808135072908" y2="429.18487394957987" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1007.6132003069838" y="407.18487394957987" width="78.28856485034537" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1046.7574827321564" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">hire_date</text>
-<rect x="1085.9017651573292" y="407.18487394957987" width="134.0982348426708" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1152.9508825786647" y="426.18487394957987" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">employment_status</text>
-</g>
-<g>
-<text x="210" y="912.5378151260504" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">SCHEDULED_SHIFT</text>
-<rect x="210" y="918.5378151260504" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="940.5378151260504" x2="245.44" y2="940.5378151260504" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="918.5378151260504" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">user</text>
-<line x1="282.12" y1="940.5378151260504" x2="307.88" y2="940.5378151260504" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="322" y="918.5378151260504" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="349" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">shift</text>
-<line x1="332.9" y1="940.5378151260504" x2="365.1" y2="940.5378151260504" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="376" y="918.5378151260504" width="80.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="416.4" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">work_date</text>
-<rect x="456.8" y="918.5378151260504" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="493.6" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">start_at</text>
-<rect x="530.4" y="918.5378151260504" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="560" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">end_at</text>
-<rect x="589.6" y="918.5378151260504" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="619.2" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">status</text>
-<rect x="648.8000000000001" y="918.5378151260504" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="675.8000000000001" y="937.5378151260504" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">notes</text>
-</g>
-<g>
-<text x="210" y="1115.655462184874" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">TIME_ENTRY</text>
-<rect x="210" y="1121.655462184874" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="1143.655462184874" x2="245.44" y2="1143.655462184874" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="1121.655462184874" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">user</text>
-<line x1="282.12" y1="1143.655462184874" x2="307.88" y2="1143.655462184874" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="322" y="1121.655462184874" width="124" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="384" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">scheduled_shift</text>
-<line x1="335.7" y1="1143.655462184874" x2="432.3" y2="1143.655462184874" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="446" y="1121.655462184874" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="482.8" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">clock_in</text>
-<rect x="519.6" y="1121.655462184874" width="80.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="560" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">clock_out</text>
-<rect x="600.4" y="1121.655462184874" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="651.6" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">late_minutes</text>
-<rect x="702.8" y="1121.655462184874" width="152.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="779.1999999999999" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">early_leave_minutes</text>
-<rect x="855.5999999999999" y="1121.655462184874" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="885.1999999999999" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">status</text>
-<rect x="914.8" y="1121.655462184874" width="95.2" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="962.4" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">approved_by</text>
-<line x1="926.98" y1="1143.655462184874" x2="997.8199999999999" y2="1143.655462184874" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1010" y="1121.655462184874" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1037" y="1140.655462184874" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">notes</text>
-</g>
-<g>
-<text x="210" y="1318.7731092436975" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">DAY_CLOSING</text>
-<rect x="210" y="1324.7731092436975" width="51.822363765038915" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="235.91118188251946" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="229.47118188251946" y1="1346.7731092436975" x2="242.35118188251946" y2="1346.7731092436975" stroke="#111827" stroke-width="1.3"/>
-<rect x="261.8223637650389" y="1324.7731092436975" width="72.1939136588818" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="297.9193205944798" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">opened_by</text>
-<line x1="268.9393205944798" y1="1346.7731092436975" x2="326.89932059447983" y2="1346.7731092436975" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="334.0162774239207" y="1324.7731092436975" width="72.1939136588818" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="370.1132342533616" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">closed_by</text>
-<line x1="341.1332342533616" y1="1346.7731092436975" x2="399.09323425336163" y2="1346.7731092436975" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="406.2101910828025" y="1324.7731092436975" width="72.1939136588818" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="442.3071479122434" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">date_from</text>
-<rect x="478.4041047416843" y="1324.7731092436975" width="59.32767162066525" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="508.0679405520169" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">date_to</text>
-<rect x="537.7317763623496" y="1324.7731092436975" width="110.79263977353148" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="593.1280962491153" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">opening_balance</text>
-<rect x="648.5244161358811" y="1324.7731092436975" width="78.62703467799008" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="687.8379334748761" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">total_cash</text>
-<rect x="727.1514508138712" y="1324.7731092436975" width="142.95824486907287" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="798.6305732484076" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">total_other_payments</text>
-<rect x="870.109695682944" y="1324.7731092436975" width="65.76079263977351" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="902.9900920028308" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">expenses</text>
-<rect x="935.8704883227175" y="1324.7731092436975" width="110.79263977353148" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="991.2668082094832" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">closing_balance</text>
-<rect x="1046.663128096249" y="1324.7731092436975" width="52.894550601556965" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1073.1104033970275" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">status</text>
-<rect x="1099.557678697806" y="1324.7731092436975" width="48.24840764331209" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1123.681882519462" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">notes</text>
-<rect x="1147.806086341118" y="1324.7731092436975" width="72.1939136588818" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1183.903043170559" y="1343.7731092436975" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">closed_at</text>
-</g>
-<g>
-<text x="210" y="1499.873949579832" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">FLOOR</text>
-<rect x="210" y="1505.873949579832" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="1524.873949579832" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="1527.873949579832" x2="245.44" y2="1527.873949579832" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="1505.873949579832" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="1524.873949579832" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="322" y="1505.873949579832" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="358.8" y="1524.873949579832" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="210" y="1658.9579831932774" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">FLOOR_TABLE</text>
-<rect x="210" y="1664.9579831932774" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="1686.9579831932774" x2="245.44" y2="1686.9579831932774" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="1664.9579831932774" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">floor</text>
-<line x1="278.9" y1="1686.9579831932774" x2="311.1" y2="1686.9579831932774" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="322" y="1664.9579831932774" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="349" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="376" y="1664.9579831932774" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="405.6" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">number</text>
-<rect x="435.2" y="1664.9579831932774" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="472" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">capacity</text>
-<rect x="508.79999999999995" y="1664.9579831932774" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="538.4" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">status</text>
-<rect x="568" y="1664.9579831932774" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="604.8" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">qr_token</text>
-<rect x="641.6" y="1664.9579831932774" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="678.4" y="1683.9579831932774" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="210" y="1840.058823529412" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ORDER_TYPE</text>
-<rect x="210" y="1846.058823529412" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="1865.058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="1868.058823529412" x2="245.44" y2="1868.058823529412" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="1846.058823529412" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="1865.058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="322" y="1846.058823529412" width="167.20000000000002" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="405.6" y="1865.058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">allow_service_charges</text>
-<rect x="489.20000000000005" y="1846.058823529412" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="526" y="1865.058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="210" y="1999.1428571428573" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">PAYMENT_TYPE</text>
-<rect x="210" y="2005.1428571428573" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="2024.1428571428573" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="2027.1428571428573" x2="245.44" y2="2027.1428571428573" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="2005.1428571428573" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="2024.1428571428573" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="322" y="2005.1428571428573" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="349" y="2024.1428571428573" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">type</text>
-</g>
-<g>
-<text x="210" y="2158.226890756303" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ORDER</text>
-<rect x="210" y="2164.226890756303" width="68" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="244" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="237.56" y1="2186.226890756303" x2="250.44" y2="2186.226890756303" stroke="#111827" stroke-width="1.3"/>
-<rect x="278" y="2164.226890756303" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="329.2" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order_number</text>
-<rect x="380.4" y="2164.226890756303" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="407.4" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">table</text>
-<line x1="391.29999999999995" y1="2186.226890756303" x2="423.5" y2="2186.226890756303" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="434.4" y="2164.226890756303" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="478.4" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order_type</text>
-<line x1="446.2" y1="2186.226890756303" x2="510.59999999999997" y2="2186.226890756303" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="522.4" y="2164.226890756303" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="549.4" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">user</text>
-<line x1="536.52" y1="2186.226890756303" x2="562.28" y2="2186.226890756303" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="576.4" y="2164.226890756303" width="66.4" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="609.6" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">cashier</text>
-<line x1="587.0600000000001" y1="2186.226890756303" x2="632.14" y2="2186.226890756303" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="642.8" y="2164.226890756303" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="672.4" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">covers</text>
-<rect x="702" y="2164.226890756303" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="731.6" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">status</text>
-<rect x="761.2" y="2164.226890756303" width="116.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="819.6" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">service_charge</text>
-<rect x="878" y="2164.226890756303" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="905" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">notes</text>
-<rect x="932" y="2164.226890756303" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="976" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_at</text>
-<rect x="1020" y="2164.226890756303" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1071.2" y="2183.226890756303" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">completed_at</text>
-</g>
-<g>
-<text x="210" y="2471.428571428572" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ORDER_PAYMENT</text>
-<rect x="210" y="2477.428571428572" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="2496.428571428572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="2499.428571428572" x2="245.44" y2="2499.428571428572" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="2477.428571428572" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="2496.428571428572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order</text>
-<line x1="278.9" y1="2499.428571428572" x2="311.1" y2="2499.428571428572" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="322" y="2477.428571428572" width="102.4" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="373.2" y="2496.428571428572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">payment_type</text>
-<line x1="334.56" y1="2499.428571428572" x2="411.84" y2="2499.428571428572" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="424.4" y="2477.428571428572" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="454" y="2496.428571428572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">amount</text>
-<rect x="483.59999999999997" y="2477.428571428572" width="66.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="516.8" y="2496.428571428572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">paid_at</text>
-<rect x="550" y="2477.428571428572" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="586.8" y="2496.428571428572" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">comments</text>
-</g>
-<g>
-<text x="210" y="2652.5294117647063" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ORDER_VOID</text>
-<rect x="210" y="2658.5294117647063" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="2680.5294117647063" x2="245.44" y2="2680.5294117647063" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="2658.5294117647063" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order</text>
-<line x1="278.9" y1="2680.5294117647063" x2="311.1" y2="2680.5294117647063" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="322" y="2658.5294117647063" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="366" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order_item</text>
-<line x1="333.8" y1="2680.5294117647063" x2="398.2" y2="2680.5294117647063" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="410" y="2658.5294117647063" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="446.8" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">quantity</text>
-<rect x="483.6" y="2658.5294117647063" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="513.2" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">reason</text>
-<rect x="542.8000000000001" y="2658.5294117647063" width="80.8" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="583.2" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">voided_by</text>
-<line x1="554.22" y1="2680.5294117647063" x2="612.1800000000001" y2="2680.5294117647063" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="623.6" y="2658.5294117647063" width="95.2" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="671.2" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">approved_by</text>
-<line x1="635.7800000000001" y1="2680.5294117647063" x2="706.62" y2="2680.5294117647063" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="718.8000000000001" y="2658.5294117647063" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="762.8000000000001" y="2677.5294117647063" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_at</text>
-</g>
-<g>
-<text x="210" y="2877.663865546219" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ORDER_REFUND</text>
-<rect x="210" y="2883.663865546219" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="2905.663865546219" x2="245.44" y2="2905.663865546219" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="2883.663865546219" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="295" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order</text>
-<line x1="278.9" y1="2905.663865546219" x2="311.1" y2="2905.663865546219" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="322" y="2883.663865546219" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="366" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order_item</text>
-<line x1="333.8" y1="2905.663865546219" x2="398.2" y2="2905.663865546219" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="410" y="2883.663865546219" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="439.6" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">amount</text>
-<rect x="469.2" y="2883.663865546219" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="498.8" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">reason</text>
-<rect x="528.4" y="2883.663865546219" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="572.4" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_by</text>
-<line x1="540.1999999999999" y1="2905.663865546219" x2="604.6" y2="2905.663865546219" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="616.4" y="2883.663865546219" width="95.2" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="664" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">approved_by</text>
-<line x1="628.58" y1="2905.663865546219" x2="699.42" y2="2905.663865546219" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="711.6" y="2883.663865546219" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="755.6" y="2902.663865546219" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_at</text>
-</g>
-<g>
-<text x="210" y="3102.7983193277314" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ORDER_ITEM</text>
-<rect x="210" y="3108.7983193277314" width="59" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239.5" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="233.06" y1="3130.7983193277314" x2="245.94" y2="3130.7983193277314" stroke="#111827" stroke-width="1.3"/>
-<rect x="269" y="3108.7983193277314" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="296" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order</text>
-<line x1="279.9" y1="3130.7983193277314" x2="312.1" y2="3130.7983193277314" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="323" y="3108.7983193277314" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="350" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">item</text>
-<line x1="337.12" y1="3130.7983193277314" x2="362.88" y2="3130.7983193277314" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="377" y="3108.7983193277314" width="66.4" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="410.2" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">kitchen</text>
-<line x1="387.65999999999997" y1="3130.7983193277314" x2="432.74" y2="3130.7983193277314" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="443.4" y="3108.7983193277314" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="480.2" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">quantity</text>
-<rect x="517" y="3108.7983193277314" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="544" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">price</text>
-<rect x="571" y="3108.7983193277314" width="116.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="629.4" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">kitchen_status</text>
-<rect x="687.8" y="3108.7983193277314" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="724.5999999999999" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">comments</text>
-<rect x="761.4" y="3108.7983193277314" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="805.4" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_by</text>
-<line x1="773.1999999999999" y1="3130.7983193277314" x2="837.6" y2="3130.7983193277314" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="849.4" y="3108.7983193277314" width="95.2" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="897" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">prepared_by</text>
-<line x1="861.58" y1="3130.7983193277314" x2="932.42" y2="3130.7983193277314" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="944.6" y="3108.7983193277314" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="995.8000000000001" y="3127.7983193277314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">completed_at</text>
-</g>
-<g>
-<text x="210" y="3416.0000000000005" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">ORDER_ITEM_MODIFIER</text>
-<rect x="210" y="3422.0000000000005" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="239" y="3441.0000000000005" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="232.56" y1="3444.0000000000005" x2="245.44" y2="3444.0000000000005" stroke="#111827" stroke-width="1.3"/>
-<rect x="268" y="3422.0000000000005" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="312" y="3441.0000000000005" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">order_item</text>
-<line x1="279.8" y1="3444.0000000000005" x2="344.2" y2="3444.0000000000005" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="356" y="3422.0000000000005" width="73.6" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="392.8" y="3441.0000000000005" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">modifier</text>
-<line x1="367.04" y1="3444.0000000000005" x2="418.56" y2="3444.0000000000005" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="429.6" y="3422.0000000000005" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="456.6" y="3441.0000000000005" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">price</text>
-</g>
-<g>
-<text x="1320" y="61" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">CATEGORY</text>
-<rect x="1320" y="67" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="89" x2="1355.44" y2="89" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="67" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1432" y="67" width="59.2" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1461.6" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">parent</text>
-<line x1="1442.28" y1="89" x2="1480.9199999999998" y2="89" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1491.2" y="67" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1528" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-<rect x="1564.8" y="67" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1616" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">show_in_menu</text>
-</g>
-<g>
-<text x="1320" y="261.2352941176471" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">KITCHEN</text>
-<rect x="1320" y="267.2352941176471" width="59" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349.5" y="286.2352941176471" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1343.06" y1="289.2352941176471" x2="1355.94" y2="289.2352941176471" stroke="#111827" stroke-width="1.3"/>
-<rect x="1379" y="267.2352941176471" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1406" y="286.2352941176471" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1433" y="267.2352941176471" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1469.8" y="286.2352941176471" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="1320" y="486.6764705882353" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MENU</text>
-<rect x="1320" y="492.6764705882353" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="511.6764705882353" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="514.6764705882354" x2="1355.44" y2="514.6764705882354" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="492.6764705882353" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="511.6764705882353" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1432" y="492.6764705882353" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1476" y="511.6764705882353" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">start_from</text>
-<rect x="1520" y="492.6764705882353" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1556.8" y="511.6764705882353" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">end_time</text>
-<rect x="1593.6" y="492.6764705882353" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1623.1999999999998" y="511.6764705882353" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">active</text>
-</g>
-<g>
-<text x="1320" y="661.7058823529412" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MENU_MENU_ITEM</text>
-<rect x="1320" y="667.7058823529412" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="686.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="689.7058823529412" x2="1355.44" y2="689.7058823529412" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="667.7058823529412" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="686.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">menu</text>
-<line x1="1392.12" y1="689.7058823529412" x2="1417.88" y2="689.7058823529412" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1432" y="667.7058823529412" width="80.8" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1472.4" y="686.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">menu_item</text>
-<line x1="1443.42" y1="689.7058823529412" x2="1501.38" y2="689.7058823529412" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1512.8" y="667.7058823529412" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1539.8" y="686.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">price</text>
-<rect x="1566.8" y="667.7058823529412" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1596.3999999999999" y="686.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">active</text>
-</g>
-<g>
-<text x="1320" y="861.9411764705883" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MENU_ITEM</text>
-<rect x="1320" y="867.9411764705883" width="68" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1354" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1347.56" y1="889.9411764705883" x2="1360.44" y2="889.9411764705883" stroke="#111827" stroke-width="1.3"/>
-<rect x="1388" y="867.9411764705883" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1417.6" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">number</text>
-<rect x="1447.2" y="867.9411764705883" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1474.2" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1501.2" y="867.9411764705883" width="73.6" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1538" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">category</text>
-<line x1="1512.24" y1="889.9411764705883" x2="1563.76" y2="889.9411764705883" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1574.8" y="867.9411764705883" width="66.4" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1608" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">kitchen</text>
-<line x1="1585.46" y1="889.9411764705883" x2="1630.54" y2="889.9411764705883" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1641.2" y="867.9411764705883" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1668.2" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">price</text>
-<rect x="1695.2" y="867.9411764705883" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1722.2" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">cost</text>
-<rect x="1749.2" y="867.9411764705883" width="80.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1789.6000000000001" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">image_url</text>
-<rect x="1830" y="867.9411764705883" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1881.2" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">is_available</text>
-<rect x="1932.4" y="867.9411764705883" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1969.2" y="886.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="1320" y="1163" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MODIFIER_GROUP</text>
-<rect x="1320" y="1169" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="1191" x2="1355.44" y2="1191" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="1169" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1432" y="1169" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1476" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">min_select</text>
-<rect x="1520" y="1169" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1564" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">max_select</text>
-<rect x="1608" y="1169" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1644.8" y="1188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="1320" y="1363.235294117647" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MODIFIER</text>
-<rect x="1320" y="1369.235294117647" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="1388.235294117647" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="1391.235294117647" x2="1355.44" y2="1391.235294117647" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="1369.235294117647" width="116.8" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1436.4" y="1388.235294117647" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">modifier_group</text>
-<line x1="1391.3200000000002" y1="1391.235294117647" x2="1481.48" y2="1391.235294117647" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1494.8" y="1369.235294117647" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1521.8" y="1388.235294117647" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1548.8" y="1369.235294117647" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1575.8" y="1388.235294117647" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">price</text>
-</g>
-<g>
-<text x="1320" y="1563.4705882352941" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MENU_ITEM_MODIFIER_GROUP</text>
-<rect x="1320" y="1569.4705882352941" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="1588.4705882352941" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="1591.4705882352941" x2="1355.44" y2="1591.4705882352941" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="1569.4705882352941" width="80.8" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1418.4" y="1588.4705882352941" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">menu_item</text>
-<line x1="1389.42" y1="1591.4705882352941" x2="1447.38" y2="1591.4705882352941" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1458.8" y="1569.4705882352941" width="116.8" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1517.2" y="1588.4705882352941" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">modifier_group</text>
-<line x1="1472.1200000000001" y1="1591.4705882352941" x2="1562.28" y2="1591.4705882352941" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1575.6" y="1569.4705882352941" width="95.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1623.1999999999998" y="1588.4705882352941" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">is_required</text>
-<rect x="1670.8" y="1569.4705882352941" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1707.6" y="1588.4705882352941" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="1320" y="1763.7058823529412" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MENU_ITEM_RECIPE</text>
-<rect x="1320" y="1769.7058823529412" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="1788.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="1791.7058823529412" x2="1355.44" y2="1791.7058823529412" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="1769.7058823529412" width="80.8" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1418.4" y="1788.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">menu_item</text>
-<line x1="1389.42" y1="1791.7058823529412" x2="1447.38" y2="1791.7058823529412" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1458.8" y="1769.7058823529412" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1485.8" y="1788.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">item</text>
-<line x1="1472.9199999999998" y1="1791.7058823529412" x2="1498.68" y2="1791.7058823529412" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1512.8" y="1769.7058823529412" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1549.6" y="1788.7058823529412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">quantity</text>
-</g>
-<g>
-<text x="1320" y="1963.9411764705883" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_CATEGORY</text>
-<rect x="1320" y="1969.9411764705883" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="1988.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="1991.9411764705883" x2="1355.44" y2="1991.9411764705883" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="1969.9411764705883" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="1988.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1432" y="1969.9411764705883" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1468.8" y="1988.9411764705883" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">priority</text>
-</g>
-<g>
-<text x="1320" y="2138.970588235294" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_UOM</text>
-<rect x="1320" y="2144.970588235294" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="2163.970588235294" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="2166.970588235294" x2="1355.44" y2="2166.970588235294" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="2144.970588235294" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="2163.970588235294" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">code</text>
-<rect x="1432" y="2144.970588235294" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1459" y="2163.970588235294" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1486" y="2144.970588235294" width="95.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1533.6" y="2163.970588235294" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">base_factor</text>
-<rect x="1581.2" y="2144.970588235294" width="80.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1621.6000000000001" y="2163.970588235294" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">is_active</text>
-</g>
-<g>
-<text x="1320" y="2314" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_ITEM</text>
-<rect x="1320" y="2320" width="59" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349.5" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1343.06" y1="2342" x2="1355.94" y2="2342" stroke="#111827" stroke-width="1.3"/>
-<rect x="1379" y="2320" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1406" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">code</text>
-<rect x="1433" y="2320" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1460" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1487" y="2320" width="73.6" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1523.8" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">category</text>
-<line x1="1498.04" y1="2342" x2="1549.56" y2="2342" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1560.6" y="2320" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1587.6" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">uom</text>
-<line x1="1577.9399999999998" y1="2342" x2="1597.26" y2="2342" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1614.6" y="2320" width="116.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1673" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">stock_quantity</text>
-<rect x="1731.3999999999999" y="2320" width="80.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1771.8" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">min_stock</text>
-<rect x="1812.1999999999998" y="2320" width="109.60000000000001" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1866.9999999999998" y="2339" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">average_price</text>
-</g>
-<g>
-<text x="1320" y="2589.8529411764707" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_SUPPLIER</text>
-<rect x="1320" y="2595.8529411764707" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="2614.8529411764707" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="2617.8529411764707" x2="1355.44" y2="2617.8529411764707" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="2595.8529411764707" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="2614.8529411764707" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">name</text>
-<rect x="1432" y="2595.8529411764707" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1459" y="2614.8529411764707" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">phone</text>
-<rect x="1486" y="2595.8529411764707" width="54" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1513" y="2614.8529411764707" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">email</text>
-<rect x="1540" y="2595.8529411764707" width="66.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1573.2" y="2614.8529411764707" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">address</text>
-</g>
-<g>
-<text x="1320" y="2764.8823529411766" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_PURCHASE</text>
-<rect x="1320" y="2770.8823529411766" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="2792.8823529411766" x2="1355.44" y2="2792.8823529411766" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="2770.8823529411766" width="116.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1436.4" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">invoice_number</text>
-<rect x="1494.8" y="2770.8823529411766" width="73.6" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1531.6" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">supplier</text>
-<line x1="1505.84" y1="2792.8823529411766" x2="1557.36" y2="2792.8823529411766" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1568.3999999999999" y="2770.8823529411766" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1612.3999999999999" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_by</text>
-<line x1="1580.1999999999998" y1="2792.8823529411766" x2="1644.6" y2="2792.8823529411766" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1656.3999999999999" y="2770.8823529411766" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1685.9999999999998" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">status</text>
-<rect x="1715.6" y="2770.8823529411766" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1766.8" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">total_amount</text>
-<rect x="1818" y="2770.8823529411766" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1854.8" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">comments</text>
-<rect x="1891.6" y="2770.8823529411766" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1935.6" y="2789.8823529411766" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_at</text>
-</g>
-<g>
-<text x="1320" y="2990.323529411765" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_PURCHASE_ITEM</text>
-<rect x="1320" y="2996.323529411765" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="3015.323529411765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="3018.323529411765" x2="1355.44" y2="3018.323529411765" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="2996.323529411765" width="73.6" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1414.8" y="3015.323529411765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">purchase</text>
-<line x1="1389.04" y1="3018.323529411765" x2="1440.56" y2="3018.323529411765" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1451.6" y="2996.323529411765" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1478.6" y="3015.323529411765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">item</text>
-<line x1="1465.7199999999998" y1="3018.323529411765" x2="1491.48" y2="3018.323529411765" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1505.6" y="2996.323529411765" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1542.3999999999999" y="3015.323529411765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">quantity</text>
-<rect x="1579.1999999999998" y="2996.323529411765" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1623.1999999999998" y="3015.323529411765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">unit_price</text>
-<rect x="1667.1999999999998" y="2996.323529411765" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1711.1999999999998" y="3015.323529411765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">total_cost</text>
-<rect x="1755.1999999999998" y="2996.323529411765" width="95.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1802.7999999999997" y="3015.323529411765" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">expiry_date</text>
-</g>
-<g>
-<text x="1320" y="3190.5588235294117" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_ISSUE</text>
-<rect x="1320" y="3196.5588235294117" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="3218.5588235294117" x2="1355.44" y2="3218.5588235294117" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="3196.5588235294117" width="102.4" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1429.2" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">issue_number</text>
-<rect x="1480.4" y="3196.5588235294117" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1524.4" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">issue_type</text>
-<rect x="1568.4" y="3196.5588235294117" width="66.4" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1601.6000000000001" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">kitchen</text>
-<line x1="1579.0600000000002" y1="3218.5588235294117" x2="1624.14" y2="3218.5588235294117" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1634.8000000000002" y="3196.5588235294117" width="88" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1678.8000000000002" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_by</text>
-<line x1="1646.6000000000001" y1="3218.5588235294117" x2="1711.0000000000002" y2="3218.5588235294117" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1722.8000000000002" y="3196.5588235294117" width="59.2" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1752.4" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">status</text>
-<rect x="1782.0000000000002" y="3196.5588235294117" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1818.8000000000002" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">comments</text>
-<rect x="1855.6000000000001" y="3196.5588235294117" width="88" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1899.6000000000001" y="3215.5588235294117" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">created_at</text>
-</g>
-<g>
-<text x="1320" y="3416" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">INVENTORY_ISSUE_ITEM</text>
-<rect x="1320" y="3422" width="58" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.2"/>
-<text x="1349" y="3441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#111827">id</text>
-<line x1="1342.56" y1="3444" x2="1355.44" y2="3444" stroke="#111827" stroke-width="1.3"/>
-<rect x="1378" y="3422" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1405" y="3441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">issue</text>
-<line x1="1388.9" y1="3444" x2="1421.1" y2="3444" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1432" y="3422" width="54" height="30" fill="#F8FAFC" stroke="#475569" stroke-width="1.2"/>
-<text x="1459" y="3441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">item</text>
-<line x1="1446.12" y1="3444" x2="1471.88" y2="3444" stroke="#334155" stroke-width="1.2" stroke-dasharray="3,2"/>
-<rect x="1486" y="3422" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1522.8" y="3441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">quantity</text>
-<rect x="1559.6" y="3422" width="80.8" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1600" y="3441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">unit_cost</text>
-<rect x="1640.3999999999999" y="3422" width="73.6" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1677.1999999999998" y="3441" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#111827">comments</text>
-</g></g>
-  <g id="arrows"><polygon points="1328,97 1324,104 1332,104" fill="#334155"/>
-<polygon points="239,1535.873949579832 235,1542.873949579832 243,1542.873949579832" fill="#334155"/>
-<polygon points="1349,2174.970588235294 1345,2181.970588235294 1353,2181.970588235294" fill="#334155"/>
-<polygon points="1349,2625.8529411764707 1345,2632.8529411764707 1353,2632.8529411764707" fill="#334155"/>
-<polygon points="1349,522.6764705882354 1345,529.6764705882354 1353,529.6764705882354" fill="#334155"/>
-<polygon points="218,256.0840336134454 214,263.0840336134454 222,263.0840336134454" fill="#334155"/>
-<polygon points="1328,897.9411764705883 1324,904.9411764705883 1332,904.9411764705883" fill="#334155"/>
-<polygon points="1328,1199 1324,1206 1332,1206" fill="#334155"/>
-<polygon points="239,948.5378151260504 235,955.5378151260504 243,955.5378151260504" fill="#334155"/>
-<polygon points="218,3138.7983193277314 214,3145.7983193277314 222,3145.7983193277314" fill="#334155"/>
-<polygon points="1349,2800.8823529411766 1345,2807.8823529411766 1353,2807.8823529411766" fill="#334155"/>
-<polygon points="1349,3226.5588235294117 1345,3233.5588235294117 1353,3233.5588235294117" fill="#334155"/>
-<polygon points="239.5,3138.7983193277314 235.5,3145.7983193277314 243.5,3145.7983193277314" fill="#334155"/>
-<polygon points="218,2194.226890756303 214,2201.226890756303 222,2201.226890756303" fill="#334155"/>
-<polygon points="239,1876.058823529412 235,1883.058823529412 243,1883.058823529412" fill="#334155"/>
-<polygon points="239,97 235,104 243,104" fill="#334155"/>
-<polygon points="1349,1999.9411764705883 1345,2006.9411764705883 1353,2006.9411764705883" fill="#334155"/>
-<polygon points="1370,1199 1366,1206 1374,1206" fill="#334155"/>
-<polygon points="261,3138.7983193277314 257,3145.7983193277314 265,3145.7983193277314" fill="#334155"/>
-<polygon points="239,2035.1428571428573 235,2042.1428571428573 243,2042.1428571428573" fill="#334155"/>
-<polygon points="235.33333333333334,2194.226890756303 231.33333333333334,2201.226890756303 239.33333333333334,2201.226890756303" fill="#334155"/>
-<polygon points="239,1694.9579831932774 235,1701.9579831932774 243,1701.9579831932774" fill="#334155"/>
-<polygon points="218,437.18487394957987 214,444.18487394957987 222,444.18487394957987" fill="#334155"/>
-<polygon points="1328,2350 1324,2357 1332,2357" fill="#334155"/>
-<polygon points="1328,297.2352941176471 1324,304.2352941176471 1332,304.2352941176471" fill="#334155"/>
-<polygon points="1349.5,2350 1345.5,2357 1353.5,2357" fill="#334155"/>
-<polygon points="260,256.0840336134454 256,263.0840336134454 264,263.0840336134454" fill="#334155"/>
-<polygon points="1345.3333333333333,897.9411764705883 1341.3333333333333,904.9411764705883 1349.3333333333333,904.9411764705883" fill="#334155"/>
-<polygon points="225.5774037934437,437.18487394957987 221.5774037934437,444.18487394957987 229.5774037934437,444.18487394957987" fill="#334155"/>
-<polygon points="233.15480758688742,437.18487394957987 229.15480758688742,444.18487394957987 237.15480758688742,444.18487394957987" fill="#334155"/>
-<polygon points="252.66666666666666,2194.226890756303 248.66666666666666,2201.226890756303 256.66666666666663,2201.226890756303" fill="#334155"/>
-<polygon points="1370,97 1366,104 1374,104" fill="#334155"/>
-<polygon points="1362.6666666666667,897.9411764705883 1358.6666666666667,904.9411764705883 1366.6666666666667,904.9411764705883" fill="#334155"/>
-<polygon points="240.7322113803311,437.18487394957987 236.7322113803311,444.18487394957987 244.7322113803311,444.18487394957987" fill="#334155"/>
-<polygon points="248.3096151737748,437.18487394957987 244.3096151737748,444.18487394957987 252.3096151737748,444.18487394957987" fill="#334155"/>
-<polygon points="270,2194.226890756303 266,2201.226890756303 274,2201.226890756303" fill="#334155"/>
-<polygon points="1371,2350 1367,2357 1375,2357" fill="#334155"/>
-<polygon points="255.88701896721852,437.18487394957987 251.88701896721852,444.18487394957987 259.8870189672185,444.18487394957987" fill="#334155"/>
-<polygon points="263.4644227606622,437.18487394957987 259.4644227606622,444.18487394957987 267.4644227606622,444.18487394957987" fill="#334155"/>
-<polygon points="1349,1399.235294117647 1345,1406.235294117647 1353,1406.235294117647" fill="#334155"/>
-<polygon points="1380,897.9411764705883 1376,904.9411764705883 1384,904.9411764705883" fill="#334155"/>
-<polygon points="271.0418265541059,437.18487394957987 267.0418265541059,444.18487394957987 275.0418265541059,444.18487394957987" fill="#334155"/>
-<polygon points="278.6192303475496,437.18487394957987 274.6192303475496,444.18487394957987 282.6192303475496,444.18487394957987" fill="#334155"/>
-<polygon points="286.1966341409933,437.18487394957987 282.1966341409933,444.18487394957987 290.1966341409933,444.18487394957987" fill="#334155"/>
-<polygon points="293.77403793443705,437.18487394957987 289.77403793443705,444.18487394957987 297.77403793443705,444.18487394957987" fill="#334155"/>
-<polygon points="301.35144172788074,437.18487394957987 297.35144172788074,444.18487394957987 305.35144172788074,444.18487394957987" fill="#334155"/>
-<polygon points="308.92884552132443,437.18487394957987 304.92884552132443,444.18487394957987 312.92884552132443,444.18487394957987" fill="#334155"/>
-<polygon points="316.5062493147681,437.18487394957987 312.5062493147681,444.18487394957987 320.5062493147681,444.18487394957987" fill="#334155"/>
-<polygon points="324.0836531082118,437.18487394957987 320.0836531082118,444.18487394957987 328.0836531082118,444.18487394957987" fill="#334155"/>
-<polygon points="1349.5,297.2352941176471 1345.5,304.2352941176471 1353.5,304.2352941176471" fill="#334155"/>
-<polygon points="1371,297.2352941176471 1367,304.2352941176471 1375,304.2352941176471" fill="#334155"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="3300" height="4666" viewBox="0 0 3300 4666">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/></marker></defs>
+  <rect x="0" y="0" width="3300" height="4666" fill="#ffffff"/>
+  <g id="header"><text x="1650" y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0F172A">LƯỢC ĐỒ LOGIC / QUAN HỆ — HỆ THỐNG QUẢN LÝ NHÀ HÀNG (33 QUAN HỆ • 68 FK → PK)</text></g>
+  <g id="edges"><path d="M 996.25 655 L 996.25 669 L 155.0 669 L 155.0 103 L 208.0 103 L 208.0 115" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 1074.0 655 L 1074.0 669 L 149.5 669 L 149.5 358 L 208.0 358 L 208.0 370" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 1155.0 655 L 1155.0 669 L 144.0 669 L 144.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 910 L 264.0 924 L 138.5 924 L 138.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 320.0 910 L 320.0 924 L 133.0 924 L 133.0 358 L 208.0 358 L 208.0 370" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 388.5 910 L 388.5 924 L 127.5 924 L 127.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 1165 L 264.0 1179 L 122.0 1179 L 122.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 348.75 1165 L 348.75 1179 L 116.5 1179 L 116.5 868 L 208.0 868 L 208.0 880" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 881.25 1165 L 881.25 1179 L 111.0 1179 L 111.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 1930 L 264.0 1944 L 105.5 1944 L 105.5 1633 L 208.0 1633 L 208.0 1645" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 348.75 1930 L 348.75 1944 L 100.0 1944 L 100.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2060.0 145 L 2060.0 159 L 3195.5 159 L 3195.5 103 L 1948.0 103 L 1948.0 115" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2128.5 145 L 2128.5 159 L 1803.0 159 L 1803.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2122.0 655 L 2122.0 669 L 3206.5 669 L 3206.5 103 L 1948.0 103 L 1948.0 115" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2186.75 655 L 2186.75 669 L 3212.0 669 L 3212.0 358 L 1948.0 358 L 1948.0 370" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2258.0 655 L 2258.0 669 L 1822.5 669 L 1822.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2339.0 655 L 2339.0 669 L 1829.0 669 L 1829.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2072.5 910 L 2072.5 924 L 1835.5 924 L 1835.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2004.0 1165 L 2004.0 1179 L 3234.0 1179 L 3234.0 868 L 1948.0 868 L 1948.0 880" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2069.25 1165 L 2069.25 1179 L 3239.5 1179 L 3239.5 613 L 1948.0 613 L 1948.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2029.5 1675 L 2029.5 1689 L 3245.0 1689 L 3245.0 1378 L 1948.0 1378 L 1948.0 1390" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2013.25 1930 L 2013.25 1944 L 3250.5 1944 L 3250.5 613 L 1948.0 613 L 1948.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2104.0 1930 L 2104.0 1944 L 3256.0 1944 L 3256.0 1378 L 1948.0 1378 L 1948.0 1390" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2013.25 2185 L 2013.25 2199 L 3261.5 2199 L 3261.5 613 L 1948.0 613 L 1948.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2078.5 2185 L 2078.5 2199 L 3135.0 2199 L 3135.0 3163 L 1948.0 3163 L 1948.0 3175" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2215.0 2185 L 2215.0 2199 L 1751.0 2199 L 1751.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 358.0 3460 L 358.0 3474 L 144.0 3474 L 144.0 1888 L 208.0 1888 L 208.0 1900" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 426.5 3460 L 426.5 3474 L 138.5 3474 L 138.5 2143 L 208.0 2143 L 208.0 2155" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 495.0 3460 L 495.0 3474 L 133.0 3474 L 133.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 563.5 3460 L 563.5 3474 L 127.5 3474 L 127.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 634.75 3460 L 634.75 3474 L 122.0 3474 L 122.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 715.75 3460 L 715.75 3474 L 116.5 3474 L 116.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 3715 L 264.0 3729 L 111.0 3729 L 111.0 3418 L 208.0 3418 L 208.0 3430" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 320.0 3715 L 320.0 3729 L 1803.0 3729 L 1803.0 613 L 1948.0 613 L 1948.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 378.75 3715 L 378.75 3729 L 1809.5 3729 L 1809.5 358 L 1948.0 358 L 1948.0 370" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 749.0 3715 L 749.0 3729 L 94.5 3729 L 94.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 833.25 3715 L 833.25 3729 L 89.0 3729 L 89.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 914.25 3715 L 914.25 3729 L 83.5 3729 L 83.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 276.5 3970 L 276.5 3984 L 78.0 3984 L 78.0 3673 L 208.0 3673 L 208.0 3685" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 351.0 3970 L 351.0 3984 L 1842.0 3984 L 1842.0 1633 L 1948.0 1633 L 1948.0 1645" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 2695 L 264.0 2709 L 67.0 2709 L 67.0 3418 L 208.0 3418 L 208.0 3430" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 339.0 2695 L 339.0 2709 L 61.5 2709 L 61.5 2398 L 208.0 2398 L 208.0 2410" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 429.75 2695 L 429.75 2709 L 56.0 2709 L 56.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 504.25 2695 L 504.25 2709 L 50.5 2709 L 50.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 2950 L 264.0 2964 L 45.0 2964 L 45.0 3418 L 208.0 3418 L 208.0 3430" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 332.5 2950 L 332.5 2964 L 39.5 2964 L 39.5 3673 L 208.0 3673 L 208.0 3685" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 534.25 2950 L 534.25 2964 L 34.0 2964 L 34.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 615.25 2950 L 615.25 2964 L 28.5 2964 L 28.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 3205 L 264.0 3219 L 155.0 3219 L 155.0 3418 L 208.0 3418 L 208.0 3430" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 332.5 3205 L 332.5 3219 L 149.5 3219 L 149.5 3673 L 208.0 3673 L 208.0 3685" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 525.5 3205 L 525.5 3219 L 144.0 3219 L 144.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 609.75 3205 L 609.75 3219 L 138.5 3219 L 138.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2122.0 3205 L 2122.0 3219 L 3157.0 3219 L 3157.0 2398 L 1948.0 2398 L 1948.0 2410" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2184.0 3205 L 2184.0 3219 L 3162.5 3219 L 3162.5 2653 L 1948.0 2653 L 1948.0 2665" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2117.0 3460 L 2117.0 3474 L 3168.0 3474 L 3168.0 2908 L 1948.0 2908 L 1948.0 2920" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2191.5 3460 L 2191.5 3474 L 1809.5 3474 L 1809.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2275.75 3460 L 2275.75 3474 L 1816.0 3474 L 1816.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2010.0 3715 L 2010.0 3729 L 3184.5 3729 L 3184.5 3418 L 1948.0 3418 L 1948.0 3430" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2072.0 3715 L 2072.0 3729 L 3190.0 3729 L 3190.0 3163 L 1948.0 3163 L 1948.0 3175" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2181.75 3970 L 2181.75 3984 L 3195.5 3984 L 3195.5 358 L 1948.0 358 L 1948.0 370" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2253.0 3970 L 2253.0 3984 L 1842.0 3984 L 1842.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2337.25 3970 L 2337.25 3984 L 1848.5 3984 L 1848.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2004.0 4225 L 2004.0 4239 L 3212.0 4239 L 3212.0 3928 L 1948.0 3928 L 1948.0 3940" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 2060.0 4225 L 2060.0 4239 L 3217.5 4239 L 3217.5 3163 L 1948.0 3163 L 1948.0 3175" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 264.0 1420 L 264.0 1434 L 67.0 1434 L 67.0 358 L 208.0 358 L 208.0 370" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 329.25 1420 L 329.25 1434 L 61.5 1434 L 61.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 403.75 1420 L 403.75 1434 L 56.0 1434 L 56.0 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/>
+<path d="M 484.75 1420 L 484.75 1434 L 50.5 1434 L 50.5 613 L 208.0 613 L 208.0 625" fill="none" stroke="#334155" stroke-width="1.1" stroke-opacity="0.72" marker-end="url(#arrow)"/></g>
+  <g id="strips"><text x="180" y="107" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">USER_ROLE</text>
+<rect x="180" y="115" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="138" x2="228" y2="138" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="115" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="292" y="115" width="87.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="335.75" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">description</text>
+<text x="180" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">SHIFT</text>
+<rect x="180" y="370" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="393" x2="228" y2="393" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="370" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="292" y="370" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="332.5" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">start_time</text>
+<rect x="373.0" y="370" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="407.0" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">end_time</text>
+<rect x="441.0" y="370" width="100.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="491.25" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">ends_next_day</text>
+<text x="180" y="617" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">USER</text>
+<rect x="180" y="625" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="648" x2="228" y2="648" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="625" width="113.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="292.75" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">employee_number</text>
+<rect x="349.5" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="377.5" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">login</text>
+<rect x="405.5" y="625" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="439.5" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">password</text>
+<rect x="473.5" y="625" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="514.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">first_name</text>
+<rect x="554.5" y="625" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="591.75" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">last_name</text>
+<rect x="629.0" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="657.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">gender</text>
+<rect x="685.0" y="625" width="100.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="735.25" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">date_of_birth</text>
+<rect x="785.5" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="813.5" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">phone</text>
+<rect x="841.5" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="869.5" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">email</text>
+<rect x="897.5" y="625" width="61.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="928.25" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">address</text>
+<rect x="959.0" y="625" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="996.25" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">user_role</text>
+<line x1="967.0" y1="648" x2="1025.5" y2="648" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="1033.5" y="625" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="1074.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">user_shift</text>
+<line x1="1041.5" y1="648" x2="1106.5" y2="648" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="1114.5" y="625" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="1155.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="1122.5" y1="648" x2="1187.5" y2="648" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="1195.5" y="625" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1232.75" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">hire_date</text>
+<rect x="1270.0" y="625" width="126.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1333.25" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">employment_status</text>
+<text x="180" y="872" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">SCHEDULED_SHIFT</text>
+<rect x="180" y="880" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="903" x2="228" y2="903" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="880" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">user</text>
+<line x1="244" y1="903" x2="284" y2="903" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="880" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="320.0" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">shift</text>
+<line x1="300" y1="903" x2="340" y2="903" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="348" y="880" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="388.5" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="356" y1="903" x2="421.0" y2="903" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="429.0" y="880" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="466.25" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">work_date</text>
+<rect x="503.5" y="880" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="537.5" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">start_at</text>
+<rect x="571.5" y="880" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="599.5" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">end_at</text>
+<rect x="627.5" y="880" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="655.5" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">status</text>
+<rect x="683.5" y="880" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="711.5" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">notes</text>
+<text x="180" y="1127" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">TIME_ENTRY</text>
+<rect x="180" y="1135" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="1158" x2="228" y2="1158" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="1135" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">user</text>
+<line x1="244" y1="1158" x2="284" y2="1158" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="1135" width="113.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="348.75" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">scheduled_shift</text>
+<line x1="300" y1="1158" x2="397.5" y2="1158" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="405.5" y="1135" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="439.5" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">clock_in</text>
+<rect x="473.5" y="1135" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="510.75" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">clock_out</text>
+<rect x="548.0" y="1135" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="595.0" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">late_minutes</text>
+<rect x="642.0" y="1135" width="139.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="711.75" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">early_leave_minutes</text>
+<rect x="781.5" y="1135" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="809.5" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">status</text>
+<rect x="837.5" y="1135" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="881.25" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">approved_by</text>
+<line x1="845.5" y1="1158" x2="917.0" y2="1158" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="925.0" y="1135" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="953.0" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">notes</text>
+<text x="180" y="1382" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">DAY_CLOSING</text>
+<rect x="180" y="1390" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="1413" x2="228" y2="1413" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="1390" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">shift</text>
+<line x1="244" y1="1413" x2="284" y2="1413" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="1390" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="329.25" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">opened_by</text>
+<line x1="300" y1="1413" x2="358.5" y2="1413" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="366.5" y="1390" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="403.75" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">closed_by</text>
+<line x1="374.5" y1="1413" x2="433.0" y2="1413" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="441.0" y="1390" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="484.75" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">approved_by</text>
+<line x1="449.0" y1="1413" x2="520.5" y2="1413" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="528.5" y="1390" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="565.75" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">date_from</text>
+<rect x="603.0" y="1390" width="61.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="633.75" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">date_to</text>
+<rect x="664.5" y="1390" width="113.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="721.25" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">opening_balance</text>
+<rect x="778.0" y="1390" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="818.5" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">total_cash</text>
+<rect x="859.0" y="1390" width="146.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="932.0" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">total_other_payments</text>
+<rect x="1005.0" y="1390" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1039.0" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">expenses</text>
+<rect x="1073.0" y="1390" width="113.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1129.75" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">closing_balance</text>
+<rect x="1186.5" y="1390" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1214.5" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">status</text>
+<rect x="1242.5" y="1390" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1270.5" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">notes</text>
+<rect x="1298.5" y="1390" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1335.75" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">closed_at</text>
+<text x="180" y="1637" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">FLOOR</text>
+<rect x="180" y="1645" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="1664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="1668" x2="228" y2="1668" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="1645" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="1664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="292" y="1645" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="326.0" y="1664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="180" y="1892" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">FLOOR_TABLE</text>
+<rect x="180" y="1900" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="1923" x2="228" y2="1923" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="1900" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">floor</text>
+<line x1="244" y1="1923" x2="284" y2="1923" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="1900" width="113.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="348.75" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">assigned_waiter</text>
+<line x1="300" y1="1923" x2="397.5" y2="1923" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="405.5" y="1900" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="433.5" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="461.5" y="1900" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="489.5" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">number</text>
+<rect x="517.5" y="1900" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="551.5" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">capacity</text>
+<rect x="585.5" y="1900" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="613.5" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">status</text>
+<rect x="641.5" y="1900" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="675.5" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">qr_token</text>
+<rect x="709.5" y="1900" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="743.5" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="180" y="2147" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_TYPE</text>
+<rect x="180" y="2155" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="2178" x2="228" y2="2178" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="2155" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="292" y="2155" width="152.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="368.25" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">allow_service_charges</text>
+<rect x="444.5" y="2155" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="478.5" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="180" y="2402" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">PAYMENT_TYPE</text>
+<rect x="180" y="2410" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="2429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="2433" x2="228" y2="2433" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="2410" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="2429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="292" y="2410" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="320.0" y="2429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">type</text>
+<text x="180" y="2657" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_PAYMENT</text>
+<rect x="180" y="2665" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="2688" x2="228" y2="2688" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="2665" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order</text>
+<line x1="244" y1="2688" x2="284" y2="2688" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="2665" width="94.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="339.0" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">payment_type</text>
+<line x1="300" y1="2688" x2="378.0" y2="2688" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="386.0" y="2665" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="429.75" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">received_by</text>
+<line x1="394.0" y1="2688" x2="465.5" y2="2688" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="473.5" y="2665" width="61.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="504.25" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">paid_by</text>
+<line x1="481.5" y1="2688" x2="527.0" y2="2688" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="535.0" y="2665" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="575.5" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">payer_name</text>
+<rect x="616.0" y="2665" width="87.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="659.75" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">payer_phone</text>
+<rect x="703.5" y="2665" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="731.5" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">amount</text>
+<rect x="759.5" y="2665" width="61.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="790.25" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">paid_at</text>
+<rect x="821.0" y="2665" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="855.0" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">comments</text>
+<text x="180" y="2912" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_VOID</text>
+<rect x="180" y="2920" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="2943" x2="228" y2="2943" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="2920" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order</text>
+<line x1="244" y1="2943" x2="284" y2="2943" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="2920" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="332.5" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order_item</text>
+<line x1="300" y1="2943" x2="365.0" y2="2943" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="373.0" y="2920" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="407.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">quantity</text>
+<rect x="441.0" y="2920" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="469.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">reason</text>
+<rect x="497.0" y="2920" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="534.25" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">voided_by</text>
+<line x1="505.0" y1="2943" x2="563.5" y2="2943" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="571.5" y="2920" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="615.25" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">approved_by</text>
+<line x1="579.5" y1="2943" x2="651.0" y2="2943" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="659.0" y="2920" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="699.5" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">created_at</text>
+<text x="180" y="3167" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_REFUND</text>
+<rect x="180" y="3175" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="3198" x2="228" y2="3198" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="3175" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order</text>
+<line x1="244" y1="3198" x2="284" y2="3198" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="3175" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="332.5" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order_item</text>
+<line x1="300" y1="3198" x2="365.0" y2="3198" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="373.0" y="3175" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="401.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">amount</text>
+<rect x="429.0" y="3175" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="457.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">reason</text>
+<rect x="485.0" y="3175" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="525.5" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="493.0" y1="3198" x2="558.0" y2="3198" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="566.0" y="3175" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="609.75" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">approved_by</text>
+<line x1="574.0" y1="3198" x2="645.5" y2="3198" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="653.5" y="3175" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="694.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">created_at</text>
+<text x="180" y="3422" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER</text>
+<rect x="180" y="3430" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="3453" x2="228" y2="3453" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="3430" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="283.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">order_number</text>
+<rect x="330.0" y="3430" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="358.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">table</text>
+<line x1="338.0" y1="3453" x2="378.0" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="386.0" y="3430" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="426.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order_type</text>
+<line x1="394.0" y1="3453" x2="459.0" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="467.0" y="3430" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="495.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">user</text>
+<line x1="475.0" y1="3453" x2="515.0" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="523.0" y="3430" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="563.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="531.0" y1="3453" x2="596.0" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="604.0" y="3430" width="61.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="634.75" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">cashier</text>
+<line x1="612.0" y1="3453" x2="657.5" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="665.5" y="3430" width="100.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="715.75" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">customer_user</text>
+<line x1="673.5" y1="3453" x2="758.0" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="766.0" y="3430" width="100.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="816.25" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">customer_name</text>
+<rect x="866.5" y="3430" width="107.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="920.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">customer_phone</text>
+<rect x="973.5" y="3430" width="107.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1027.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">customer_email</text>
+<rect x="1080.5" y="3430" width="120.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1140.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">customer_address</text>
+<rect x="1200.5" y="3430" width="100.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1250.75" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">customer_type</text>
+<rect x="1301.0" y="3430" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1329.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">covers</text>
+<rect x="1357.0" y="3430" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1385.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">status</text>
+<rect x="1413.0" y="3430" width="107.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1466.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">service_charge</text>
+<rect x="1520.0" y="3430" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1548.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">notes</text>
+<rect x="1576.0" y="3430" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1616.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">created_at</text>
+<rect x="1657.0" y="3430" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="1704.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">completed_at</text>
+<text x="180" y="3677" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_ITEM</text>
+<rect x="180" y="3685" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="3708" x2="228" y2="3708" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="3685" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="264.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order</text>
+<line x1="244" y1="3708" x2="284" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="292" y="3685" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="320.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">item</text>
+<line x1="300" y1="3708" x2="340" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="348" y="3685" width="61.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="378.75" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">kitchen</text>
+<line x1="356" y1="3708" x2="401.5" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="409.5" y="3685" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="443.5" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">quantity</text>
+<rect x="477.5" y="3685" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="505.5" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">price</text>
+<rect x="533.5" y="3685" width="107.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="587.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">kitchen_status</text>
+<rect x="640.5" y="3685" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="674.5" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">comments</text>
+<rect x="708.5" y="3685" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="749.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="716.5" y1="3708" x2="781.5" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="789.5" y="3685" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="833.25" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">prepared_by</text>
+<line x1="797.5" y1="3708" x2="869.0" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="877.0" y="3685" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="914.25" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">served_by</text>
+<line x1="885.0" y1="3708" x2="943.5" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="951.5" y="3685" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="998.5" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">completed_at</text>
+<text x="180" y="3932" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">ORDER_ITEM_MODIFIER</text>
+<rect x="180" y="3940" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="208.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="188" y1="3963" x2="228" y2="3963" stroke="#111827" stroke-width="1.35"/>
+<rect x="236" y="3940" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="276.5" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">order_item</text>
+<line x1="244" y1="3963" x2="309.0" y2="3963" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="317.0" y="3940" width="68.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="351.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">modifier</text>
+<line x1="325.0" y1="3963" x2="377.0" y2="3963" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="385.0" y="3940" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="413.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">price</text>
+<text x="1920" y="107" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">CATEGORY</text>
+<rect x="1920" y="115" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="138" x2="1968" y2="138" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="115" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2032" y="115" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2060.0" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">parent</text>
+<line x1="2040" y1="138" x2="2080" y2="138" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2088" y="115" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2128.5" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="2096" y1="138" x2="2161.0" y2="138" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2169.0" y="115" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2203.0" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<rect x="2237.0" y="115" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2284.0" y="134" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">show_in_menu</text>
+<text x="1920" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">KITCHEN</text>
+<rect x="1920" y="370" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="393" x2="1968" y2="393" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="370" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2032" y="370" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2066.0" y="389" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="1920" y="617" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_ITEM</text>
+<rect x="1920" y="625" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="648" x2="1968" y2="648" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">number</text>
+<rect x="2032" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2060.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2088" y="625" width="68.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2122.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">category</text>
+<line x1="2096" y1="648" x2="2148.0" y2="648" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2156.0" y="625" width="61.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2186.75" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">kitchen</text>
+<line x1="2164.0" y1="648" x2="2209.5" y2="648" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2217.5" y="625" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2258.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="2225.5" y1="648" x2="2290.5" y2="648" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2298.5" y="625" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2339.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">updated_by</text>
+<line x1="2306.5" y1="648" x2="2371.5" y2="648" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2379.5" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2407.5" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">price</text>
+<rect x="2435.5" y="625" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2463.5" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">cost</text>
+<rect x="2491.5" y="625" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2528.75" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">image_url</text>
+<rect x="2566.0" y="625" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2613.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">is_available</text>
+<rect x="2660.0" y="625" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2694.0" y="644" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="1920" y="872" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU</text>
+<rect x="1920" y="880" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="903" x2="1968" y2="903" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="880" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2032" y="880" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2072.5" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="2040" y1="903" x2="2105.0" y2="903" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2113.0" y="880" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2153.5" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">start_from</text>
+<rect x="2194.0" y="880" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2228.0" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">end_time</text>
+<rect x="2262.0" y="880" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2290.0" y="899" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">active</text>
+<text x="1920" y="1127" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_MENU_ITEM</text>
+<rect x="1920" y="1135" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="1158" x2="1968" y2="1158" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="1135" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">menu</text>
+<line x1="1984" y1="1158" x2="2024" y2="1158" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2032" y="1135" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2069.25" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">menu_item</text>
+<line x1="2040" y1="1158" x2="2098.5" y2="1158" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2106.5" y="1135" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2134.5" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">price</text>
+<rect x="2162.5" y="1135" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2190.5" y="1154" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">active</text>
+<text x="1920" y="1382" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MODIFIER_GROUP</text>
+<rect x="1920" y="1390" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="1413" x2="1968" y2="1413" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="1390" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2032" y="1390" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2072.5" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">min_select</text>
+<rect x="2113.0" y="1390" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2153.5" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">max_select</text>
+<rect x="2194.0" y="1390" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2228.0" y="1409" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="1920" y="1637" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MODIFIER</text>
+<rect x="1920" y="1645" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="1664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="1668" x2="1968" y2="1668" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="1645" width="107.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2029.5" y="1664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">modifier_group</text>
+<line x1="1984" y1="1668" x2="2075.0" y2="1668" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2083.0" y="1645" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2111.0" y="1664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2139.0" y="1645" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2167.0" y="1664" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">price</text>
+<text x="1920" y="1892" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_ITEM_MODIFIER_GROUP</text>
+<rect x="1920" y="1900" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="1923" x2="1968" y2="1923" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="1900" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2013.25" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">menu_item</text>
+<line x1="1984" y1="1923" x2="2042.5" y2="1923" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2050.5" y="1900" width="107.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2104.0" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">modifier_group</text>
+<line x1="2058.5" y1="1923" x2="2149.5" y2="1923" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2157.5" y="1900" width="87.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2201.25" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">is_required</text>
+<rect x="2245.0" y="1900" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2279.0" y="1919" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="1920" y="2147" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">MENU_ITEM_RECIPE</text>
+<rect x="1920" y="2155" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="2178" x2="1968" y2="2178" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="2155" width="74.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2013.25" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">menu_item</text>
+<line x1="1984" y1="2178" x2="2042.5" y2="2178" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2050.5" y="2155" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2078.5" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">item</text>
+<line x1="2058.5" y1="2178" x2="2098.5" y2="2178" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2106.5" y="2155" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2140.5" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">quantity</text>
+<rect x="2174.5" y="2155" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2215.0" y="2174" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="2182.5" y1="2178" x2="2247.5" y2="2178" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="1920" y="2402" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_CATEGORY</text>
+<rect x="1920" y="2410" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="2429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="2433" x2="1968" y2="2433" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="2410" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="2429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2032" y="2410" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2066.0" y="2429" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">priority</text>
+<text x="1920" y="2657" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_UOM</text>
+<rect x="1920" y="2665" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="2688" x2="1968" y2="2688" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="2665" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">code</text>
+<rect x="2032" y="2665" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2060.0" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2088" y="2665" width="87.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2131.75" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">base_factor</text>
+<rect x="2175.5" y="2665" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2212.75" y="2684" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">is_active</text>
+<text x="1920" y="2912" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_SUPPLIER</text>
+<rect x="1920" y="2920" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="2943" x2="1968" y2="2943" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="2920" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2032" y="2920" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2060.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">phone</text>
+<rect x="2088" y="2920" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2116.0" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">email</text>
+<rect x="2144" y="2920" width="61.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2174.75" y="2939" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">address</text>
+<text x="1920" y="3167" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_ITEM</text>
+<rect x="1920" y="3175" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="3198" x2="1968" y2="3198" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="3175" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">code</text>
+<rect x="2032" y="3175" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2060.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">name</text>
+<rect x="2088" y="3175" width="68.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2122.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">category</text>
+<line x1="2096" y1="3198" x2="2148.0" y2="3198" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2156.0" y="3175" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2184.0" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">uom</text>
+<line x1="2164.0" y1="3198" x2="2204.0" y2="3198" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2212.0" y="3175" width="107.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2265.5" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">stock_quantity</text>
+<rect x="2319.0" y="3175" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2356.25" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">min_stock</text>
+<rect x="2393.5" y="3175" width="100.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2443.75" y="3194" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">average_price</text>
+<text x="1920" y="3422" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_PURCHASE</text>
+<rect x="1920" y="3430" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="3453" x2="1968" y2="3453" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="3430" width="107.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2029.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">invoice_number</text>
+<rect x="2083.0" y="3430" width="68.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2117.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">supplier</text>
+<line x1="2091.0" y1="3453" x2="2143.0" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2151.0" y="3430" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2191.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="2159.0" y1="3453" x2="2224.0" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2232.0" y="3430" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2275.75" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">approved_by</text>
+<line x1="2240.0" y1="3453" x2="2311.5" y2="3453" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2319.5" y="3430" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2347.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">status</text>
+<rect x="2375.5" y="3430" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2422.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">total_amount</text>
+<rect x="2469.5" y="3430" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2503.5" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">comments</text>
+<rect x="2537.5" y="3430" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2578.0" y="3449" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">created_at</text>
+<text x="1920" y="3677" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_PURCHASE_ITEM</text>
+<rect x="1920" y="3685" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="3708" x2="1968" y2="3708" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="3685" width="68.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2010.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">purchase</text>
+<line x1="1984" y1="3708" x2="2036.0" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2044.0" y="3685" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2072.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">item</text>
+<line x1="2052.0" y1="3708" x2="2092.0" y2="3708" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2100.0" y="3685" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2134.0" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">quantity</text>
+<rect x="2168.0" y="3685" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2208.5" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">unit_price</text>
+<rect x="2249.0" y="3685" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2289.5" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">total_cost</text>
+<rect x="2330.0" y="3685" width="87.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2373.75" y="3704" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">expiry_date</text>
+<text x="1920" y="3932" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_ISSUE</text>
+<rect x="1920" y="3940" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="3963" x2="1968" y2="3963" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="3940" width="94.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2023.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">issue_number</text>
+<rect x="2070.0" y="3940" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2110.5" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">issue_type</text>
+<rect x="2151.0" y="3940" width="61.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2181.75" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">kitchen</text>
+<line x1="2159.0" y1="3963" x2="2204.5" y2="3963" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2212.5" y="3940" width="81.0" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2253.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">created_by</text>
+<line x1="2220.5" y1="3963" x2="2285.5" y2="3963" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2293.5" y="3940" width="87.5" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2337.25" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">approved_by</text>
+<line x1="2301.5" y1="3963" x2="2373.0" y2="3963" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2381.0" y="3940" width="56" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2409.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">status</text>
+<rect x="2437.0" y="3940" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2471.0" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">comments</text>
+<rect x="2505.0" y="3940" width="81.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2545.5" y="3959" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">created_at</text>
+<text x="1920" y="4187" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">INVENTORY_ISSUE_ITEM</text>
+<rect x="1920" y="4195" width="56" height="30" fill="#FEF9C3" stroke="#475569" stroke-width="1.15"/>
+<text x="1948.0" y="4214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">id</text>
+<line x1="1928" y1="4218" x2="1968" y2="4218" stroke="#111827" stroke-width="1.35"/>
+<rect x="1976" y="4195" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2004.0" y="4214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">issue</text>
+<line x1="1984" y1="4218" x2="2024" y2="4218" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2032" y="4195" width="56" height="30" fill="#E0F2FE" stroke="#475569" stroke-width="1.15"/>
+<text x="2060.0" y="4214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="700" fill="#111827">item</text>
+<line x1="2040" y1="4218" x2="2080" y2="4218" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2"/>
+<rect x="2088" y="4195" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2122.0" y="4214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">quantity</text>
+<rect x="2156.0" y="4195" width="74.5" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2193.25" y="4214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">unit_cost</text>
+<rect x="2230.5" y="4195" width="68.0" height="30" fill="#FFFFFF" stroke="#475569" stroke-width="1.15"/>
+<text x="2264.5" y="4214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="400" fill="#111827">comments</text></g>
 </svg>

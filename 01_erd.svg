@@ -1,1110 +1,593 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="2970" viewBox="0 0 2100 2970">
-  <rect x="0" y="0" width="2100" height="2970" fill="#ffffff"/>
-  <g id="edges"><path d="M 1104 74 L 1086 74 L 1086 162 L 1104 162" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 698.2857142857142 L 502 698.2857142857142 L 502 884.5714285714286 L 590 884.5714285714286" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 700.8571428571428 L 507.2 700.8571428571428 L 507.2 902.5714285714286 L 590 902.5714285714286" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 76 2435.8571428571427 L 58 2435.8571428571427 L 58 2807 L 76 2807" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 1104 1409.8 L 1082.6 1409.8 L 1082.6 1120.25 L 1104 1120.25" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 1104 2172.1 L 1079.2 2172.1 L 1079.2 1879.75 L 1104 1879.75" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 1104 2540.25 L 1044 2540.25 L 1044 2863 L 994 2863" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 364.74285714285713 L 53.5 364.74285714285713 L 53.5 819.2857142857142 L 76 819.2857142857142" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 1104 732.5 L 1075.8 732.5 L 1075.8 1138.25 L 1104 1138.25" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 1104 2174.9 L 1072.4 2174.9 L 1072.4 2570.25 L 1104 2570.25" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 1178.4285714285713 L 49 1178.4285714285713 L 49 1609.5714285714284 L 76 1609.5714285714284" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 994 2421.9142857142856 L 1012 2421.9142857142856 L 1012 2080.4285714285716 L 994 2080.4285714285716" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 2022 410.7142857142857 L 2040 410.7142857142857 L 2040 856.4285714285714 L 2022 856.4285714285714" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 2022 1208.142857142857 L 2044.5 1208.142857142857 L 2044.5 1653.857142857143 L 2022 1653.857142857143" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 2022 1593.857142857143 L 2049 1593.857142857143 L 2049 2052.5714285714284 L 2022 2052.5714285714284" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 2022 2391.285714285714 L 2053.5 2391.285714285714 L 2053.5 2837 L 2022 2837" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 994 2424.714285714286 L 1015.4 2424.714285714286 L 1015.4 2881 L 994 2881" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 1104 1412.6 L 1069 1412.6 L 1069 1897.75 L 1104 1897.75" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 698.8857142857142 L 44.5 698.8857142857142 L 44.5 1238.4285714285713 L 76 1238.4285714285713" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 994 803.3714285714285 L 1018.8 803.3714285714285 L 1018.8 1323.857142857143 L 994 1323.857142857143" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 77 L 40 77 L 40 837.2857142857142 L 76 837.2857142857142" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 2022 77 L 2058 77 L 2058 874.4285714285714 L 2022 874.4285714285714" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 994 77 L 1022.2 77 L 1022.2 902.5714285714286 L 994 902.5714285714286" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 994 2427.5142857142855 L 1025.6 2427.5142857142855 L 1025.6 1702.142857142857 L 994 1702.142857142857" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 76 367.54285714285714 L 35.5 367.54285714285714 L 35.5 1256.4285714285713 L 76 1256.4285714285713" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 994 455.2857142857143 L 1029 455.2857142857143 L 1029 1341.857142857143 L 994 1341.857142857143" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 701.6857142857142 L 31 701.6857142857142 L 31 1627.5714285714284 L 76 1627.5714285714284" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 704.4857142857143 L 26.5 704.4857142857143 L 26.5 1645.5714285714284 L 76 1645.5714285714284" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 994 806.1714285714285 L 1032.4 806.1714285714285 L 1032.4 1720.142857142857 L 994 1720.142857142857" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 707.2857142857142 L 14 707.2857142857142 L 14 2948 L 2086 2948 L 2086 1671.857142857143 L 2022 1671.857142857143" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 703.4285714285713 L 512.4 703.4285714285713 L 512.4 1702.142857142857 L 590 1702.142857142857" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 705.9999999999999 L 517.6 705.9999999999999 L 517.6 1720.142857142857 L 590 1720.142857142857" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 1104 416.35 L 1065.6 416.35 L 1065.6 1500 L 1104 1500" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 1104 1415.3999999999999 L 1048.2 1415.3999999999999 L 1048.2 2475.714285714286 L 994 2475.714285714286" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 2022 795.0285714285715 L 2062.5 795.0285714285715 L 2062.5 2070.5714285714284 L 2022 2070.5714285714284" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 710.0857142857143 L 22 710.0857142857143 L 22 2063.7142857142853 L 76 2063.7142857142853" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 76 712.8857142857142 L 17.5 712.8857142857142 L 17.5 2081.7142857142853 L 76 2081.7142857142853" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 994 808.9714285714285 L 1035.8 808.9714285714285 L 1035.8 2098.4285714285716 L 994 2098.4285714285716" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 1104 78.39999999999999 L 1062.2 78.39999999999999 L 1062.2 1518 L 1104 1518" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 708.5714285714286 L 522.8 708.5714285714286 L 522.8 2080.4285714285716 L 590 2080.4285714285716" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 711.1428571428571 L 528 711.1428571428571 L 528 2098.4285714285716 L 590 2098.4285714285716" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 1104 1418.2 L 1058.8 1418.2 L 1058.8 2872 L 1104 2872" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 994 811.7714285714285 L 1039.2 811.7714285714285 L 1039.2 2493.714285714286 L 994 2493.714285714286" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 76 715.6857142857142 L 22 715.6857142857142 L 22 2936 L 2078 2936 L 2078 2460.285714285714 L 2022 2460.285714285714" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 713.7142857142857 L 533.2 713.7142857142857 L 533.2 2484.714285714286 L 590 2484.714285714286" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 716.2857142857142 L 538.4 716.2857142857142 L 538.4 2502.714285714286 L 590 2502.714285714286" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 480 2725 L 543.6 2725 L 543.6 920.5714285714286 L 590 920.5714285714286" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 1508 417.75 L 1558 417.75 L 1558 2460.285714285714 L 1618 2460.285714285714" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 2022 797.8285714285714 L 2067 797.8285714285714 L 2067 2855 L 2022 2855" fill="none" stroke="#475569" stroke-width="1.2"/>
-<path d="M 1104 419.15000000000003 L 1052.4 419.15000000000003 L 1052.4 2511.714285714286 L 994 2511.714285714286" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,2.5"/>
-<path d="M 1618 796.4285714285714 L 1562.2 796.4285714285714 L 1562.2 2872 L 1508 2872" fill="none" stroke="#475569" stroke-width="1.2"/></g>
-  <g id="boxes"><g>
-<rect x="78" y="36" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="34" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 38 Q 76 34 80 34 L 476 34 Q 480 34 480 38 L 480 64 L 76 64 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="54.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">user_role</text>
-<circle cx="89" cy="77" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="77" x2="98" y2="77" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="77" x2="96" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="77" x2="98" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="81.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="81.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="90" x2="480" y2="90" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,99.2 94.8,103 91,106.8 87.2,103" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="107.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="91,125.2 94.8,129 91,132.8 87.2,129" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="133.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">description</text>
-</g>
-<g>
-<rect x="78" y="325.1428571428571" width="404" height="168" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="323.1428571428571" width="404" height="168" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 327.1428571428571 Q 76 323.1428571428571 80 323.1428571428571 L 476 323.1428571428571 Q 480 323.1428571428571 480 327.1428571428571 L 480 353.1428571428571 L 76 353.1428571428571 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="343.6428571428571" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">shift</text>
-<circle cx="89" cy="366.1428571428571" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="366.1428571428571" x2="98" y2="366.1428571428571" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="366.1428571428571" x2="96" y2="368.6428571428571" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="366.1428571428571" x2="98" y2="368.6428571428571" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="370.6428571428571" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="370.6428571428571" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="379.1428571428571" x2="480" y2="379.1428571428571" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,388.3428571428571 94.8,392.1428571428571 91,395.9428571428571 87.2,392.1428571428571" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="396.6428571428571" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="91,414.3428571428571 94.8,418.1428571428571 91,421.9428571428571 87.2,418.1428571428571" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="422.6428571428571" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">start_time</text>
-<polygon points="91,440.3428571428571 94.8,444.1428571428571 91,447.9428571428571 87.2,444.1428571428571" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="448.6428571428571" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">end_time</text>
-<polygon points="91,466.3428571428571 94.8,470.1428571428571 91,473.9428571428571 87.2,470.1428571428571" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="474.6428571428571" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">ends_next_day</text>
-</g>
-<g>
-<rect x="78" y="666.2857142857142" width="404" height="298" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="664.2857142857142" width="404" height="298" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 668.2857142857142 Q 76 664.2857142857142 80 664.2857142857142 L 476 664.2857142857142 Q 480 664.2857142857142 480 668.2857142857142 L 480 694.2857142857142 L 76 694.2857142857142 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="684.7857142857142" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">user</text>
-<circle cx="89" cy="707.2857142857142" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="707.2857142857142" x2="98" y2="707.2857142857142" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="707.2857142857142" x2="96" y2="709.7857142857142" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="707.2857142857142" x2="98" y2="709.7857142857142" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="711.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="711.7857142857142" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="720.2857142857142" x2="480" y2="720.2857142857142" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,729.4857142857143 94.8,733.2857142857142 91,737.0857142857142 87.2,733.2857142857142" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="737.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">employee_number</text>
-<text x="468" y="737.7857142857142" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="91,755.4857142857143 94.8,759.2857142857142 91,763.0857142857142 87.2,759.2857142857142" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="763.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">login</text>
-<text x="468" y="763.7857142857142" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="91,781.4857142857143 94.8,785.2857142857142 91,789.0857142857142 87.2,785.2857142857142" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="789.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">password</text>
-<polygon points="91,807.4857142857143 94.8,811.2857142857142 91,815.0857142857142 87.2,811.2857142857142" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="815.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">first_name</text>
-<polygon points="91,833.4857142857143 94.8,837.2857142857142 91,841.0857142857142 87.2,837.2857142857142" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="841.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">last_name</text>
-<polygon points="91,859.4857142857143 94.8,863.2857142857142 91,867.0857142857142 87.2,863.2857142857142" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="867.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">phone</text>
-<polygon points="91,885.4857142857143 94.8,889.2857142857142 91,893.0857142857142 87.2,889.2857142857142" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="893.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">email</text>
-<polygon points="91,911.4857142857143 94.8,915.2857142857142 91,919.0857142857142 87.2,915.2857142857142" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="919.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">hire_date</text>
-<polygon points="91,937.4857142857143 94.8,941.2857142857142 91,945.0857142857142 87.2,941.2857142857142" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="945.7857142857142" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">employment_status</text>
-</g>
-<g>
-<rect x="78" y="1137.4285714285713" width="404" height="194" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="1135.4285714285713" width="404" height="194" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 1139.4285714285713 Q 76 1135.4285714285713 80 1135.4285714285713 L 476 1135.4285714285713 Q 480 1135.4285714285713 480 1139.4285714285713 L 480 1165.4285714285713 L 76 1165.4285714285713 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="1155.9285714285713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">scheduled_shift</text>
-<circle cx="89" cy="1178.4285714285713" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="1178.4285714285713" x2="98" y2="1178.4285714285713" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="1178.4285714285713" x2="96" y2="1180.9285714285713" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="1178.4285714285713" x2="98" y2="1180.9285714285713" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="1182.9285714285713" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="1182.9285714285713" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="1191.4285714285713" x2="480" y2="1191.4285714285713" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,1200.6285714285714 94.8,1204.4285714285713 91,1208.2285714285713 87.2,1204.4285714285713" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1208.9285714285713" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">work_date</text>
-<polygon points="91,1226.6285714285714 94.8,1230.4285714285713 91,1234.2285714285713 87.2,1230.4285714285713" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1234.9285714285713" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">start_at</text>
-<polygon points="91,1252.6285714285714 94.8,1256.4285714285713 91,1260.2285714285713 87.2,1256.4285714285713" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1260.9285714285713" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">end_at</text>
-<polygon points="91,1278.6285714285714 94.8,1282.4285714285713 91,1286.2285714285713 87.2,1282.4285714285713" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1286.9285714285713" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">status</text>
-<polygon points="91,1304.6285714285714 94.8,1308.4285714285713 91,1312.2285714285713 87.2,1308.4285714285713" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1312.9285714285713" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">notes</text>
-</g>
-<g>
-<rect x="78" y="1504.5714285714284" width="404" height="220" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="1502.5714285714284" width="404" height="220" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 1506.5714285714284 Q 76 1502.5714285714284 80 1502.5714285714284 L 476 1502.5714285714284 Q 480 1502.5714285714284 480 1506.5714285714284 L 480 1532.5714285714284 L 76 1532.5714285714284 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="1523.0714285714284" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">time_entry</text>
-<circle cx="89" cy="1545.5714285714284" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="1545.5714285714284" x2="98" y2="1545.5714285714284" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="1545.5714285714284" x2="96" y2="1548.0714285714284" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="1545.5714285714284" x2="98" y2="1548.0714285714284" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="1550.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="1550.0714285714284" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="1558.5714285714284" x2="480" y2="1558.5714285714284" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,1567.7714285714285 94.8,1571.5714285714284 91,1575.3714285714284 87.2,1571.5714285714284" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1576.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">clock_in</text>
-<polygon points="91,1593.7714285714285 94.8,1597.5714285714284 91,1601.3714285714284 87.2,1597.5714285714284" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1602.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">clock_out</text>
-<polygon points="91,1619.7714285714285 94.8,1623.5714285714284 91,1627.3714285714284 87.2,1623.5714285714284" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1628.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">late_minutes</text>
-<polygon points="91,1645.7714285714285 94.8,1649.5714285714284 91,1653.3714285714284 87.2,1649.5714285714284" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1654.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">early_leave_minutes</text>
-<polygon points="91,1671.7714285714285 94.8,1675.5714285714284 91,1679.3714285714284 87.2,1675.5714285714284" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1680.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">status</text>
-<polygon points="91,1697.7714285714285 94.8,1701.5714285714284 91,1705.3714285714284 87.2,1701.5714285714284" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1706.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">notes</text>
-</g>
-<g>
-<rect x="78" y="1897.7142857142856" width="404" height="324" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="1895.7142857142856" width="404" height="324" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 1899.7142857142856 Q 76 1895.7142857142856 80 1895.7142857142856 L 476 1895.7142857142856 Q 480 1895.7142857142856 480 1899.7142857142856 L 480 1925.7142857142856 L 76 1925.7142857142856 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="1916.2142857142856" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">day_closing</text>
-<circle cx="89" cy="1938.7142857142856" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="1938.7142857142856" x2="98" y2="1938.7142857142856" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="1938.7142857142856" x2="96" y2="1941.2142857142856" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="1938.7142857142856" x2="98" y2="1941.2142857142856" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="1943.2142857142856" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="1943.2142857142856" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="1951.7142857142856" x2="480" y2="1951.7142857142856" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,1960.9142857142856 94.8,1964.7142857142856 91,1968.5142857142855 87.2,1964.7142857142856" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1969.2142857142856" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">date_from</text>
-<polygon points="91,1986.9142857142856 94.8,1990.7142857142856 91,1994.5142857142855 87.2,1990.7142857142856" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="1995.2142857142856" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">date_to</text>
-<polygon points="91,2012.9142857142856 94.8,2016.7142857142856 91,2020.5142857142855 87.2,2016.7142857142856" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2021.2142857142856" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">opening_balance</text>
-<polygon points="91,2038.9142857142856 94.8,2042.7142857142856 91,2046.5142857142855 87.2,2042.7142857142856" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2047.2142857142856" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">total_cash</text>
-<polygon points="91,2064.914285714285 94.8,2068.7142857142853 91,2072.5142857142855 87.2,2068.7142857142853" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2073.2142857142853" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">total_other_payments</text>
-<polygon points="91,2090.914285714285 94.8,2094.7142857142853 91,2098.5142857142855 87.2,2094.7142857142853" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2099.2142857142853" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">expenses</text>
-<polygon points="91,2116.914285714285 94.8,2120.7142857142853 91,2124.5142857142855 87.2,2120.7142857142853" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2125.2142857142853" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">closing_balance</text>
-<polygon points="91,2142.914285714285 94.8,2146.7142857142853 91,2150.5142857142855 87.2,2146.7142857142853" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2151.2142857142853" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">status</text>
-<polygon points="91,2168.914285714285 94.8,2172.7142857142853 91,2176.5142857142855 87.2,2172.7142857142853" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2177.2142857142853" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">notes</text>
-<polygon points="91,2194.914285714285 94.8,2198.7142857142853 91,2202.5142857142855 87.2,2198.7142857142853" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2203.2142857142853" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">closed_at</text>
-</g>
-<g>
-<rect x="78" y="2394.8571428571427" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="2392.8571428571427" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 2396.8571428571427 Q 76 2392.8571428571427 80 2392.8571428571427 L 476 2392.8571428571427 Q 480 2392.8571428571427 480 2396.8571428571427 L 480 2422.8571428571427 L 76 2422.8571428571427 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="2413.3571428571427" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">floor</text>
-<circle cx="89" cy="2435.8571428571427" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="2435.8571428571427" x2="98" y2="2435.8571428571427" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="2435.8571428571427" x2="96" y2="2438.3571428571427" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="2435.8571428571427" x2="98" y2="2438.3571428571427" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="2440.3571428571427" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="2440.3571428571427" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="2448.8571428571427" x2="480" y2="2448.8571428571427" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,2458.0571428571425 94.8,2461.8571428571427 91,2465.657142857143 87.2,2461.8571428571427" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2466.3571428571427" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="91,2484.0571428571425 94.8,2487.8571428571427 91,2491.657142857143 87.2,2487.8571428571427" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2492.3571428571427" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="78" y="2684" width="404" height="220" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="76" y="2682" width="404" height="220" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 76 2686 Q 76 2682 80 2682 L 476 2682 Q 480 2682 480 2686 L 480 2712 L 76 2712 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="278" y="2702.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">floor_table</text>
-<circle cx="89" cy="2725" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="92" y1="2725" x2="98" y2="2725" stroke="#B45309" stroke-width="1.5"/>
-<line x1="96" y1="2725" x2="96" y2="2727.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="98" y1="2725" x2="98" y2="2727.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="106" y="2729.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="468" y="2729.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="76" y1="2738" x2="480" y2="2738" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="91,2747.2 94.8,2751 91,2754.8 87.2,2751" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2755.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="91,2773.2 94.8,2777 91,2780.8 87.2,2777" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2781.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">number</text>
-<polygon points="91,2799.2 94.8,2803 91,2806.8 87.2,2803" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2807.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">capacity</text>
-<polygon points="91,2825.2 94.8,2829 91,2832.8 87.2,2829" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2833.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">status</text>
-<polygon points="91,2851.2 94.8,2855 91,2858.8 87.2,2855" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2859.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">qr_token</text>
-<text x="468" y="2859.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="91,2877.2 94.8,2881 91,2884.8 87.2,2881" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="106" y="2885.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="592" y="36" width="404" height="142" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="34" width="404" height="142" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 38 Q 590 34 594 34 L 990 34 Q 994 34 994 38 L 994 64 L 590 64 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="54.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">order_type</text>
-<circle cx="603" cy="77" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="77" x2="612" y2="77" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="77" x2="610" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="77" x2="612" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="81.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="81.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="90" x2="994" y2="90" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,99.2 608.8,103 605,106.8 601.2,103" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="107.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="605,125.2 608.8,129 605,132.8 601.2,129" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="133.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">allow_service_charges</text>
-<polygon points="605,151.2 608.8,155 605,158.8 601.2,155" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="159.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="592" y="414.2857142857143" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="412.2857142857143" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 416.2857142857143 Q 590 412.2857142857143 594 412.2857142857143 L 990 412.2857142857143 Q 994 412.2857142857143 994 416.2857142857143 L 994 442.2857142857143 L 590 442.2857142857143 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="432.7857142857143" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">payment_type</text>
-<circle cx="603" cy="455.2857142857143" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="455.2857142857143" x2="612" y2="455.2857142857143" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="455.2857142857143" x2="610" y2="457.7857142857143" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="455.2857142857143" x2="612" y2="457.7857142857143" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="459.7857142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="459.7857142857143" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="468.2857142857143" x2="994" y2="468.2857142857143" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,477.48571428571427 608.8,481.2857142857143 605,485.0857142857143 601.2,481.2857142857143" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="485.7857142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="605,503.48571428571427 608.8,507.2857142857143 605,511.0857142857143 601.2,507.2857142857143" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="511.7857142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">type</text>
-</g>
-<g>
-<rect x="592" y="766.5714285714286" width="404" height="246" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="764.5714285714286" width="404" height="246" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 768.5714285714286 Q 590 764.5714285714286 594 764.5714285714286 L 990 764.5714285714286 Q 994 764.5714285714286 994 768.5714285714286 L 994 794.5714285714286 L 590 794.5714285714286 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="785.0714285714286" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">order</text>
-<circle cx="603" cy="807.5714285714286" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="807.5714285714286" x2="612" y2="807.5714285714286" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="807.5714285714286" x2="610" y2="810.0714285714286" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="807.5714285714286" x2="612" y2="810.0714285714286" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="812.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="812.0714285714286" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="820.5714285714286" x2="994" y2="820.5714285714286" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,829.7714285714286 608.8,833.5714285714286 605,837.3714285714285 601.2,833.5714285714286" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="838.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">order_number</text>
-<text x="982" y="838.0714285714286" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="605,855.7714285714286 608.8,859.5714285714286 605,863.3714285714285 601.2,859.5714285714286" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="864.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">covers</text>
-<polygon points="605,881.7714285714286 608.8,885.5714285714286 605,889.3714285714285 601.2,885.5714285714286" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="890.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">status</text>
-<polygon points="605,907.7714285714286 608.8,911.5714285714286 605,915.3714285714285 601.2,911.5714285714286" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="916.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">service_charge</text>
-<polygon points="605,933.7714285714286 608.8,937.5714285714286 605,941.3714285714285 601.2,937.5714285714286" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="942.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">notes</text>
-<polygon points="605,959.7714285714286 608.8,963.5714285714286 605,967.3714285714285 601.2,963.5714285714286" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="968.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">created_at</text>
-<polygon points="605,985.7714285714286 608.8,989.5714285714286 605,993.3714285714285 601.2,989.5714285714286" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="994.0714285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">completed_at</text>
-</g>
-<g>
-<rect x="592" y="1248.857142857143" width="404" height="142" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="1246.857142857143" width="404" height="142" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 1250.857142857143 Q 590 1246.857142857143 594 1246.857142857143 L 990 1246.857142857143 Q 994 1246.857142857143 994 1250.857142857143 L 994 1276.857142857143 L 590 1276.857142857143 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="1267.357142857143" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">order_payment</text>
-<circle cx="603" cy="1289.857142857143" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="1289.857142857143" x2="612" y2="1289.857142857143" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="1289.857142857143" x2="610" y2="1292.357142857143" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="1289.857142857143" x2="612" y2="1292.357142857143" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="1294.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="1294.357142857143" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="1302.857142857143" x2="994" y2="1302.857142857143" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,1312.057142857143 608.8,1315.857142857143 605,1319.6571428571428 601.2,1315.857142857143" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="1320.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">amount</text>
-<polygon points="605,1338.057142857143 608.8,1341.857142857143 605,1345.6571428571428 601.2,1341.857142857143" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="1346.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">paid_at</text>
-<polygon points="605,1364.057142857143 608.8,1367.857142857143 605,1371.6571428571428 601.2,1367.857142857143" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="1372.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">comments</text>
-</g>
-<g>
-<rect x="592" y="1627.142857142857" width="404" height="142" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="1625.142857142857" width="404" height="142" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 1629.142857142857 Q 590 1625.142857142857 594 1625.142857142857 L 990 1625.142857142857 Q 994 1625.142857142857 994 1629.142857142857 L 994 1655.142857142857 L 590 1655.142857142857 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="1645.642857142857" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">order_void</text>
-<circle cx="603" cy="1668.142857142857" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="1668.142857142857" x2="612" y2="1668.142857142857" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="1668.142857142857" x2="610" y2="1670.642857142857" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="1668.142857142857" x2="612" y2="1670.642857142857" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="1672.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="1672.642857142857" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="1681.142857142857" x2="994" y2="1681.142857142857" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,1690.3428571428572 608.8,1694.142857142857 605,1697.942857142857 601.2,1694.142857142857" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="1698.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">quantity</text>
-<polygon points="605,1716.3428571428572 608.8,1720.142857142857 605,1723.942857142857 601.2,1720.142857142857" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="1724.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">reason</text>
-<polygon points="605,1742.3428571428572 608.8,1746.142857142857 605,1749.942857142857 601.2,1746.142857142857" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="1750.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">created_at</text>
-</g>
-<g>
-<rect x="592" y="2005.4285714285713" width="404" height="142" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="2003.4285714285713" width="404" height="142" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 2007.4285714285713 Q 590 2003.4285714285713 594 2003.4285714285713 L 990 2003.4285714285713 Q 994 2003.4285714285713 994 2007.4285714285713 L 994 2033.4285714285713 L 590 2033.4285714285713 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="2023.9285714285713" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">order_refund</text>
-<circle cx="603" cy="2046.4285714285713" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="2046.4285714285713" x2="612" y2="2046.4285714285713" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="2046.4285714285713" x2="610" y2="2048.9285714285716" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="2046.4285714285713" x2="612" y2="2048.9285714285716" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="2050.9285714285716" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="2050.9285714285716" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="2059.4285714285716" x2="994" y2="2059.4285714285716" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,2068.6285714285714 608.8,2072.4285714285716 605,2076.2285714285717 601.2,2072.4285714285716" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2076.9285714285716" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">amount</text>
-<polygon points="605,2094.6285714285714 608.8,2098.4285714285716 605,2102.2285714285717 601.2,2098.4285714285716" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2102.9285714285716" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">reason</text>
-<polygon points="605,2120.6285714285714 608.8,2124.4285714285716 605,2128.2285714285717 601.2,2124.4285714285716" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2128.9285714285716" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">created_at</text>
-</g>
-<g>
-<rect x="592" y="2383.714285714286" width="404" height="194" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="2381.714285714286" width="404" height="194" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 2385.714285714286 Q 590 2381.714285714286 594 2381.714285714286 L 990 2381.714285714286 Q 994 2381.714285714286 994 2385.714285714286 L 994 2411.714285714286 L 590 2411.714285714286 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="2402.214285714286" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">order_item</text>
-<circle cx="603" cy="2424.714285714286" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="2424.714285714286" x2="612" y2="2424.714285714286" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="2424.714285714286" x2="610" y2="2427.214285714286" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="2424.714285714286" x2="612" y2="2427.214285714286" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="2429.214285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="2429.214285714286" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="2437.714285714286" x2="994" y2="2437.714285714286" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,2446.9142857142856 608.8,2450.714285714286 605,2454.514285714286 601.2,2450.714285714286" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2455.214285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">quantity</text>
-<polygon points="605,2472.9142857142856 608.8,2476.714285714286 605,2480.514285714286 601.2,2476.714285714286" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2481.214285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">price</text>
-<polygon points="605,2498.9142857142856 608.8,2502.714285714286 605,2506.514285714286 601.2,2502.714285714286" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2507.214285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">kitchen_status</text>
-<polygon points="605,2524.9142857142856 608.8,2528.714285714286 605,2532.514285714286 601.2,2528.714285714286" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2533.214285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">comments</text>
-<polygon points="605,2550.9142857142856 608.8,2554.714285714286 605,2558.514285714286 601.2,2554.714285714286" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2559.214285714286" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">completed_at</text>
-</g>
-<g>
-<rect x="592" y="2814" width="404" height="90" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="590" y="2812" width="404" height="90" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 590 2816 Q 590 2812 594 2812 L 990 2812 Q 994 2812 994 2816 L 994 2842 L 590 2842 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="792" y="2832.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">order_item_modifier</text>
-<circle cx="603" cy="2855" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="606" y1="2855" x2="612" y2="2855" stroke="#B45309" stroke-width="1.5"/>
-<line x1="610" y1="2855" x2="610" y2="2857.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="612" y1="2855" x2="612" y2="2857.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="620" y="2859.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="982" y="2859.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="590" y1="2868" x2="994" y2="2868" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="605,2877.2 608.8,2881 605,2884.8 601.2,2881" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="620" y="2885.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">price</text>
-</g>
-<g>
-<rect x="1106" y="36" width="404" height="142" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="34" width="404" height="142" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 38 Q 1104 34 1108 34 L 1504 34 Q 1508 34 1508 38 L 1508 64 L 1104 64 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="54.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">category</text>
-<circle cx="1117" cy="77" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="77" x2="1126" y2="77" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="77" x2="1124" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="77" x2="1126" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="81.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="81.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="90" x2="1508" y2="90" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,99.2 1122.8,103 1119,106.8 1115.2,103" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="107.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1119,125.2 1122.8,129 1119,132.8 1115.2,129" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="133.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-<polygon points="1119,151.2 1122.8,155 1119,158.8 1115.2,155" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="159.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">show_in_menu</text>
-</g>
-<g>
-<rect x="1106" y="376.75" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="374.75" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 378.75 Q 1104 374.75 1108 374.75 L 1504 374.75 Q 1508 374.75 1508 378.75 L 1508 404.75 L 1104 404.75 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="395.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">kitchen</text>
-<circle cx="1117" cy="417.75" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="417.75" x2="1126" y2="417.75" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="417.75" x2="1124" y2="420.25" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="417.75" x2="1126" y2="420.25" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="422.25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="422.25" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="430.75" x2="1508" y2="430.75" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,439.95 1122.8,443.75 1119,447.55 1115.2,443.75" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="448.25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1119,465.95 1122.8,469.75 1119,473.55 1115.2,469.75" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="474.25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="1106" y="691.5" width="404" height="168" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="689.5" width="404" height="168" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 693.5 Q 1104 689.5 1108 689.5 L 1504 689.5 Q 1508 689.5 1508 693.5 L 1508 719.5 L 1104 719.5 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="710" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">menu</text>
-<circle cx="1117" cy="732.5" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="732.5" x2="1126" y2="732.5" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="732.5" x2="1124" y2="735" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="732.5" x2="1126" y2="735" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="737" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="737" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="745.5" x2="1508" y2="745.5" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,754.7 1122.8,758.5 1119,762.3 1115.2,758.5" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="763" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1119,780.7 1122.8,784.5 1119,788.3 1115.2,784.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="789" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">start_from</text>
-<polygon points="1119,806.7 1122.8,810.5 1119,814.3 1115.2,810.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="815" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">end_time</text>
-<polygon points="1119,832.7 1122.8,836.5 1119,840.3 1115.2,836.5" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="841" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">active</text>
-</g>
-<g>
-<rect x="1106" y="1058.25" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="1056.25" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 1060.25 Q 1104 1056.25 1108 1056.25 L 1504 1056.25 Q 1508 1056.25 1508 1060.25 L 1508 1086.25 L 1104 1086.25 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="1076.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">menu_menu_item</text>
-<circle cx="1117" cy="1099.25" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="1099.25" x2="1126" y2="1099.25" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="1099.25" x2="1124" y2="1101.75" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="1099.25" x2="1126" y2="1101.75" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="1103.75" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="1103.75" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="1112.25" x2="1508" y2="1112.25" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,1121.45 1122.8,1125.25 1119,1129.05 1115.2,1125.25" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1129.75" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">price</text>
-<polygon points="1119,1147.45 1122.8,1151.25 1119,1155.05 1115.2,1151.25" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1155.75" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">active</text>
-</g>
-<g>
-<rect x="1106" y="1373" width="404" height="246" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="1371" width="404" height="246" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 1375 Q 1104 1371 1108 1371 L 1504 1371 Q 1508 1371 1508 1375 L 1508 1401 L 1104 1401 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="1391.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">menu_item</text>
-<circle cx="1117" cy="1414" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="1414" x2="1126" y2="1414" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="1414" x2="1124" y2="1416.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="1414" x2="1126" y2="1416.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="1418.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="1418.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="1427" x2="1508" y2="1427" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,1436.2 1122.8,1440 1119,1443.8 1115.2,1440" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1444.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">number</text>
-<text x="1496" y="1444.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="1119,1462.2 1122.8,1466 1119,1469.8 1115.2,1466" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1470.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1119,1488.2 1122.8,1492 1119,1495.8 1115.2,1492" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1496.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">price</text>
-<polygon points="1119,1514.2 1122.8,1518 1119,1521.8 1115.2,1518" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1522.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">cost</text>
-<polygon points="1119,1540.2 1122.8,1544 1119,1547.8 1115.2,1544" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1548.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">image_url</text>
-<polygon points="1119,1566.2 1122.8,1570 1119,1573.8 1115.2,1570" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1574.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">is_available</text>
-<polygon points="1119,1592.2 1122.8,1596 1119,1599.8 1115.2,1596" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1600.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="1106" y="1817.75" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="1815.75" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 1819.75 Q 1104 1815.75 1108 1815.75 L 1504 1815.75 Q 1508 1815.75 1508 1819.75 L 1508 1845.75 L 1104 1845.75 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="1836.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">menu_item_modifier_group</text>
-<circle cx="1117" cy="1858.75" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="1858.75" x2="1126" y2="1858.75" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="1858.75" x2="1124" y2="1861.25" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="1858.75" x2="1126" y2="1861.25" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="1863.25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="1863.25" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="1871.75" x2="1508" y2="1871.75" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,1880.95 1122.8,1884.75 1119,1888.55 1115.2,1884.75" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1889.25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">is_required</text>
-<polygon points="1119,1906.95 1122.8,1910.75 1119,1914.55 1115.2,1910.75" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="1915.25" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="1106" y="2132.5" width="404" height="168" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="2130.5" width="404" height="168" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 2134.5 Q 1104 2130.5 1108 2130.5 L 1504 2130.5 Q 1508 2130.5 1508 2134.5 L 1508 2160.5 L 1104 2160.5 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="2151" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">modifier_group</text>
-<circle cx="1117" cy="2173.5" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="2173.5" x2="1126" y2="2173.5" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="2173.5" x2="1124" y2="2176" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="2173.5" x2="1126" y2="2176" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="2178" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="2178" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="2186.5" x2="1508" y2="2186.5" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,2195.7 1122.8,2199.5 1119,2203.3 1115.2,2199.5" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="2204" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1119,2221.7 1122.8,2225.5 1119,2229.3 1115.2,2225.5" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="2230" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">min_select</text>
-<polygon points="1119,2247.7 1122.8,2251.5 1119,2255.3 1115.2,2251.5" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="2256" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">max_select</text>
-<polygon points="1119,2273.7 1122.8,2277.5 1119,2281.3 1115.2,2277.5" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="2282" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="1106" y="2499.25" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="2497.25" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 2501.25 Q 1104 2497.25 1108 2497.25 L 1504 2497.25 Q 1508 2497.25 1508 2501.25 L 1508 2527.25 L 1104 2527.25 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="2517.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">modifier</text>
-<circle cx="1117" cy="2540.25" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="2540.25" x2="1126" y2="2540.25" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="2540.25" x2="1124" y2="2542.75" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="2540.25" x2="1126" y2="2542.75" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="2544.75" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="2544.75" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="2553.25" x2="1508" y2="2553.25" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,2562.45 1122.8,2566.25 1119,2570.05 1115.2,2566.25" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="2570.75" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1119,2588.45 1122.8,2592.25 1119,2596.05 1115.2,2592.25" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="2596.75" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">price</text>
-</g>
-<g>
-<rect x="1106" y="2814" width="404" height="90" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1104" y="2812" width="404" height="90" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1104 2816 Q 1104 2812 1108 2812 L 1504 2812 Q 1508 2812 1508 2816 L 1508 2842 L 1104 2842 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1306" y="2832.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">menu_item_recipe</text>
-<circle cx="1117" cy="2855" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1120" y1="2855" x2="1126" y2="2855" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1124" y1="2855" x2="1124" y2="2857.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1126" y1="2855" x2="1126" y2="2857.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="1134" y="2859.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="1496" y="2859.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1104" y1="2868" x2="1508" y2="2868" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1119,2877.2 1122.8,2881 1119,2884.8 1115.2,2881" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1134" y="2885.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">quantity</text>
-</g>
-<g>
-<rect x="1620" y="36" width="404" height="116" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="34" width="404" height="116" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 38 Q 1618 34 1622 34 L 2018 34 Q 2022 34 2022 38 L 2022 64 L 1618 64 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="54.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_category</text>
-<circle cx="1631" cy="77" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="77" x2="1640" y2="77" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="77" x2="1638" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="77" x2="1640" y2="79.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="81.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="81.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="90" x2="2022" y2="90" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,99.2 1636.8,103 1633,106.8 1629.2,103" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="107.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1633,125.2 1636.8,129 1633,132.8 1629.2,129" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="133.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">priority</text>
-</g>
-<g>
-<rect x="1620" y="369.7142857142857" width="404" height="168" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="367.7142857142857" width="404" height="168" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 371.7142857142857 Q 1618 367.7142857142857 1622 367.7142857142857 L 2018 367.7142857142857 Q 2022 367.7142857142857 2022 371.7142857142857 L 2022 397.7142857142857 L 1618 397.7142857142857 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="388.2142857142857" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_uom</text>
-<circle cx="1631" cy="410.7142857142857" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="410.7142857142857" x2="1640" y2="410.7142857142857" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="410.7142857142857" x2="1638" y2="413.2142857142857" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="410.7142857142857" x2="1640" y2="413.2142857142857" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="415.2142857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="415.2142857142857" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="423.7142857142857" x2="2022" y2="423.7142857142857" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,432.9142857142857 1636.8,436.7142857142857 1633,440.51428571428573 1629.2,436.7142857142857" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="441.2142857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">code</text>
-<text x="2010" y="441.2142857142857" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="1633,458.9142857142857 1636.8,462.7142857142857 1633,466.51428571428573 1629.2,462.7142857142857" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="467.2142857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1633,484.9142857142857 1636.8,488.7142857142857 1633,492.51428571428573 1629.2,488.7142857142857" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="493.2142857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">base_factor</text>
-<polygon points="1633,510.91428571428577 1636.8,514.7142857142858 1633,518.5142857142857 1629.2,514.7142857142858" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="519.2142857142858" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">is_active</text>
-</g>
-<g>
-<rect x="1620" y="755.4285714285714" width="404" height="194" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="753.4285714285714" width="404" height="194" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 757.4285714285714 Q 1618 753.4285714285714 1622 753.4285714285714 L 2018 753.4285714285714 Q 2022 753.4285714285714 2022 757.4285714285714 L 2022 783.4285714285714 L 1618 783.4285714285714 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="773.9285714285714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_item</text>
-<circle cx="1631" cy="796.4285714285714" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="796.4285714285714" x2="1640" y2="796.4285714285714" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="796.4285714285714" x2="1638" y2="798.9285714285714" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="796.4285714285714" x2="1640" y2="798.9285714285714" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="800.9285714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="800.9285714285714" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="809.4285714285714" x2="2022" y2="809.4285714285714" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,818.6285714285715 1636.8,822.4285714285714 1633,826.2285714285714 1629.2,822.4285714285714" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="826.9285714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">code</text>
-<text x="2010" y="826.9285714285714" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="1633,844.6285714285715 1636.8,848.4285714285714 1633,852.2285714285714 1629.2,848.4285714285714" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="852.9285714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1633,870.6285714285715 1636.8,874.4285714285714 1633,878.2285714285714 1629.2,874.4285714285714" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="878.9285714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">stock_quantity</text>
-<polygon points="1633,896.6285714285715 1636.8,900.4285714285714 1633,904.2285714285714 1629.2,900.4285714285714" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="904.9285714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">min_stock</text>
-<polygon points="1633,922.6285714285715 1636.8,926.4285714285714 1633,930.2285714285714 1629.2,926.4285714285714" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="930.9285714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">average_price</text>
-</g>
-<g>
-<rect x="1620" y="1167.142857142857" width="404" height="168" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="1165.142857142857" width="404" height="168" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 1169.142857142857 Q 1618 1165.142857142857 1622 1165.142857142857 L 2018 1165.142857142857 Q 2022 1165.142857142857 2022 1169.142857142857 L 2022 1195.142857142857 L 1618 1195.142857142857 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="1185.642857142857" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_supplier</text>
-<circle cx="1631" cy="1208.142857142857" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="1208.142857142857" x2="1640" y2="1208.142857142857" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="1208.142857142857" x2="1638" y2="1210.642857142857" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="1208.142857142857" x2="1640" y2="1210.642857142857" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="1212.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="1212.642857142857" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="1221.142857142857" x2="2022" y2="1221.142857142857" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,1230.3428571428572 1636.8,1234.142857142857 1633,1237.942857142857 1629.2,1234.142857142857" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1238.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">name</text>
-<polygon points="1633,1256.3428571428572 1636.8,1260.142857142857 1633,1263.942857142857 1629.2,1260.142857142857" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1264.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">phone</text>
-<polygon points="1633,1282.3428571428572 1636.8,1286.142857142857 1633,1289.942857142857 1629.2,1286.142857142857" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1290.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">email</text>
-<polygon points="1633,1308.3428571428572 1636.8,1312.142857142857 1633,1315.942857142857 1629.2,1312.142857142857" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1316.642857142857" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">address</text>
-</g>
-<g>
-<rect x="1620" y="1552.857142857143" width="404" height="194" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="1550.857142857143" width="404" height="194" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 1554.857142857143 Q 1618 1550.857142857143 1622 1550.857142857143 L 2018 1550.857142857143 Q 2022 1550.857142857143 2022 1554.857142857143 L 2022 1580.857142857143 L 1618 1580.857142857143 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="1571.357142857143" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_purchase</text>
-<circle cx="1631" cy="1593.857142857143" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="1593.857142857143" x2="1640" y2="1593.857142857143" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="1593.857142857143" x2="1638" y2="1596.357142857143" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="1593.857142857143" x2="1640" y2="1596.357142857143" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="1598.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="1598.357142857143" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="1606.857142857143" x2="2022" y2="1606.857142857143" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,1616.057142857143 1636.8,1619.857142857143 1633,1623.6571428571428 1629.2,1619.857142857143" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1624.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">invoice_number</text>
-<text x="2010" y="1624.357142857143" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="1633,1642.057142857143 1636.8,1645.857142857143 1633,1649.6571428571428 1629.2,1645.857142857143" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1650.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">status</text>
-<polygon points="1633,1668.057142857143 1636.8,1671.857142857143 1633,1675.6571428571428 1629.2,1671.857142857143" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1676.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">total_amount</text>
-<polygon points="1633,1694.057142857143 1636.8,1697.857142857143 1633,1701.6571428571428 1629.2,1697.857142857143" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1702.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">comments</text>
-<polygon points="1633,1720.057142857143 1636.8,1723.857142857143 1633,1727.6571428571428 1629.2,1723.857142857143" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="1728.357142857143" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">created_at</text>
-</g>
-<g>
-<rect x="1620" y="1964.5714285714287" width="404" height="168" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="1962.5714285714287" width="404" height="168" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 1966.5714285714287 Q 1618 1962.5714285714287 1622 1962.5714285714287 L 2018 1962.5714285714287 Q 2022 1962.5714285714287 2022 1966.5714285714287 L 2022 1992.5714285714287 L 1618 1992.5714285714287 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="1983.0714285714287" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_purchase_item</text>
-<circle cx="1631" cy="2005.5714285714287" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="2005.5714285714287" x2="1640" y2="2005.5714285714287" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="2005.5714285714287" x2="1638" y2="2008.0714285714287" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="2005.5714285714287" x2="1640" y2="2008.0714285714287" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="2010.0714285714287" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="2010.0714285714287" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="2018.5714285714287" x2="2022" y2="2018.5714285714287" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,2027.7714285714287 1636.8,2031.5714285714287 1633,2035.3714285714286 1629.2,2031.5714285714287" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2036.0714285714287" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">quantity</text>
-<polygon points="1633,2053.7714285714283 1636.8,2057.5714285714284 1633,2061.3714285714286 1629.2,2057.5714285714284" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2062.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">unit_price</text>
-<polygon points="1633,2079.7714285714283 1636.8,2083.5714285714284 1633,2087.3714285714286 1629.2,2083.5714285714284" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2088.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">total_cost</text>
-<polygon points="1633,2105.7714285714283 1636.8,2109.5714285714284 1633,2113.3714285714286 1629.2,2109.5714285714284" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2114.0714285714284" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">expiry_date</text>
-</g>
-<g>
-<rect x="1620" y="2350.285714285714" width="404" height="194" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="2348.285714285714" width="404" height="194" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 2352.285714285714 Q 1618 2348.285714285714 1622 2348.285714285714 L 2018 2348.285714285714 Q 2022 2348.285714285714 2022 2352.285714285714 L 2022 2378.285714285714 L 1618 2378.285714285714 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="2368.785714285714" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_issue</text>
-<circle cx="1631" cy="2391.285714285714" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="2391.285714285714" x2="1640" y2="2391.285714285714" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="2391.285714285714" x2="1638" y2="2393.785714285714" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="2391.285714285714" x2="1640" y2="2393.785714285714" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="2395.785714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="2395.785714285714" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="2404.285714285714" x2="2022" y2="2404.285714285714" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,2413.485714285714 1636.8,2417.285714285714 1633,2421.0857142857144 1629.2,2417.285714285714" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2421.785714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">issue_number</text>
-<text x="2010" y="2421.785714285714" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#047857">UK</text>
-<polygon points="1633,2439.485714285714 1636.8,2443.285714285714 1633,2447.0857142857144 1629.2,2443.285714285714" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2447.785714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">issue_type</text>
-<polygon points="1633,2465.485714285714 1636.8,2469.285714285714 1633,2473.0857142857144 1629.2,2469.285714285714" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2473.785714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">status</text>
-<polygon points="1633,2491.485714285714 1636.8,2495.285714285714 1633,2499.0857142857144 1629.2,2495.285714285714" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2499.785714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">comments</text>
-<polygon points="1633,2517.485714285714 1636.8,2521.285714285714 1633,2525.0857142857144 1629.2,2521.285714285714" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2525.785714285714" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">created_at</text>
-</g>
-<g>
-<rect x="1620" y="2762" width="404" height="142" rx="4" fill="#000000" fill-opacity="0.05"/>
-<rect x="1618" y="2760" width="404" height="142" rx="4" fill="#ffffff" stroke="#64748B" stroke-width="1.25"/>
-<path d="M 1618 2764 Q 1618 2760 1622 2760 L 2018 2760 Q 2022 2760 2022 2764 L 2022 2790 L 1618 2790 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.25"/>
-<text x="1820" y="2780.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">inventory_issue_item</text>
-<circle cx="1631" cy="2803" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
-<line x1="1634" y1="2803" x2="1640" y2="2803" stroke="#B45309" stroke-width="1.5"/>
-<line x1="1638" y1="2803" x2="1638" y2="2805.5" stroke="#B45309" stroke-width="1.2"/>
-<line x1="1640" y1="2803" x2="1640" y2="2805.5" stroke="#B45309" stroke-width="1.2"/>
-<text x="1648" y="2807.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" text-decoration="underline" fill="#111827">id</text>
-<text x="2010" y="2807.5" text-anchor="end" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#B45309">PK</text>
-<line x1="1618" y1="2816" x2="2022" y2="2816" stroke="#CBD5E1" stroke-width="1"/>
-<polygon points="1633,2825.2 1636.8,2829 1633,2832.8 1629.2,2829" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2833.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">quantity</text>
-<polygon points="1633,2851.2 1636.8,2855 1633,2858.8 1629.2,2855" fill="#3B82F6" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2859.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#111827">unit_cost</text>
-<polygon points="1633,2877.2 1636.8,2881 1633,2884.8 1629.2,2881" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.15"/>
-<text x="1648" y="2885.5" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#111827">comments</text>
-</g></g>
-  <g id="markers"><g stroke="#475569">
-<line x1="1098" y1="69.5" x2="1098" y2="78.5" stroke-width="1.35"/>
-<circle cx="1091" cy="74" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="1104" y1="162" x2="1095" y2="157.5" stroke-width="1.3"/>
-<line x1="1104" y1="162" x2="1095" y2="166.5" stroke-width="1.3"/>
-<circle cx="1091" cy="162" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="693.7857142857142" x2="486" y2="702.7857142857142" stroke-width="1.35"/>
-<circle cx="493" cy="698.2857142857142" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="884.5714285714286" x2="581" y2="880.0714285714286" stroke-width="1.3"/>
-<line x1="590" y1="884.5714285714286" x2="581" y2="889.0714285714286" stroke-width="1.3"/>
-<circle cx="577" cy="884.5714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="696.3571428571428" x2="486" y2="705.3571428571428" stroke-width="1.35"/>
-<circle cx="493" cy="700.8571428571428" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="902.5714285714286" x2="581" y2="898.0714285714286" stroke-width="1.3"/>
-<line x1="590" y1="902.5714285714286" x2="581" y2="907.0714285714286" stroke-width="1.3"/>
-<circle cx="577" cy="902.5714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="2431.3571428571427" x2="70" y2="2440.3571428571427" stroke-width="1.35"/>
-<line x1="66" y1="2431.3571428571427" x2="66" y2="2440.3571428571427" stroke-width="1.35"/>
-<line x1="76" y1="2807" x2="67" y2="2802.5" stroke-width="1.3"/>
-<line x1="76" y1="2807" x2="67" y2="2811.5" stroke-width="1.3"/>
-<circle cx="63" cy="2807" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="1405.3" x2="1098" y2="1414.3" stroke-width="1.35"/>
-<line x1="1094" y1="1405.3" x2="1094" y2="1414.3" stroke-width="1.35"/>
-<line x1="1104" y1="1120.25" x2="1095" y2="1115.75" stroke-width="1.3"/>
-<line x1="1104" y1="1120.25" x2="1095" y2="1124.75" stroke-width="1.3"/>
-<circle cx="1091" cy="1120.25" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="2167.6" x2="1098" y2="2176.6" stroke-width="1.35"/>
-<line x1="1094" y1="2167.6" x2="1094" y2="2176.6" stroke-width="1.35"/>
-<line x1="1104" y1="1879.75" x2="1095" y2="1875.25" stroke-width="1.3"/>
-<line x1="1104" y1="1879.75" x2="1095" y2="1884.25" stroke-width="1.3"/>
-<circle cx="1091" cy="1879.75" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="2535.75" x2="1098" y2="2544.75" stroke-width="1.35"/>
-<line x1="1094" y1="2535.75" x2="1094" y2="2544.75" stroke-width="1.35"/>
-<line x1="994" y1="2863" x2="1003" y2="2858.5" stroke-width="1.3"/>
-<line x1="994" y1="2863" x2="1003" y2="2867.5" stroke-width="1.3"/>
-<circle cx="1007" cy="2863" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="360.24285714285713" x2="70" y2="369.24285714285713" stroke-width="1.35"/>
-<circle cx="63" cy="364.74285714285713" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="76" y1="819.2857142857142" x2="67" y2="814.7857142857142" stroke-width="1.3"/>
-<line x1="76" y1="819.2857142857142" x2="67" y2="823.7857142857142" stroke-width="1.3"/>
-<circle cx="63" cy="819.2857142857142" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="728" x2="1098" y2="737" stroke-width="1.35"/>
-<line x1="1094" y1="728" x2="1094" y2="737" stroke-width="1.35"/>
-<line x1="1104" y1="1138.25" x2="1095" y2="1133.75" stroke-width="1.3"/>
-<line x1="1104" y1="1138.25" x2="1095" y2="1142.75" stroke-width="1.3"/>
-<circle cx="1091" cy="1138.25" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="2170.4" x2="1098" y2="2179.4" stroke-width="1.35"/>
-<line x1="1094" y1="2170.4" x2="1094" y2="2179.4" stroke-width="1.35"/>
-<line x1="1104" y1="2570.25" x2="1095" y2="2565.75" stroke-width="1.3"/>
-<line x1="1104" y1="2570.25" x2="1095" y2="2574.75" stroke-width="1.3"/>
-<circle cx="1091" cy="2570.25" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="1173.9285714285713" x2="70" y2="1182.9285714285713" stroke-width="1.35"/>
-<circle cx="63" cy="1178.4285714285713" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="76" y1="1609.5714285714284" x2="67" y2="1605.0714285714284" stroke-width="1.3"/>
-<line x1="76" y1="1609.5714285714284" x2="67" y2="1614.0714285714284" stroke-width="1.3"/>
-<circle cx="63" cy="1609.5714285714284" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="2417.4142857142856" x2="1000" y2="2426.4142857142856" stroke-width="1.35"/>
-<circle cx="1007" cy="2421.9142857142856" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="994" y1="2080.4285714285716" x2="1003" y2="2075.9285714285716" stroke-width="1.3"/>
-<line x1="994" y1="2080.4285714285716" x2="1003" y2="2084.9285714285716" stroke-width="1.3"/>
-<circle cx="1007" cy="2080.4285714285716" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="2028" y1="406.2142857142857" x2="2028" y2="415.2142857142857" stroke-width="1.35"/>
-<circle cx="2035" cy="410.7142857142857" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="2022" y1="856.4285714285714" x2="2031" y2="851.9285714285714" stroke-width="1.3"/>
-<line x1="2022" y1="856.4285714285714" x2="2031" y2="860.9285714285714" stroke-width="1.3"/>
-<circle cx="2035" cy="856.4285714285714" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="2028" y1="1203.642857142857" x2="2028" y2="1212.642857142857" stroke-width="1.35"/>
-<line x1="2032" y1="1203.642857142857" x2="2032" y2="1212.642857142857" stroke-width="1.35"/>
-<line x1="2022" y1="1653.857142857143" x2="2031" y2="1649.357142857143" stroke-width="1.3"/>
-<line x1="2022" y1="1653.857142857143" x2="2031" y2="1658.357142857143" stroke-width="1.3"/>
-<circle cx="2035" cy="1653.857142857143" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="2028" y1="1589.357142857143" x2="2028" y2="1598.357142857143" stroke-width="1.35"/>
-<line x1="2032" y1="1589.357142857143" x2="2032" y2="1598.357142857143" stroke-width="1.35"/>
-<line x1="2022" y1="2052.5714285714284" x2="2031" y2="2048.0714285714284" stroke-width="1.3"/>
-<line x1="2022" y1="2052.5714285714284" x2="2031" y2="2057.0714285714284" stroke-width="1.3"/>
-<circle cx="2035" cy="2052.5714285714284" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="2028" y1="2386.785714285714" x2="2028" y2="2395.785714285714" stroke-width="1.35"/>
-<line x1="2032" y1="2386.785714285714" x2="2032" y2="2395.785714285714" stroke-width="1.35"/>
-<line x1="2022" y1="2837" x2="2031" y2="2832.5" stroke-width="1.3"/>
-<line x1="2022" y1="2837" x2="2031" y2="2841.5" stroke-width="1.3"/>
-<circle cx="2035" cy="2837" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="2420.214285714286" x2="1000" y2="2429.214285714286" stroke-width="1.35"/>
-<line x1="1004" y1="2420.214285714286" x2="1004" y2="2429.214285714286" stroke-width="1.35"/>
-<line x1="994" y1="2881" x2="1003" y2="2876.5" stroke-width="1.3"/>
-<line x1="994" y1="2881" x2="1003" y2="2885.5" stroke-width="1.3"/>
-<circle cx="1007" cy="2881" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="1408.1" x2="1098" y2="1417.1" stroke-width="1.35"/>
-<line x1="1094" y1="1408.1" x2="1094" y2="1417.1" stroke-width="1.35"/>
-<line x1="1104" y1="1897.75" x2="1095" y2="1893.25" stroke-width="1.3"/>
-<line x1="1104" y1="1897.75" x2="1095" y2="1902.25" stroke-width="1.3"/>
-<circle cx="1091" cy="1897.75" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="694.3857142857142" x2="70" y2="703.3857142857142" stroke-width="1.35"/>
-<line x1="66" y1="694.3857142857142" x2="66" y2="703.3857142857142" stroke-width="1.35"/>
-<line x1="76" y1="1238.4285714285713" x2="67" y2="1233.9285714285713" stroke-width="1.3"/>
-<line x1="76" y1="1238.4285714285713" x2="67" y2="1242.9285714285713" stroke-width="1.3"/>
-<circle cx="63" cy="1238.4285714285713" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="798.8714285714285" x2="1000" y2="807.8714285714285" stroke-width="1.35"/>
-<line x1="1004" y1="798.8714285714285" x2="1004" y2="807.8714285714285" stroke-width="1.35"/>
-<line x1="994" y1="1323.857142857143" x2="1003" y2="1319.357142857143" stroke-width="1.3"/>
-<line x1="994" y1="1323.857142857143" x2="1003" y2="1328.357142857143" stroke-width="1.3"/>
-<circle cx="1007" cy="1323.857142857143" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="72.5" x2="70" y2="81.5" stroke-width="1.35"/>
-<circle cx="63" cy="77" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="76" y1="837.2857142857142" x2="67" y2="832.7857142857142" stroke-width="1.3"/>
-<line x1="76" y1="837.2857142857142" x2="67" y2="841.7857142857142" stroke-width="1.3"/>
-<circle cx="63" cy="837.2857142857142" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="2028" y1="72.5" x2="2028" y2="81.5" stroke-width="1.35"/>
-<circle cx="2035" cy="77" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="2022" y1="874.4285714285714" x2="2031" y2="869.9285714285714" stroke-width="1.3"/>
-<line x1="2022" y1="874.4285714285714" x2="2031" y2="878.9285714285714" stroke-width="1.3"/>
-<circle cx="2035" cy="874.4285714285714" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="72.5" x2="1000" y2="81.5" stroke-width="1.35"/>
-<circle cx="1007" cy="77" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="994" y1="902.5714285714286" x2="1003" y2="898.0714285714286" stroke-width="1.3"/>
-<line x1="994" y1="902.5714285714286" x2="1003" y2="907.0714285714286" stroke-width="1.3"/>
-<circle cx="1007" cy="902.5714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="2423.0142857142855" x2="1000" y2="2432.0142857142855" stroke-width="1.35"/>
-<circle cx="1007" cy="2427.5142857142855" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="994" y1="1702.142857142857" x2="1003" y2="1697.642857142857" stroke-width="1.3"/>
-<line x1="994" y1="1702.142857142857" x2="1003" y2="1706.642857142857" stroke-width="1.3"/>
-<circle cx="1007" cy="1702.142857142857" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="363.04285714285714" x2="70" y2="372.04285714285714" stroke-width="1.35"/>
-<circle cx="63" cy="367.54285714285714" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="76" y1="1256.4285714285713" x2="67" y2="1251.9285714285713" stroke-width="1.3"/>
-<line x1="76" y1="1256.4285714285713" x2="67" y2="1260.9285714285713" stroke-width="1.3"/>
-<circle cx="63" cy="1256.4285714285713" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="450.7857142857143" x2="1000" y2="459.7857142857143" stroke-width="1.35"/>
-<line x1="1004" y1="450.7857142857143" x2="1004" y2="459.7857142857143" stroke-width="1.35"/>
-<line x1="994" y1="1341.857142857143" x2="1003" y2="1337.357142857143" stroke-width="1.3"/>
-<line x1="994" y1="1341.857142857143" x2="1003" y2="1346.357142857143" stroke-width="1.3"/>
-<circle cx="1007" cy="1341.857142857143" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="697.1857142857142" x2="70" y2="706.1857142857142" stroke-width="1.35"/>
-<line x1="66" y1="697.1857142857142" x2="66" y2="706.1857142857142" stroke-width="1.35"/>
-<line x1="76" y1="1627.5714285714284" x2="67" y2="1623.0714285714284" stroke-width="1.3"/>
-<line x1="76" y1="1627.5714285714284" x2="67" y2="1632.0714285714284" stroke-width="1.3"/>
-<circle cx="63" cy="1627.5714285714284" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="699.9857142857143" x2="70" y2="708.9857142857143" stroke-width="1.35"/>
-<circle cx="63" cy="704.4857142857143" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="76" y1="1645.5714285714284" x2="67" y2="1641.0714285714284" stroke-width="1.3"/>
-<line x1="76" y1="1645.5714285714284" x2="67" y2="1650.0714285714284" stroke-width="1.3"/>
-<circle cx="63" cy="1645.5714285714284" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="801.6714285714285" x2="1000" y2="810.6714285714285" stroke-width="1.35"/>
-<line x1="1004" y1="801.6714285714285" x2="1004" y2="810.6714285714285" stroke-width="1.35"/>
-<line x1="994" y1="1720.142857142857" x2="1003" y2="1715.642857142857" stroke-width="1.3"/>
-<line x1="994" y1="1720.142857142857" x2="1003" y2="1724.642857142857" stroke-width="1.3"/>
-<circle cx="1007" cy="1720.142857142857" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="702.7857142857142" x2="70" y2="711.7857142857142" stroke-width="1.35"/>
-<circle cx="63" cy="707.2857142857142" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="2022" y1="1671.857142857143" x2="2031" y2="1667.357142857143" stroke-width="1.3"/>
-<line x1="2022" y1="1671.857142857143" x2="2031" y2="1676.357142857143" stroke-width="1.3"/>
-<circle cx="2035" cy="1671.857142857143" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="698.9285714285713" x2="486" y2="707.9285714285713" stroke-width="1.35"/>
-<circle cx="493" cy="703.4285714285713" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="1702.142857142857" x2="581" y2="1697.642857142857" stroke-width="1.3"/>
-<line x1="590" y1="1702.142857142857" x2="581" y2="1706.642857142857" stroke-width="1.3"/>
-<circle cx="577" cy="1702.142857142857" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="701.4999999999999" x2="486" y2="710.4999999999999" stroke-width="1.35"/>
-<circle cx="493" cy="705.9999999999999" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="1720.142857142857" x2="581" y2="1715.642857142857" stroke-width="1.3"/>
-<line x1="590" y1="1720.142857142857" x2="581" y2="1724.642857142857" stroke-width="1.3"/>
-<circle cx="577" cy="1720.142857142857" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="411.85" x2="1098" y2="420.85" stroke-width="1.35"/>
-<circle cx="1091" cy="416.35" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="1104" y1="1500" x2="1095" y2="1495.5" stroke-width="1.3"/>
-<line x1="1104" y1="1500" x2="1095" y2="1504.5" stroke-width="1.3"/>
-<circle cx="1091" cy="1500" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="1410.8999999999999" x2="1098" y2="1419.8999999999999" stroke-width="1.35"/>
-<line x1="1094" y1="1410.8999999999999" x2="1094" y2="1419.8999999999999" stroke-width="1.35"/>
-<line x1="994" y1="2475.714285714286" x2="1003" y2="2471.214285714286" stroke-width="1.3"/>
-<line x1="994" y1="2475.714285714286" x2="1003" y2="2480.214285714286" stroke-width="1.3"/>
-<circle cx="1007" cy="2475.714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="2028" y1="790.5285714285715" x2="2028" y2="799.5285714285715" stroke-width="1.35"/>
-<line x1="2032" y1="790.5285714285715" x2="2032" y2="799.5285714285715" stroke-width="1.35"/>
-<line x1="2022" y1="2070.5714285714284" x2="2031" y2="2066.0714285714284" stroke-width="1.3"/>
-<line x1="2022" y1="2070.5714285714284" x2="2031" y2="2075.0714285714284" stroke-width="1.3"/>
-<circle cx="2035" cy="2070.5714285714284" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="705.5857142857143" x2="70" y2="714.5857142857143" stroke-width="1.35"/>
-<circle cx="63" cy="710.0857142857143" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="76" y1="2063.7142857142853" x2="67" y2="2059.2142857142853" stroke-width="1.3"/>
-<line x1="76" y1="2063.7142857142853" x2="67" y2="2068.2142857142853" stroke-width="1.3"/>
-<circle cx="63" cy="2063.7142857142853" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="708.3857142857142" x2="70" y2="717.3857142857142" stroke-width="1.35"/>
-<circle cx="63" cy="712.8857142857142" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="76" y1="2081.7142857142853" x2="67" y2="2077.2142857142853" stroke-width="1.3"/>
-<line x1="76" y1="2081.7142857142853" x2="67" y2="2086.2142857142853" stroke-width="1.3"/>
-<circle cx="63" cy="2081.7142857142853" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="804.4714285714285" x2="1000" y2="813.4714285714285" stroke-width="1.35"/>
-<line x1="1004" y1="804.4714285714285" x2="1004" y2="813.4714285714285" stroke-width="1.35"/>
-<line x1="994" y1="2098.4285714285716" x2="1003" y2="2093.9285714285716" stroke-width="1.3"/>
-<line x1="994" y1="2098.4285714285716" x2="1003" y2="2102.9285714285716" stroke-width="1.3"/>
-<circle cx="1007" cy="2098.4285714285716" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="73.89999999999999" x2="1098" y2="82.89999999999999" stroke-width="1.35"/>
-<circle cx="1091" cy="78.39999999999999" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="1104" y1="1518" x2="1095" y2="1513.5" stroke-width="1.3"/>
-<line x1="1104" y1="1518" x2="1095" y2="1522.5" stroke-width="1.3"/>
-<circle cx="1091" cy="1518" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="704.0714285714286" x2="486" y2="713.0714285714286" stroke-width="1.35"/>
-<circle cx="493" cy="708.5714285714286" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="2080.4285714285716" x2="581" y2="2075.9285714285716" stroke-width="1.3"/>
-<line x1="590" y1="2080.4285714285716" x2="581" y2="2084.9285714285716" stroke-width="1.3"/>
-<circle cx="577" cy="2080.4285714285716" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="706.6428571428571" x2="486" y2="715.6428571428571" stroke-width="1.35"/>
-<circle cx="493" cy="711.1428571428571" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="2098.4285714285716" x2="581" y2="2093.9285714285716" stroke-width="1.3"/>
-<line x1="590" y1="2098.4285714285716" x2="581" y2="2102.9285714285716" stroke-width="1.3"/>
-<circle cx="577" cy="2098.4285714285716" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="1413.7" x2="1098" y2="1422.7" stroke-width="1.35"/>
-<line x1="1094" y1="1413.7" x2="1094" y2="1422.7" stroke-width="1.35"/>
-<line x1="1104" y1="2872" x2="1095" y2="2867.5" stroke-width="1.3"/>
-<line x1="1104" y1="2872" x2="1095" y2="2876.5" stroke-width="1.3"/>
-<circle cx="1091" cy="2872" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1000" y1="807.2714285714285" x2="1000" y2="816.2714285714285" stroke-width="1.35"/>
-<line x1="1004" y1="807.2714285714285" x2="1004" y2="816.2714285714285" stroke-width="1.35"/>
-<line x1="994" y1="2493.714285714286" x2="1003" y2="2489.214285714286" stroke-width="1.3"/>
-<line x1="994" y1="2493.714285714286" x2="1003" y2="2498.214285714286" stroke-width="1.3"/>
-<circle cx="1007" cy="2493.714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="70" y1="711.1857142857142" x2="70" y2="720.1857142857142" stroke-width="1.35"/>
-<circle cx="63" cy="715.6857142857142" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="2022" y1="2460.285714285714" x2="2031" y2="2455.785714285714" stroke-width="1.3"/>
-<line x1="2022" y1="2460.285714285714" x2="2031" y2="2464.785714285714" stroke-width="1.3"/>
-<circle cx="2035" cy="2460.285714285714" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="709.2142857142857" x2="486" y2="718.2142857142857" stroke-width="1.35"/>
-<circle cx="493" cy="713.7142857142857" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="2484.714285714286" x2="581" y2="2480.214285714286" stroke-width="1.3"/>
-<line x1="590" y1="2484.714285714286" x2="581" y2="2489.214285714286" stroke-width="1.3"/>
-<circle cx="577" cy="2484.714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="711.7857142857142" x2="486" y2="720.7857142857142" stroke-width="1.35"/>
-<circle cx="493" cy="716.2857142857142" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="2502.714285714286" x2="581" y2="2498.214285714286" stroke-width="1.3"/>
-<line x1="590" y1="2502.714285714286" x2="581" y2="2507.214285714286" stroke-width="1.3"/>
-<circle cx="577" cy="2502.714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="486" y1="2720.5" x2="486" y2="2729.5" stroke-width="1.35"/>
-<circle cx="493" cy="2725" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="590" y1="920.5714285714286" x2="581" y2="916.0714285714286" stroke-width="1.3"/>
-<line x1="590" y1="920.5714285714286" x2="581" y2="925.0714285714286" stroke-width="1.3"/>
-<circle cx="577" cy="920.5714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1514" y1="413.25" x2="1514" y2="422.25" stroke-width="1.35"/>
-<circle cx="1521" cy="417.75" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="1618" y1="2460.285714285714" x2="1609" y2="2455.785714285714" stroke-width="1.3"/>
-<line x1="1618" y1="2460.285714285714" x2="1609" y2="2464.785714285714" stroke-width="1.3"/>
-<circle cx="1605" cy="2460.285714285714" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="2028" y1="793.3285714285714" x2="2028" y2="802.3285714285714" stroke-width="1.35"/>
-<line x1="2032" y1="793.3285714285714" x2="2032" y2="802.3285714285714" stroke-width="1.35"/>
-<line x1="2022" y1="2855" x2="2031" y2="2850.5" stroke-width="1.3"/>
-<line x1="2022" y1="2855" x2="2031" y2="2859.5" stroke-width="1.3"/>
-<circle cx="2035" cy="2855" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1098" y1="414.65000000000003" x2="1098" y2="423.65000000000003" stroke-width="1.35"/>
-<circle cx="1091" cy="419.15000000000003" r="3" fill="#ffffff" stroke-width="1.35"/>
-<line x1="994" y1="2511.714285714286" x2="1003" y2="2507.214285714286" stroke-width="1.3"/>
-<line x1="994" y1="2511.714285714286" x2="1003" y2="2516.214285714286" stroke-width="1.3"/>
-<circle cx="1007" cy="2511.714285714286" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g>
-<g stroke="#475569">
-<line x1="1612" y1="791.9285714285714" x2="1612" y2="800.9285714285714" stroke-width="1.35"/>
-<line x1="1608" y1="791.9285714285714" x2="1608" y2="800.9285714285714" stroke-width="1.35"/>
-<line x1="1508" y1="2872" x2="1517" y2="2867.5" stroke-width="1.3"/>
-<line x1="1508" y1="2872" x2="1517" y2="2876.5" stroke-width="1.3"/>
-<circle cx="1521" cy="2872" r="2.8" fill="#ffffff" stroke-width="1.3"/>
-</g></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="3394" viewBox="0 0 2400 3394">
+  <rect x="0" y="0" width="2400" height="3394" fill="#ffffff"/>
+  <g id="header"><text x="1200" y="46" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#0F172A">LƯỢC ĐỒ ERD (CROW'S FOOT) — HỆ THỐNG QUẢN LÝ NHÀ HÀNG (33 THỰC THỂ • 68 LIÊN KẾT)</text></g>
+  <g id="edges"><path d="M 80 424 L 66 424 L 66 112 L 80 112" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 432 L 62 432 L 62 243 L 80 243" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 440 L 58 440 L 58 418 L 80 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 794 L 54 794 L 54 423 L 80 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 80 802 L 50 802 L 50 238 L 80 238" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 770 L 46 770 L 46 413 L 80 413" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 970 L 42 970 L 42 418 L 80 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 80 978 L 38 978 L 38 769 L 80 769" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 986 L 34 986 L 34 408 L 80 408" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 1636 L 30 1636 L 30 1467 L 80 1467" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 80 1604 L 66 1604 L 66 418 L 80 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 650 136 L 632 136 L 632 127 L 650 127" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 650 144 L 556.0 144 L 556.0 408 L 510 408" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 650 300 L 624 300 L 624 117 L 650 117" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1080 308 L 1138.0 308 L 1138.0 122 L 1220 122" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 650 276 L 574.0 276 L 574.0 423 L 510 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 650 284 L 580.0 284 L 580.0 408 L 510 408" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 650 528 L 586.0 528 L 586.0 413 L 510 413" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 650 706 L 604 706 L 604 506 L 650 506" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 650 714 L 600 714 L 600 275 L 650 275" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 650 978 L 636 978 L 636 792 L 650 792" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 650 1112 L 632 1112 L 632 265 L 650 265" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 650 1120 L 628 1120 L 628 802 L 650 802" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 650 1254 L 624 1254 L 624 275 L 650 275" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1080 1262 L 1417.0 1262 L 1417.0 578 L 1790 578" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 650 1230 L 568.0 1230 L 568.0 413 L 510 413" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 262 L 859.0 262 L 859.0 1598 L 510 1598" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 270 L 865.0 270 L 865.0 1817 L 510 1817" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 278 L 871.0 278 L 871.0 408 L 510 408" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 286 L 877.0 286 L 877.0 413 L 510 413" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 254 L 883.0 254 L 883.0 418 L 510 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 262 L 889.0 262 L 889.0 423 L 510 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 616 L 1198 616 L 1198 238 L 1220 238" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 624 L 1120.0 624 L 1120.0 265 L 1080 265" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 632 L 1190 632 L 1190 122 L 1220 122" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 600 L 847.0 600 L 847.0 423 L 510 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 608 L 853.0 608 L 853.0 408 L 510 408" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 616 L 859.0 616 L 859.0 413 L 510 413" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 816 L 1174 816 L 1174 594 L 1220 594" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 824 L 1156.0 824 L 1156.0 977 L 1080 977" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 1022 L 1206 1022 L 1206 238 L 1220 238" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 1030 L 1202 1030 L 1202 885 L 1220 885" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 1038 L 889.0 1038 L 889.0 418 L 510 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 1046 L 895.0 1046 L 895.0 423 L 510 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 1246 L 1190 1246 L 1190 238 L 1220 238" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 1214 L 1186 1214 L 1186 589 L 1220 589" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 1222 L 847.0 1222 L 847.0 418 L 510 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 1230 L 853.0 1230 L 853.0 423 L 510 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 1386 L 1174 1386 L 1174 238 L 1220 238" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1220 1394 L 1170 1394 L 1170 589 L 1220 589" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 1362 L 871.0 1362 L 871.0 418 L 510 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1220 1370 L 877.0 1370 L 877.0 423 L 510 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 610 L 1768 610 L 1768 112 L 1790 112" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 618 L 1764 618 L 1764 243 L 1790 243" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 818 L 1760 818 L 1760 418 L 1790 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1790 786 L 1120.0 786 L 1120.0 423 L 510 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 794 L 1126.0 794 L 1126.0 408 L 510 408" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 994 L 1748 994 L 1748 775 L 1790 775" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1790 1002 L 1744 1002 L 1744 588 L 1790 588" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1790 1180 L 1714.0 1180 L 1714.0 127 L 1650 127" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 1148 L 1150.0 1148 L 1150.0 408 L 510 408" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 1156 L 1156.0 1156 L 1156.0 413 L 510 413" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 1790 1356 L 1768 1356 L 1768 1142 L 1790 1142" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 1790 1364 L 1764 1364 L 1764 593 L 1790 593" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72"/>
+<path d="M 80 1208 L 50 1208 L 50 238 L 80 238" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 1176 L 46 1176 L 46 413 L 80 413" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 1184 L 42 1184 L 42 418 L 80 418" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/>
+<path d="M 80 1192 L 38 1192 L 38 423 L 80 423" fill="none" stroke="#475569" stroke-width="1.1" stroke-opacity="0.72" stroke-dasharray="4,2.5"/></g>
+  <g id="boxes"><rect x="82" y="94" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="92" width="430" height="104" rx="4" fill="#ffffff" stroke="#3B82F6" stroke-width="1.3"/>
+<path d="M 80 96 Q 80 92 84 92 L 506 92 Q 510 92 510 96 L 510 122 L 80 122 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="295.0" y="112" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">user_role</text>
+<circle cx="94" cy="135" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,153.5 97.5,157 94,160.5 90.5,157" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="94,175.5 97.5,179 94,182.5 90.5,179" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">description</text>
+<rect x="82" y="220" width="430" height="148" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="218" width="430" height="148" rx="4" fill="#ffffff" stroke="#3B82F6" stroke-width="1.3"/>
+<path d="M 80 222 Q 80 218 84 218 L 506 218 Q 510 218 510 222 L 510 248 L 80 248 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="295.0" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">shift</text>
+<circle cx="94" cy="261" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="265" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,279.5 97.5,283 94,286.5 90.5,283" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="94,301.5 97.5,305 94,308.5 90.5,305" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">start_time</text>
+<polygon points="94,323.5 97.5,327 94,330.5 90.5,327" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">end_time</text>
+<polygon points="94,345.5 97.5,349 94,352.5 90.5,349" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">ends_next_day</text>
+<rect x="82" y="390" width="430" height="324" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="388" width="430" height="324" rx="4" fill="#ffffff" stroke="#3B82F6" stroke-width="1.3"/>
+<path d="M 80 392 Q 80 388 84 388 L 506 388 Q 510 388 510 392 L 510 418 L 80 418 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="295.0" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">user</text>
+<circle cx="94" cy="431" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="435" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="435" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,449.5 97.5,453 94,456.5 90.5,453" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="457" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">employee_number</text>
+<text x="500" y="457" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="94,471.5 97.5,475 94,478.5 90.5,475" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="479" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">login</text>
+<text x="500" y="479" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="94,493.5 97.5,497 94,500.5 90.5,497" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="501" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">password</text>
+<polygon points="94,515.5 97.5,519 94,522.5 90.5,519" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="523" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">first_name</text>
+<polygon points="94,537.5 97.5,541 94,544.5 90.5,541" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">last_name</text>
+<polygon points="94,559.5 97.5,563 94,566.5 90.5,563" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="567" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">gender</text>
+<polygon points="94,581.5 97.5,585 94,588.5 90.5,585" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">date_of_birth</text>
+<polygon points="94,603.5 97.5,607 94,610.5 90.5,607" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">phone</text>
+<polygon points="94,625.5 97.5,629 94,632.5 90.5,629" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">email</text>
+<polygon points="94,647.5 97.5,651 94,654.5 90.5,651" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="655" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">address</text>
+<polygon points="94,669.5 97.5,673 94,676.5 90.5,673" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="677" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">hire_date</text>
+<polygon points="94,691.5 97.5,695 94,698.5 90.5,695" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="699" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">employment_status</text>
+<rect x="82" y="736" width="430" height="170" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="734" width="430" height="170" rx="4" fill="#ffffff" stroke="#3B82F6" stroke-width="1.3"/>
+<path d="M 80 738 Q 80 734 84 734 L 506 734 Q 510 734 510 738 L 510 764 L 80 764 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="295.0" y="754" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">scheduled_shift</text>
+<circle cx="94" cy="777" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="781" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="781" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,795.5 97.5,799 94,802.5 90.5,799" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="803" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">work_date</text>
+<polygon points="94,817.5 97.5,821 94,824.5 90.5,821" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="825" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">start_at</text>
+<polygon points="94,839.5 97.5,843 94,846.5 90.5,843" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="847" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">end_at</text>
+<polygon points="94,861.5 97.5,865 94,868.5 90.5,865" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="869" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">status</text>
+<polygon points="94,883.5 97.5,887 94,890.5 90.5,887" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="891" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">notes</text>
+<rect x="82" y="928" width="430" height="192" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="926" width="430" height="192" rx="4" fill="#ffffff" stroke="#3B82F6" stroke-width="1.3"/>
+<path d="M 80 930 Q 80 926 84 926 L 506 926 Q 510 926 510 930 L 510 956 L 80 956 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="295.0" y="946" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">time_entry</text>
+<circle cx="94" cy="969" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="973" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="973" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,987.5 97.5,991 94,994.5 90.5,991" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="995" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">clock_in</text>
+<polygon points="94,1009.5 97.5,1013 94,1016.5 90.5,1013" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1017" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">clock_out</text>
+<polygon points="94,1031.5 97.5,1035 94,1038.5 90.5,1035" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1039" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">late_minutes</text>
+<polygon points="94,1053.5 97.5,1057 94,1060.5 90.5,1057" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1061" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">early_leave_minutes</text>
+<polygon points="94,1075.5 97.5,1079 94,1082.5 90.5,1079" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1083" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">status</text>
+<polygon points="94,1097.5 97.5,1101 94,1104.5 90.5,1101" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1105" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">notes</text>
+<rect x="82" y="1142" width="430" height="280" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="1140" width="430" height="280" rx="4" fill="#ffffff" stroke="#3B82F6" stroke-width="1.3"/>
+<path d="M 80 1144 Q 80 1140 84 1140 L 506 1140 Q 510 1140 510 1144 L 510 1170 L 80 1170 Z" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1.3"/>
+<text x="295.0" y="1160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">day_closing</text>
+<circle cx="94" cy="1183" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="1187" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="1187" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,1201.5 97.5,1205 94,1208.5 90.5,1205" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1209" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">date_from</text>
+<polygon points="94,1223.5 97.5,1227 94,1230.5 90.5,1227" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1231" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">date_to</text>
+<polygon points="94,1245.5 97.5,1249 94,1252.5 90.5,1249" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1253" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">opening_balance</text>
+<polygon points="94,1267.5 97.5,1271 94,1274.5 90.5,1271" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1275" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">total_cash</text>
+<polygon points="94,1289.5 97.5,1293 94,1296.5 90.5,1293" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1297" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">total_other_payments</text>
+<polygon points="94,1311.5 97.5,1315 94,1318.5 90.5,1315" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1319" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">expenses</text>
+<polygon points="94,1333.5 97.5,1337 94,1340.5 90.5,1337" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1341" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">closing_balance</text>
+<polygon points="94,1355.5 97.5,1359 94,1362.5 90.5,1359" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1363" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">status</text>
+<polygon points="94,1377.5 97.5,1381 94,1384.5 90.5,1381" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1385" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">notes</text>
+<polygon points="94,1399.5 97.5,1403 94,1406.5 90.5,1403" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1407" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">closed_at</text>
+<rect x="82" y="1444" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="1442" width="430" height="104" rx="4" fill="#ffffff" stroke="#16A34A" stroke-width="1.3"/>
+<path d="M 80 1446 Q 80 1442 84 1442 L 506 1442 Q 510 1442 510 1446 L 510 1472 L 80 1472 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/>
+<text x="295.0" y="1462" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">floor</text>
+<circle cx="94" cy="1485" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="1489" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="1489" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,1503.5 97.5,1507 94,1510.5 90.5,1507" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1511" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="94,1525.5 97.5,1529 94,1532.5 90.5,1529" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1533" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="82" y="1570" width="430" height="192" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="1568" width="430" height="192" rx="4" fill="#ffffff" stroke="#16A34A" stroke-width="1.3"/>
+<path d="M 80 1572 Q 80 1568 84 1568 L 506 1568 Q 510 1568 510 1572 L 510 1598 L 80 1598 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/>
+<text x="295.0" y="1588" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">floor_table</text>
+<circle cx="94" cy="1611" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="1615" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="1615" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,1629.5 97.5,1633 94,1636.5 90.5,1633" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1637" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="94,1651.5 97.5,1655 94,1658.5 90.5,1655" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1659" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">number</text>
+<polygon points="94,1673.5 97.5,1677 94,1680.5 90.5,1677" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1681" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">capacity</text>
+<polygon points="94,1695.5 97.5,1699 94,1702.5 90.5,1699" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1703" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">status</text>
+<polygon points="94,1717.5 97.5,1721 94,1724.5 90.5,1721" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1725" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">qr_token</text>
+<text x="500" y="1725" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="94,1739.5 97.5,1743 94,1746.5 90.5,1743" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1747" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="82" y="1784" width="430" height="126" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="80" y="1782" width="430" height="126" rx="4" fill="#ffffff" stroke="#16A34A" stroke-width="1.3"/>
+<path d="M 80 1786 Q 80 1782 84 1782 L 506 1782 Q 510 1782 510 1786 L 510 1812 L 80 1812 Z" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.3"/>
+<text x="295.0" y="1802" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">order_type</text>
+<circle cx="94" cy="1825" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="106" y="1829" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="500" y="1829" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="94,1843.5 97.5,1847 94,1850.5 90.5,1847" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1851" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="94,1865.5 97.5,1869 94,1872.5 90.5,1869" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1873" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">allow_service_charges</text>
+<polygon points="94,1887.5 97.5,1891 94,1894.5 90.5,1891" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="106" y="1895" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="652" y="94" width="430" height="126" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="92" width="430" height="126" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 96 Q 650 92 654 92 L 1076 92 Q 1080 92 1080 96 L 1080 122 L 650 122 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="112" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">category</text>
+<circle cx="664" cy="135" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,153.5 667.5,157 664,160.5 660.5,157" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="664,175.5 667.5,179 664,182.5 660.5,179" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<polygon points="664,197.5 667.5,201 664,204.5 660.5,201" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">show_in_menu</text>
+<rect x="652" y="242" width="430" height="214" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="240" width="430" height="214" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 244 Q 650 240 654 240 L 1076 240 Q 1080 240 1080 244 L 1080 270 L 650 270 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">menu_item</text>
+<circle cx="664" cy="283" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="287" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,301.5 667.5,305 664,308.5 660.5,305" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">number</text>
+<text x="1070" y="309" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="664,323.5 667.5,327 664,330.5 660.5,327" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="664,345.5 667.5,349 664,352.5 660.5,349" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">price</text>
+<polygon points="664,367.5 667.5,371 664,374.5 660.5,371" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">cost</text>
+<polygon points="664,389.5 667.5,393 664,396.5 660.5,393" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">image_url</text>
+<polygon points="664,411.5 667.5,415 664,418.5 660.5,415" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="419" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">is_available</text>
+<polygon points="664,433.5 667.5,437 664,440.5 660.5,437" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="441" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="652" y="478" width="430" height="148" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="476" width="430" height="148" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 480 Q 650 476 654 476 L 1076 476 Q 1080 476 1080 480 L 1080 506 L 650 506 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="496" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">menu</text>
+<circle cx="664" cy="519" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="523" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="523" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,537.5 667.5,541 664,544.5 660.5,541" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="664,559.5 667.5,563 664,566.5 660.5,563" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="567" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">start_from</text>
+<polygon points="664,581.5 667.5,585 664,588.5 660.5,585" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="589" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">end_time</text>
+<polygon points="664,603.5 667.5,607 664,610.5 660.5,607" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">active</text>
+<rect x="652" y="648" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="646" width="430" height="104" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 650 Q 650 646 654 646 L 1076 646 Q 1080 646 1080 650 L 1080 676 L 650 676 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="666" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">menu_menu_item</text>
+<circle cx="664" cy="689" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="693" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="693" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,707.5 667.5,711 664,714.5 660.5,711" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="715" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">price</text>
+<polygon points="664,729.5 667.5,733 664,736.5 660.5,733" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="737" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">active</text>
+<rect x="652" y="774" width="430" height="148" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="772" width="430" height="148" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 776 Q 650 772 654 772 L 1076 772 Q 1080 772 1080 776 L 1080 802 L 650 802 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="792" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">modifier_group</text>
+<circle cx="664" cy="815" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="819" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="819" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,833.5 667.5,837 664,840.5 660.5,837" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="841" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="664,855.5 667.5,859 664,862.5 660.5,859" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="863" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">min_select</text>
+<polygon points="664,877.5 667.5,881 664,884.5 660.5,881" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="885" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">max_select</text>
+<polygon points="664,899.5 667.5,903 664,906.5 660.5,903" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="907" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="652" y="944" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="942" width="430" height="104" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 946 Q 650 942 654 942 L 1076 942 Q 1080 942 1080 946 L 1080 972 L 650 972 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="962" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">modifier</text>
+<circle cx="664" cy="985" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="989" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="989" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,1003.5 667.5,1007 664,1010.5 660.5,1007" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="1011" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="664,1025.5 667.5,1029 664,1032.5 660.5,1029" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="1033" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">price</text>
+<rect x="652" y="1070" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="1068" width="430" height="104" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 1072 Q 650 1068 654 1068 L 1076 1068 Q 1080 1068 1080 1072 L 1080 1098 L 650 1098 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="1088" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">menu_item_modifier_group</text>
+<circle cx="664" cy="1111" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="1115" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="1115" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,1129.5 667.5,1133 664,1136.5 660.5,1133" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="1137" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">is_required</text>
+<polygon points="664,1151.5 667.5,1155 664,1158.5 660.5,1155" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="1159" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="652" y="1196" width="430" height="82" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="650" y="1194" width="430" height="82" rx="4" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+<path d="M 650 1198 Q 650 1194 654 1194 L 1076 1194 Q 1080 1194 1080 1198 L 1080 1224 L 650 1224 Z" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.3"/>
+<text x="865.0" y="1214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">menu_item_recipe</text>
+<circle cx="664" cy="1237" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="676" y="1241" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1070" y="1241" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="664,1255.5 667.5,1259 664,1262.5 660.5,1259" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="676" y="1263" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">quantity</text>
+<rect x="1222" y="94" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="92" width="430" height="104" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 96 Q 1220 92 1224 92 L 1646 92 Q 1650 92 1650 96 L 1650 122 L 1220 122 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="112" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">kitchen</text>
+<circle cx="1234" cy="135" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,153.5 1237.5,157 1234,160.5 1230.5,157" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="1234,175.5 1237.5,179 1234,182.5 1230.5,179" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="1222" y="220" width="430" height="324" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="218" width="430" height="324" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 222 Q 1220 218 1224 218 L 1646 218 Q 1650 218 1650 222 L 1650 248 L 1220 248 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">order</text>
+<circle cx="1234" cy="261" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="265" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,279.5 1237.5,283 1234,286.5 1230.5,283" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">order_number</text>
+<text x="1640" y="287" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="1234,301.5 1237.5,305 1234,308.5 1230.5,305" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">customer_name</text>
+<polygon points="1234,323.5 1237.5,327 1234,330.5 1230.5,327" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">customer_phone</text>
+<polygon points="1234,345.5 1237.5,349 1234,352.5 1230.5,349" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">customer_email</text>
+<polygon points="1234,367.5 1237.5,371 1234,374.5 1230.5,371" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">customer_address</text>
+<polygon points="1234,389.5 1237.5,393 1234,396.5 1230.5,393" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">customer_type</text>
+<polygon points="1234,411.5 1237.5,415 1234,418.5 1230.5,415" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="419" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">covers</text>
+<polygon points="1234,433.5 1237.5,437 1234,440.5 1230.5,437" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="441" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">status</text>
+<polygon points="1234,455.5 1237.5,459 1234,462.5 1230.5,459" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="463" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">service_charge</text>
+<polygon points="1234,477.5 1237.5,481 1234,484.5 1230.5,481" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="485" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">notes</text>
+<polygon points="1234,499.5 1237.5,503 1234,506.5 1230.5,503" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">created_at</text>
+<polygon points="1234,521.5 1237.5,525 1234,528.5 1230.5,525" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="529" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">completed_at</text>
+<rect x="1222" y="566" width="430" height="170" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="564" width="430" height="170" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 568 Q 1220 564 1224 564 L 1646 564 Q 1650 564 1650 568 L 1650 594 L 1220 594 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="584" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">order_item</text>
+<circle cx="1234" cy="607" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="611" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,625.5 1237.5,629 1234,632.5 1230.5,629" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">quantity</text>
+<polygon points="1234,647.5 1237.5,651 1234,654.5 1230.5,651" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="655" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">price</text>
+<polygon points="1234,669.5 1237.5,673 1234,676.5 1230.5,673" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="677" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">kitchen_status</text>
+<polygon points="1234,691.5 1237.5,695 1234,698.5 1230.5,695" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="699" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">comments</text>
+<polygon points="1234,713.5 1237.5,717 1234,720.5 1230.5,717" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="721" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">completed_at</text>
+<rect x="1222" y="758" width="430" height="82" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="756" width="430" height="82" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 760 Q 1220 756 1224 756 L 1646 756 Q 1650 756 1650 760 L 1650 786 L 1220 786 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="776" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">order_item_modifier</text>
+<circle cx="1234" cy="799" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="803" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="803" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,817.5 1237.5,821 1234,824.5 1230.5,821" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="825" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">price</text>
+<rect x="1222" y="862" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="860" width="430" height="104" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 864 Q 1220 860 1224 860 L 1646 860 Q 1650 860 1650 864 L 1650 890 L 1220 890 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="880" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">payment_type</text>
+<circle cx="1234" cy="903" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="907" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="907" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,921.5 1237.5,925 1234,928.5 1230.5,925" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="929" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="1234,943.5 1237.5,947 1234,950.5 1230.5,947" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="951" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">type</text>
+<rect x="1222" y="988" width="430" height="170" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="986" width="430" height="170" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 990 Q 1220 986 1224 986 L 1646 986 Q 1650 986 1650 990 L 1650 1016 L 1220 1016 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="1006" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">order_payment</text>
+<circle cx="1234" cy="1029" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="1033" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="1033" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,1047.5 1237.5,1051 1234,1054.5 1230.5,1051" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1055" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">payer_name</text>
+<polygon points="1234,1069.5 1237.5,1073 1234,1076.5 1230.5,1073" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1077" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">payer_phone</text>
+<polygon points="1234,1091.5 1237.5,1095 1234,1098.5 1230.5,1095" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1099" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">amount</text>
+<polygon points="1234,1113.5 1237.5,1117 1234,1120.5 1230.5,1117" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1121" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">paid_at</text>
+<polygon points="1234,1135.5 1237.5,1139 1234,1142.5 1230.5,1139" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1143" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">comments</text>
+<rect x="1222" y="1180" width="430" height="126" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="1178" width="430" height="126" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 1182 Q 1220 1178 1224 1178 L 1646 1178 Q 1650 1178 1650 1182 L 1650 1208 L 1220 1208 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="1198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">order_void</text>
+<circle cx="1234" cy="1221" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="1225" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="1225" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,1239.5 1237.5,1243 1234,1246.5 1230.5,1243" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1247" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">quantity</text>
+<polygon points="1234,1261.5 1237.5,1265 1234,1268.5 1230.5,1265" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1269" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">reason</text>
+<polygon points="1234,1283.5 1237.5,1287 1234,1290.5 1230.5,1287" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1291" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">created_at</text>
+<rect x="1222" y="1328" width="430" height="126" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1220" y="1326" width="430" height="126" rx="4" fill="#ffffff" stroke="#DC2626" stroke-width="1.3"/>
+<path d="M 1220 1330 Q 1220 1326 1224 1326 L 1646 1326 Q 1650 1326 1650 1330 L 1650 1356 L 1220 1356 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.3"/>
+<text x="1435.0" y="1346" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">order_refund</text>
+<circle cx="1234" cy="1369" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1246" y="1373" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="1640" y="1373" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1234,1387.5 1237.5,1391 1234,1394.5 1230.5,1391" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1395" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">amount</text>
+<polygon points="1234,1409.5 1237.5,1413 1234,1416.5 1230.5,1413" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1417" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">reason</text>
+<polygon points="1234,1431.5 1237.5,1435 1234,1438.5 1230.5,1435" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1246" y="1439" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">created_at</text>
+<rect x="1792" y="94" width="430" height="104" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="92" width="430" height="104" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 96 Q 1790 92 1794 92 L 2216 92 Q 2220 92 2220 96 L 2220 122 L 1790 122 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="112" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_category</text>
+<circle cx="1804" cy="135" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,153.5 1807.5,157 1804,160.5 1800.5,157" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="1804,175.5 1807.5,179 1804,182.5 1800.5,179" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">priority</text>
+<rect x="1792" y="220" width="430" height="148" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="218" width="430" height="148" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 222 Q 1790 218 1794 218 L 2216 218 Q 2220 218 2220 222 L 2220 248 L 1790 248 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="238" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_uom</text>
+<circle cx="1804" cy="261" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="265" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,279.5 1807.5,283 1804,286.5 1800.5,283" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">code</text>
+<text x="2210" y="287" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="1804,301.5 1807.5,305 1804,308.5 1800.5,305" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="1804,323.5 1807.5,327 1804,330.5 1800.5,327" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="331" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">base_factor</text>
+<polygon points="1804,345.5 1807.5,349 1804,352.5 1800.5,349" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="353" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">is_active</text>
+<rect x="1792" y="390" width="430" height="148" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="388" width="430" height="148" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 392 Q 1790 388 1794 388 L 2216 388 Q 2220 388 2220 392 L 2220 418 L 1790 418 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="408" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_supplier</text>
+<circle cx="1804" cy="431" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="435" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="435" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,449.5 1807.5,453 1804,456.5 1800.5,453" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="457" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="1804,471.5 1807.5,475 1804,478.5 1800.5,475" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="479" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">phone</text>
+<polygon points="1804,493.5 1807.5,497 1804,500.5 1800.5,497" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="501" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">email</text>
+<polygon points="1804,515.5 1807.5,519 1804,522.5 1800.5,519" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="523" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">address</text>
+<rect x="1792" y="560" width="430" height="170" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="558" width="430" height="170" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 562 Q 1790 558 1794 558 L 2216 558 Q 2220 558 2220 562 L 2220 588 L 1790 588 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="578" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_item</text>
+<circle cx="1804" cy="601" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="605" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="605" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,619.5 1807.5,623 1804,626.5 1800.5,623" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="627" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">code</text>
+<text x="2210" y="627" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="1804,641.5 1807.5,645 1804,648.5 1800.5,645" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="649" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">name</text>
+<polygon points="1804,663.5 1807.5,667 1804,670.5 1800.5,667" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="671" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">stock_quantity</text>
+<polygon points="1804,685.5 1807.5,689 1804,692.5 1800.5,689" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="693" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">min_stock</text>
+<polygon points="1804,707.5 1807.5,711 1804,714.5 1800.5,711" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="715" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">average_price</text>
+<rect x="1792" y="752" width="430" height="170" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="750" width="430" height="170" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 754 Q 1790 750 1794 750 L 2216 750 Q 2220 750 2220 754 L 2220 780 L 1790 780 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="770" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_purchase</text>
+<circle cx="1804" cy="793" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="797" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="797" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,811.5 1807.5,815 1804,818.5 1800.5,815" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="819" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">invoice_number</text>
+<text x="2210" y="819" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="1804,833.5 1807.5,837 1804,840.5 1800.5,837" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="841" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">status</text>
+<polygon points="1804,855.5 1807.5,859 1804,862.5 1800.5,859" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="863" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">total_amount</text>
+<polygon points="1804,877.5 1807.5,881 1804,884.5 1800.5,881" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="885" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">comments</text>
+<polygon points="1804,899.5 1807.5,903 1804,906.5 1800.5,903" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="907" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">created_at</text>
+<rect x="1792" y="944" width="430" height="148" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="942" width="430" height="148" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 946 Q 1790 942 1794 942 L 2216 942 Q 2220 942 2220 946 L 2220 972 L 1790 972 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="962" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_purchase_item</text>
+<circle cx="1804" cy="985" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="989" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="989" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,1003.5 1807.5,1007 1804,1010.5 1800.5,1007" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1011" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">quantity</text>
+<polygon points="1804,1025.5 1807.5,1029 1804,1032.5 1800.5,1029" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1033" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">unit_price</text>
+<polygon points="1804,1047.5 1807.5,1051 1804,1054.5 1800.5,1051" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1055" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">total_cost</text>
+<polygon points="1804,1069.5 1807.5,1073 1804,1076.5 1800.5,1073" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1077" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">expiry_date</text>
+<rect x="1792" y="1114" width="430" height="170" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="1112" width="430" height="170" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 1116 Q 1790 1112 1794 1112 L 2216 1112 Q 2220 1112 2220 1116 L 2220 1142 L 1790 1142 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="1132" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_issue</text>
+<circle cx="1804" cy="1155" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="1159" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="1159" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,1173.5 1807.5,1177 1804,1180.5 1800.5,1177" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1181" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">issue_number</text>
+<text x="2210" y="1181" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#047857">UK</text>
+<polygon points="1804,1195.5 1807.5,1199 1804,1202.5 1800.5,1199" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1203" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">issue_type</text>
+<polygon points="1804,1217.5 1807.5,1221 1804,1224.5 1800.5,1221" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1225" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">status</text>
+<polygon points="1804,1239.5 1807.5,1243 1804,1246.5 1800.5,1243" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1247" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">comments</text>
+<polygon points="1804,1261.5 1807.5,1265 1804,1268.5 1800.5,1265" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1269" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">created_at</text>
+<rect x="1792" y="1306" width="430" height="126" rx="4" fill="#000000" fill-opacity="0.05"/>
+<rect x="1790" y="1304" width="430" height="126" rx="4" fill="#ffffff" stroke="#EA580C" stroke-width="1.3"/>
+<path d="M 1790 1308 Q 1790 1304 1794 1304 L 2216 1304 Q 2220 1304 2220 1308 L 2220 1334 L 1790 1334 Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.3"/>
+<text x="2005.0" y="1324" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">inventory_issue_item</text>
+<circle cx="1804" cy="1347" r="3.2" fill="#F59E0B" stroke="#B45309" stroke-width="0.9"/>
+<text x="1816" y="1351" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-decoration="underline" fill="#111827">id</text>
+<text x="2210" y="1351" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">PK</text>
+<polygon points="1804,1365.5 1807.5,1369 1804,1372.5 1800.5,1369" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1373" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">quantity</text>
+<polygon points="1804,1387.5 1807.5,1391 1804,1394.5 1800.5,1391" fill="#3B82F6" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1395" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">unit_cost</text>
+<polygon points="1804,1409.5 1807.5,1413 1804,1416.5 1800.5,1413" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="1816" y="1417" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#111827">comments</text></g>
 </svg>
