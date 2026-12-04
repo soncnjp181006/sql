@@ -11,6 +11,7 @@ CREATE TABLE `user_role` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `name` varchar(255) COLLATE utf8mb4_bin NOT NULL,
   `description` text COLLATE utf8mb4_bin NULL,
+  `permissions` json NULL,
   `deleted_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
@@ -83,14 +84,15 @@ CREATE TABLE `time_entry` (
   `clock_out` datetime(3) NULL,
   `late_minutes` int NOT NULL DEFAULT 0,
   `early_leave_minutes` int NOT NULL DEFAULT 0,
+  `work_minutes` int NOT NULL DEFAULT 0,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'open',
   `approved_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `notes` text COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
+  UNIQUE KEY `time_entry_scheduled_shift_unique` (`scheduled_shift`),
   KEY `time_entry_user_clock_in_idx` (`user`, `clock_in`),
-  KEY `time_entry_scheduled_shift_idx` (`scheduled_shift`),
   KEY `time_entry_approved_by_idx` (`approved_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
@@ -147,6 +149,7 @@ CREATE TABLE `category` (
   `name` varchar(255) COLLATE utf8mb4_bin NOT NULL,
   `parent` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
+  `updated_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `priority` int NOT NULL DEFAULT 0,
   `show_in_menu` tinyint(1) NOT NULL DEFAULT 1,
   `deleted_at` datetime(3) NULL,
@@ -154,7 +157,8 @@ CREATE TABLE `category` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   KEY `category_parent_idx` (`parent`),
-  KEY `category_created_by_idx` (`created_by`)
+  KEY `category_created_by_idx` (`created_by`),
+  KEY `category_updated_by_idx` (`updated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `kitchen` (
@@ -195,6 +199,7 @@ CREATE TABLE `menu` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `name` varchar(255) COLLATE utf8mb4_bin NOT NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
+  `updated_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `start_from` time NULL,
   `end_time` time NULL,
   `active` tinyint(1) NOT NULL DEFAULT 1,
@@ -202,7 +207,8 @@ CREATE TABLE `menu` (
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
-  KEY `menu_created_by_idx` (`created_by`)
+  KEY `menu_created_by_idx` (`created_by`),
+  KEY `menu_updated_by_idx` (`updated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `menu_menu_item` (
@@ -211,11 +217,15 @@ CREATE TABLE `menu_menu_item` (
   `menu_item` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `price` double NOT NULL DEFAULT 0,
   `active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
+  `updated_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   UNIQUE KEY `menu_menu_item_unique` (`menu`(250), `menu_item`(250)),
-  KEY `menu_menu_item_menu_item_idx` (`menu_item`)
+  KEY `menu_menu_item_menu_item_idx` (`menu_item`),
+  KEY `menu_menu_item_created_by_idx` (`created_by`),
+  KEY `menu_menu_item_updated_by_idx` (`updated_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `modifier_group` (
@@ -224,10 +234,12 @@ CREATE TABLE `modifier_group` (
   `min_select` int NOT NULL DEFAULT 0,
   `max_select` int NOT NULL DEFAULT 1,
   `priority` int NOT NULL DEFAULT 0,
+  `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `modifier_group_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `modifier` (
@@ -235,11 +247,13 @@ CREATE TABLE `modifier` (
   `modifier_group` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `name` varchar(255) COLLATE utf8mb4_bin NOT NULL,
   `price` double NOT NULL DEFAULT 0,
+  `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `deleted_at` datetime(3) NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
-  KEY `modifier_group_idx` (`modifier_group`)
+  KEY `modifier_group_idx` (`modifier_group`),
+  KEY `modifier_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `menu_item_modifier_group` (
@@ -248,11 +262,13 @@ CREATE TABLE `menu_item_modifier_group` (
   `modifier_group` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `is_required` tinyint(1) NOT NULL DEFAULT 0,
   `priority` int NOT NULL DEFAULT 0,
+  `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   UNIQUE KEY `menu_item_modifier_group_unique` (`menu_item`(250), `modifier_group`(250)),
-  KEY `menu_item_modifier_group_group_idx` (`modifier_group`)
+  KEY `menu_item_modifier_group_group_idx` (`modifier_group`),
+  KEY `menu_item_modifier_group_created_by_idx` (`created_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `menu_item_recipe` (
@@ -278,14 +294,13 @@ CREATE TABLE `order` (
   `order_number` varchar(64) COLLATE utf8mb4_bin NULL,
   `table` varchar(512) COLLATE utf8mb4_bin NULL,
   `order_type` varchar(512) COLLATE utf8mb4_bin NULL,
+  `scheduled_shift` varchar(512) COLLATE utf8mb4_bin NULL,
   `user` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `cashier` varchar(512) COLLATE utf8mb4_bin NULL,
-  `customer_user` varchar(512) COLLATE utf8mb4_bin NULL,
+  `order_source` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'pos',
   `customer_name` varchar(255) COLLATE utf8mb4_bin NULL,
-  `customer_phone` varchar(32) COLLATE utf8mb4_bin NULL,
-  `customer_email` varchar(255) COLLATE utf8mb4_bin NULL,
-  `customer_address` text COLLATE utf8mb4_bin NULL,
+  `customer_arrived_at` datetime(3) NULL,
   `customer_type` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'walk_in',
   `covers` int NOT NULL DEFAULT 1,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'open',
@@ -301,17 +316,18 @@ CREATE TABLE `order` (
   KEY `order_status_created_idx` (`status`, `created_at`),
   KEY `order_table_idx` (`table`),
   KEY `order_type_idx` (`order_type`),
+  KEY `order_scheduled_shift_idx` (`scheduled_shift`),
   KEY `order_user_idx` (`user`),
   KEY `order_created_by_idx` (`created_by`),
   KEY `order_cashier_idx` (`cashier`),
-  KEY `order_customer_user_idx` (`customer_user`),
-  KEY `order_customer_phone_idx` (`customer_phone`)
+  KEY `order_customer_arrived_idx` (`customer_arrived_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `order_item` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `order` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `item` varchar(512) COLLATE utf8mb4_bin NOT NULL,
+  `menu` varchar(512) COLLATE utf8mb4_bin NULL,
   `kitchen` varchar(512) COLLATE utf8mb4_bin NULL,
   `quantity` double NOT NULL DEFAULT 1,
   `price` double NOT NULL DEFAULT 0,
@@ -327,6 +343,7 @@ CREATE TABLE `order_item` (
   PRIMARY KEY (`id`),
   KEY `order_item_order_idx` (`order`),
   KEY `order_item_item_idx` (`item`),
+  KEY `order_item_menu_idx` (`menu`),
   KEY `order_item_kitchen_idx` (`kitchen`, `kitchen_status`),
   KEY `order_item_created_by_idx` (`created_by`),
   KEY `order_item_prepared_by_idx` (`prepared_by`),
@@ -359,11 +376,12 @@ CREATE TABLE `order_payment` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `order` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `payment_type` varchar(512) COLLATE utf8mb4_bin NOT NULL,
+  `day_closing` varchar(512) COLLATE utf8mb4_bin NULL,
+  `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `received_by` varchar(512) COLLATE utf8mb4_bin NULL,
-  `paid_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `payer_name` varchar(255) COLLATE utf8mb4_bin NULL,
-  `payer_phone` varchar(32) COLLATE utf8mb4_bin NULL,
   `amount` double NOT NULL DEFAULT 0,
+  `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'paid',
   `paid_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   `comments` text COLLATE utf8mb4_bin NULL,
   `row_created_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -371,8 +389,10 @@ CREATE TABLE `order_payment` (
   PRIMARY KEY (`id`),
   KEY `order_payment_order_idx` (`order`),
   KEY `order_payment_payment_type_idx` (`payment_type`),
+  KEY `order_payment_day_closing_idx` (`day_closing`),
+  KEY `order_payment_created_by_idx` (`created_by`),
   KEY `order_payment_received_by_idx` (`received_by`),
-  KEY `order_payment_paid_by_idx` (`paid_by`)
+  KEY `order_payment_status_paid_at_idx` (`status`, `paid_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 CREATE TABLE `order_void` (
@@ -397,6 +417,9 @@ CREATE TABLE `order_refund` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `order` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `order_item` varchar(512) COLLATE utf8mb4_bin NULL,
+  `order_payment` varchar(512) COLLATE utf8mb4_bin NULL,
+  `payment_type` varchar(512) COLLATE utf8mb4_bin NULL,
+  `day_closing` varchar(512) COLLATE utf8mb4_bin NULL,
   `amount` double NOT NULL DEFAULT 0,
   `reason` text COLLATE utf8mb4_bin NOT NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -407,6 +430,9 @@ CREATE TABLE `order_refund` (
   PRIMARY KEY (`id`),
   KEY `order_refund_order_idx` (`order`),
   KEY `order_refund_order_item_idx` (`order_item`),
+  KEY `order_refund_order_payment_idx` (`order_payment`),
+  KEY `order_refund_payment_type_idx` (`payment_type`),
+  KEY `order_refund_day_closing_idx` (`day_closing`),
   KEY `order_refund_created_by_idx` (`created_by`),
   KEY `order_refund_approved_by_idx` (`approved_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
@@ -503,6 +529,7 @@ CREATE TABLE `inventory_issue` (
   `issue_number` varchar(64) COLLATE utf8mb4_bin NULL,
   `issue_type` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'kitchen',
   `kitchen` varchar(512) COLLATE utf8mb4_bin NULL,
+  `order` varchar(512) COLLATE utf8mb4_bin NULL,
   `created_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `approved_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'draft',
@@ -513,6 +540,7 @@ CREATE TABLE `inventory_issue` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `inventory_issue_number_unique` (`issue_number`),
   KEY `inventory_issue_kitchen_idx` (`kitchen`),
+  KEY `inventory_issue_order_idx` (`order`),
   KEY `inventory_issue_created_by_idx` (`created_by`),
   KEY `inventory_issue_approved_by_idx` (`approved_by`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
@@ -538,6 +566,7 @@ CREATE TABLE `inventory_issue_item` (
 CREATE TABLE `day_closing` (
   `id` varchar(512) COLLATE utf8mb4_bin NOT NULL,
   `shift` varchar(512) COLLATE utf8mb4_bin NULL,
+  `scheduled_shift` varchar(512) COLLATE utf8mb4_bin NULL,
   `opened_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `closed_by` varchar(512) COLLATE utf8mb4_bin NULL,
   `approved_by` varchar(512) COLLATE utf8mb4_bin NULL,
@@ -548,6 +577,8 @@ CREATE TABLE `day_closing` (
   `total_other_payments` double NOT NULL DEFAULT 0,
   `expenses` double NOT NULL DEFAULT 0,
   `closing_balance` double NOT NULL DEFAULT 0,
+  `actual_cash` double NOT NULL DEFAULT 0,
+  `cash_variance` double NOT NULL DEFAULT 0,
   `status` varchar(32) COLLATE utf8mb4_bin NOT NULL DEFAULT 'open',
   `notes` text COLLATE utf8mb4_bin NULL,
   `closed_at` datetime(3) NULL,
@@ -555,6 +586,7 @@ CREATE TABLE `day_closing` (
   `row_updated_at` timestamp(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   PRIMARY KEY (`id`),
   KEY `day_closing_shift_idx` (`shift`),
+  KEY `day_closing_scheduled_shift_idx` (`scheduled_shift`),
   KEY `day_closing_opened_by_idx` (`opened_by`),
   KEY `day_closing_closed_by_idx` (`closed_by`),
   KEY `day_closing_approved_by_idx` (`approved_by`),

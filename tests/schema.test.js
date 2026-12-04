@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
 const EXPECTED_TABLES = 33;
-const EXPECTED_FOREIGN_KEYS = 68;
-const EXPECTED_PROCEDURES = 6;
+const EXPECTED_FOREIGN_KEYS = 82;
+const EXPECTED_PROCEDURES = 13;
 
 const CORE_TABLES = [
   'user_role', 'user', 'shift', 'scheduled_shift', 'time_entry',
@@ -47,7 +47,7 @@ test('nạp đủ 33 bảng của hệ thống quản lý nhà hàng', async () 
   assert.equal(found.length, CORE_TABLES.length);
 });
 
-test('đủ 68 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
+test('đủ 82 khóa ngoại và mọi khóa ngoại đều hợp lệ', async () => {
   const [rows] = await pool.query(
     `SELECT COUNT(*) AS total FROM information_schema.table_constraints
      WHERE table_schema = ? AND constraint_type = 'FOREIGN KEY'`,
@@ -91,7 +91,7 @@ test('tất cả bảng dùng InnoDB, utf8mb4_bin và đều có khóa chính', 
   assert.deepEqual(noPk, []);
 });
 
-test('đủ 6 Stored Procedures xác thực và quản lý tài khoản', async () => {
+test('đủ 13 Stored Procedures xác thực, phân quyền và nghiệp vụ', async () => {
   const [procs] = await pool.query(
     `SELECT routine_name AS name FROM information_schema.routines
      WHERE routine_schema = ? AND routine_type = 'PROCEDURE'`,

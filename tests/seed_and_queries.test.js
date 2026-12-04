@@ -57,11 +57,11 @@ test('Q1 & Q2: danh sách món ăn, người tạo món, lợi nhuận gộp và
   assert.equal(q1.length, 7);
   const pho = q1.find((r) => r.ma_mon === 'M02');
   assert.equal(Number(pho.loi_nhuan_du_kien), 43000);
-  assert.equal(pho.nguoi_tao_mon, 'Phạm Quốc Bảo');
+  assert.equal(pho.nguoi_tao_mon, 'Quản trị Hệ thống');
   assert.equal(pho.nguoi_cap_nhat_mon, 'Nguyễn Minh Quân');
 
   const [q2] = await pool.query(queries[1]);
-  assert.equal(q2.length, 9);
+  assert.equal(q2.length, 11);
   const phoLunch = q2.find((r) => r.thuc_don === 'Thực đơn Trưa ưu đãi' && r.ten_mon === 'Phở bò đặc biệt');
   assert.equal(Number(phoLunch.gia_goc), 75000);
   assert.equal(Number(phoLunch.gia_thuc_don), 70000);
@@ -128,11 +128,13 @@ test('Q9, Q10, Q11 & Q12: cảnh báo tồn kho, định lượng món, nhập k
   assert.ok(q13.length >= 4);
   const ord1 = q13.find((r) => r.ma_don === 'ORD-20261203-01' && r.mon_goi === 'Phở bò đặc biệt');
   assert.equal(ord1.khach_hang, 'Nguyễn Văn An');
+  assert.equal(ord1.thoi_gian_khach_den, '2026-12-03 08:05:00.000');
   assert.equal(ord1.nguoi_tao_don, 'Lê Hoàng Nam');
   assert.equal(ord1.nguoi_order_mon, 'Lê Hoàng Nam');
   assert.equal(ord1.dau_bep_che_bien, 'Phạm Quốc Bảo');
   assert.equal(ord1.nguoi_phuc_vu_mon, 'Lê Hoàng Nam');
   assert.equal(ord1.nguoi_thanh_toan, 'Nguyễn Văn An');
+  assert.equal(ord1.nguoi_tao_thanh_toan, 'Lê Hoàng Nam');
   assert.equal(ord1.thu_ngan_nhan_tien, 'Trần Thu Hà');
 
   const [q14] = await pool.query(queries[13]);

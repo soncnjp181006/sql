@@ -1,4 +1,4 @@
--- Bộ câu truy vấn kiểm thử & báo cáo điển hình cho bài tập lớn Quản lý nhà hàng
+-- Bộ câu truy vấn kiểm thử & báo cáo điển hình cho Hệ thống quản lý nhà hàng
 
 -- Q1: Danh sách món ăn theo danh mục, trạm bếp, người tạo/cập nhật món và lợi nhuận gộp dự kiến (giá bán - giá vốn)
 SELECT
@@ -43,11 +43,11 @@ JOIN `floor` f ON f.id = ft.`floor`
 WHERE ft.deleted_at IS NULL
 ORDER BY f.priority, ft.priority;
 
--- Q4: Chi tiết hóa đơn (gồm thông tin khách hàng, tiền món hợp lệ + tiền topping/tùy chọn + phí phục vụ)
+-- Q4: Chi tiết hóa đơn (gồm tên & thời gian khách, tiền món hợp lệ + tiền topping/tùy chọn + phí phục vụ)
 SELECT
   o.order_number,
-  COALESCE(o.customer_name, CONCAT(cu.last_name, ' ', cu.first_name)) AS khach_hang,
-  COALESCE(o.customer_phone, cu.phone) AS sdt_khach,
+  o.customer_name AS khach_hang,
+  o.customer_arrived_at AS thoi_gian_khach,
   COALESCE(ft.name, ot.name) AS vi_tri_hoac_loai,
   o.status,
   COALESCE(SUM(CASE WHEN oi.kitchen_status <> 'cancelled' THEN oi.quantity * oi.price ELSE 0 END), 0) AS tien_mon,
@@ -56,7 +56,6 @@ SELECT
   COALESCE(SUM(CASE WHEN oi.kitchen_status <> 'cancelled' THEN oi.quantity * oi.price ELSE 0 END), 0)
     + COALESCE(mod_sum.tien_topping, 0) + o.service_charge AS tong_thanh_toan
 FROM `order` o
-LEFT JOIN `user` cu ON cu.id = o.customer_user
 LEFT JOIN floor_table ft ON ft.id = o.`table`
 LEFT JOIN order_type ot ON ot.id = o.order_type
 LEFT JOIN order_item oi ON oi.`order` = o.id
@@ -67,7 +66,7 @@ LEFT JOIN (
   WHERE oi2.kitchen_status <> 'cancelled'
   GROUP BY oi2.`order`
 ) mod_sum ON mod_sum.`order` = o.id
-GROUP BY o.id, o.order_number, khach_hang, sdt_khach, vi_tri_hoac_loai, o.status, mod_sum.tien_topping, o.service_charge
+GROUP BY o.id, o.order_number, khach_hang, thoi_gian_khach, vi_tri_hoac_loai, o.status, mod_sum.tien_topping, o.service_charge
 ORDER BY o.created_at;
 
 -- Q5: Danh sách món đang chờ / đang nấu tại từng trạm bếp (màn hình KDS bếp)
@@ -87,13 +86,14 @@ LEFT JOIN floor_table ft ON ft.id = o.`table`
 WHERE oi.kitchen_status IN ('pending', 'preparing', 'ready')
 ORDER BY o.created_at, k.priority;
 
--- Q6: Doanh thu theo từng hình thức thanh toán
+-- Q6: Doanh thu theo từng hình thức thanh toán (chỉ tính giao dịch đã thu tiền)
 SELECT
   pt.name AS hinh_thuc_thanh_toan,
   COUNT(op.id) AS so_giao_dich,
   SUM(op.amount) AS tong_tien
 FROM order_payment op
 JOIN payment_type pt ON pt.id = op.payment_type
+WHERE op.status = 'paid'
 GROUP BY pt.id, pt.name
 ORDER BY tong_tien DESC;
 
@@ -121,7 +121,9 @@ SELECT
   dc.total_other_payments AS thanh_toan_khac,
   dc.expenses AS chi_phi_hoan_tien,
   (dc.opening_balance + dc.total_cash + dc.total_other_payments - dc.expenses) AS quy_tinh_toan,
-  dc.closing_balance AS quy_chot_ca
+  dc.closing_balance AS quy_chot_ca,
+  dc.actual_cash AS tien_mat_thuc_kiem,
+  dc.cash_variance AS chenh_lech_ket
 FROM day_closing dc
 LEFT JOIN shift s ON s.id = dc.shift
 LEFT JOIN `user` uo ON uo.id = dc.opened_by
@@ -156,7 +158,7 @@ JOIN inventory_item ii ON ii.id = mir.item
 LEFT JOIN inventory_uom u ON u.id = ii.uom
 ORDER BY mi.name, ii.name;
 
--- Q11: Tổng hợp nhập kho theo nhà cung cấp và xuất kho theo loại phiếu
+-- Q11: Tổng hợp nhập kho theo nhà cung cấp
 SELECT
   s.name AS nha_cung_cap,
   COUNT(DISTINCT ip.id) AS so_phieu_nhap,
@@ -176,6 +178,7 @@ SELECT
   te.clock_in,
   te.clock_out,
   te.late_minutes AS phut_di_muon,
+  te.work_minutes AS phut_lam_viec,
   te.status AS trang_thai_cham_cong
 FROM time_entry te
 JOIN `user` u ON u.id = te.user
@@ -184,15 +187,16 @@ LEFT JOIN scheduled_shift ss ON ss.id = te.scheduled_shift
 LEFT JOIN shift s ON s.id = ss.shift
 ORDER BY te.clock_in;
 
--- Q13: Truy vết đầy đủ các tác nhân trên đơn hàng & thanh toán (khách hàng, ai tạo đơn, ai order món, ai chế biến, ai phục vụ, ai thu tiền / thanh toán)
+-- Q13: Truy vết đầy đủ các tác nhân trên đơn hàng & thanh toán (tên & thời gian khách, ai tạo đơn, ai order món, ai chế biến, ai phục vụ, ai tạo thanh toán, ai thu tiền, ai trả tiền)
 SELECT
   o.order_number AS ma_don,
   COALESCE(ft.name, ot.name) AS ban_hoac_loai,
-  COALESCE(o.customer_name, CONCAT(cu.last_name, ' ', cu.first_name)) AS khach_hang,
-  COALESCE(o.customer_phone, cu.phone) AS sdt_khach,
+  o.customer_name AS khach_hang,
+  o.customer_arrived_at AS thoi_gian_khach_den,
   o.customer_type AS loai_khach,
   CONCAT(ucr.last_name, ' ', ucr.first_name) AS nguoi_tao_don,
   CONCAT(uw.last_name, ' ', uw.first_name) AS phuc_vu_phu_trach,
+  m.name AS ap_dung_thuc_don,
   mi.name AS mon_goi,
   oi.quantity AS so_luong,
   CONCAT(uoi.last_name, ' ', uoi.first_name) AS nguoi_order_mon,
@@ -200,23 +204,24 @@ SELECT
   CONCAT(userv.last_name, ' ', userv.first_name) AS nguoi_phuc_vu_mon,
   pt.name AS hinh_thuc_thanh_toan,
   op.amount AS so_tien_tra,
-  COALESCE(op.payer_name, CONCAT(upay.last_name, ' ', upay.first_name)) AS nguoi_thanh_toan,
+  op.payer_name AS nguoi_thanh_toan,
+  CONCAT(upaycr.last_name, ' ', upaycr.first_name) AS nguoi_tao_thanh_toan,
   CONCAT(urec.last_name, ' ', urec.first_name) AS thu_ngan_nhan_tien,
   op.paid_at AS thoi_gian_thanh_toan
 FROM `order` o
 LEFT JOIN floor_table ft ON ft.id = o.`table`
 LEFT JOIN order_type ot ON ot.id = o.order_type
-LEFT JOIN `user` cu ON cu.id = o.customer_user
 LEFT JOIN `user` ucr ON ucr.id = o.created_by
 LEFT JOIN `user` uw ON uw.id = o.user
 LEFT JOIN order_item oi ON oi.`order` = o.id
+LEFT JOIN menu m ON m.id = oi.menu
 LEFT JOIN menu_item mi ON mi.id = oi.item
 LEFT JOIN `user` uoi ON uoi.id = oi.created_by
 LEFT JOIN `user` uprep ON uprep.id = oi.prepared_by
 LEFT JOIN `user` userv ON userv.id = oi.served_by
 LEFT JOIN order_payment op ON op.`order` = o.id
 LEFT JOIN payment_type pt ON pt.id = op.payment_type
-LEFT JOIN `user` upay ON upay.id = op.paid_by
+LEFT JOIN `user` upaycr ON upaycr.id = op.created_by
 LEFT JOIN `user` urec ON urec.id = op.received_by
 ORDER BY o.created_at, oi.id, op.paid_at;
 
@@ -229,6 +234,7 @@ SELECT
   CONCAT(uas.last_name, ' ', uas.first_name) AS nguoi_phan_ca,
   te.clock_in AS bat_dau_lam,
   te.clock_out AS tan_ca,
+  te.work_minutes AS phut_lam_viec,
   CONCAT(uap.last_name, ' ', uap.first_name) AS quan_ly_duyet_cong
 FROM scheduled_shift ss
 JOIN `user` u ON u.id = ss.user

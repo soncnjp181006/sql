@@ -10,13 +10,12 @@ before(async () => {
   dbName = await prepareDatabase('e2e_flow');
   pool = createTestPool(dbName);
 
-  // Danh mục vai trò & ca làm cơ bản để Admin cấp cho nhân viên
+  // Danh mục vai trò & ca làm cơ bản để Admin cấp cho nhân viên (khách hàng không login)
   await pool.query(
-    `INSERT INTO user_role (id, name, description) VALUES
-     ('role-cashier', 'Thu ngân', 'Lập hóa đơn và thu tiền'),
-     ('role-waiter', 'Phục vụ', 'Nhận bàn và ghi order'),
-     ('role-chef', 'Đầu bếp', 'Chế biến món tại bếp'),
-     ('role-customer', 'Khách hàng', 'Tài khoản khách hàng thành viên')`,
+    `INSERT INTO user_role (id, name, description, permissions) VALUES
+     ('role-cashier', 'Thu ngân', 'Lập hóa đơn, thu tiền và kết ca', JSON_ARRAY('order.create', 'payment.create', 'payment.receive', 'day_closing.close')),
+     ('role-waiter', 'Phục vụ', 'Nhận bàn, ghi order và tạo yêu cầu thanh toán', JSON_ARRAY('order.create', 'order.serve', 'payment.create')),
+     ('role-chef', 'Đầu bếp', 'Chế biến món tại bếp', JSON_ARRAY('kitchen.prepare', 'inventory.issue'))`,
   );
   await pool.query(
     `INSERT INTO shift (id, name, start_time, end_time) VALUES
@@ -135,20 +134,29 @@ test('Bước 3: Login kiểm tra tài khoản Admin và các tài khoản nhân
   assert.equal(changedLogin[0].role_id, 'role-cashier');
 });
 
-test('Bước 4.1: Quản lý nhà hàng — Phân ca và chấm công nhân viên', async () => {
+test('Bước 4.1: Quản lý nhà hàng — Phân ca và chấm công tự động (clock-in / clock-out / duyệt công)', async () => {
   await pool.query(
     `INSERT INTO scheduled_shift (id, user, shift, created_by, work_date, start_at, end_at, status) VALUES
-     ('ss-01', 'u-cashier', 'shift-morning', 'u-admin', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'completed'),
-     ('ss-02', 'u-waiter1', 'shift-morning', 'u-admin', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'completed')`,
+     ('ss-01', 'u-cashier', 'shift-morning', 'u-admin', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'scheduled'),
+     ('ss-02', 'u-waiter1', 'shift-morning', 'u-admin', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'scheduled')`,
   );
-  await pool.query(
-    `INSERT INTO time_entry (id, user, scheduled_shift, clock_in, clock_out, late_minutes, status, approved_by) VALUES
-     ('te-01', 'u-cashier', 'ss-01', '2026-12-03 06:58:00', '2026-12-03 15:05:00', 0, 'approved', 'u-admin'),
-     ('te-02', 'u-waiter1', 'ss-02', '2026-12-03 07:10:00', '2026-12-03 15:00:00', 10, 'approved', 'u-admin')`,
+
+  await pool.query("CALL sp_clock_in('te-01', 'u-cashier', 'ss-01', '2026-12-03 06:58:00', 'Đúng giờ')");
+  await pool.query("CALL sp_clock_out('u-cashier', 'te-01', '2026-12-03 15:05:00', NULL)");
+  await pool.query("CALL sp_approve_time_entry('u-admin', 'te-01', 'approved')");
+
+  await pool.query("CALL sp_clock_in('te-02', 'u-waiter1', 'ss-02', '2026-12-03 07:10:00', 'Đi muộn 10 phút')");
+  await pool.query("CALL sp_clock_out('u-waiter1', 'te-02', '2026-12-03 15:00:00', NULL)");
+  await pool.query("CALL sp_approve_time_entry('u-admin', 'te-02', 'approved')");
+
+  // Nhân viên thường không được duyệt công
+  await assert.rejects(
+    pool.query("CALL sp_approve_time_entry('u-waiter1', 'te-02', 'approved')"),
+    /Chỉ Admin hoặc Quản lý/i,
   );
 
   const [rows] = await pool.query(
-    `SELECT u.login, r.name AS role_name, s.name AS shift_name, te.late_minutes
+    `SELECT u.login, r.name AS role_name, s.name AS shift_name, te.late_minutes, te.work_minutes, ss.status AS shift_status
      FROM time_entry te
      JOIN \`user\` u ON u.id = te.user
      JOIN user_role r ON r.id = u.user_role
@@ -161,43 +169,51 @@ test('Bước 4.1: Quản lý nhà hàng — Phân ca và chấm công nhân vi�
     role_name: 'Phục vụ',
     shift_name: 'Ca sáng',
     late_minutes: 10,
+    work_minutes: 470,
+    shift_status: 'completed',
   });
 });
 
-test('Bước 4.2: Quản lý nhà hàng — Khu vực, bàn ăn, thực đơn, món ăn và tùy chọn', async () => {
+test('Bước 4.2: Quản lý nhà hàng — Khu vực, bàn ăn và Admin tạo thực đơn, món ăn, tùy chọn', async () => {
   await pool.query("INSERT INTO `floor` (id, name, priority) VALUES ('floor-1', 'Tầng 1', 1)");
   await pool.query(
-    "INSERT INTO floor_table (id, `floor`, name, number, capacity, qr_token) VALUES ('tbl-101', 'floor-1', 'Bàn 101', '101', 4, 'QR-101')",
+    "INSERT INTO floor_table (id, `floor`, assigned_waiter, name, number, capacity, qr_token) VALUES ('tbl-101', 'floor-1', 'u-waiter1', 'Bàn 101', '101', 4, 'QR-101')",
   );
   await pool.query("INSERT INTO order_type (id, name) VALUES ('ot-dinein', 'Tại bàn')");
   await pool.query("INSERT INTO kitchen (id, name, priority) VALUES ('kit-hot', 'Bếp nóng', 1)");
-  await pool.query("INSERT INTO category (id, name, created_by, priority) VALUES ('cat-main', 'Món chính', 'u-admin', 1)");
+  await pool.query("INSERT INTO category (id, name, created_by, updated_by, priority) VALUES ('cat-main', 'Món chính', 'u-admin', 'u-admin', 1)");
+
+  // Phục vụ hoặc đầu bếp không có quyền tạo thực đơn
+  await assert.rejects(
+    pool.query("CALL sp_admin_upsert_menu('u-waiter1', 'menu-fake', 'Menu lậu', '10:00:00', '14:00:00', 1)"),
+    /Chỉ Admin hoặc người có quyền quản lý thực đơn/i,
+  );
+
+  // Admin tạo thực đơn và món ăn gắn vào thực đơn
+  await pool.query("CALL sp_admin_upsert_menu('u-admin', 'menu-lunch', 'Thực đơn Trưa', '10:00:00', '14:00:00', 1)");
   await pool.query(
-    `INSERT INTO menu_item (id, number, name, category, kitchen, created_by, updated_by, price, cost) VALUES
-     ('mi-pho', 'M01', 'Phở bò đặc biệt 🍜', 'cat-main', 'kit-hot', 'u-chef1', 'u-admin', 75000, 32000),
-     ('mi-che', 'M02', 'Chè khúc bạch', 'cat-main', 'kit-hot', 'u-admin', 'u-admin', 35000, 12000)`,
+    "CALL sp_admin_save_menu_item('u-admin', 'menu-lunch', 'mi-pho', 'M01', 'Phở bò đặc biệt 🍜', 'cat-main', 'kit-hot', 70000, 32000, 'mmi-01')",
   );
   await pool.query(
-    "INSERT INTO menu (id, name, created_by, start_from, end_time, active) VALUES ('menu-lunch', 'Thực đơn Trưa', 'u-admin', '10:00:00', '14:00:00', 1)",
+    "CALL sp_admin_save_menu_item('u-admin', NULL, 'mi-che', 'M02', 'Chè khúc bạch', 'cat-main', 'kit-hot', 35000, 12000, NULL)",
+  );
+
+  await pool.query("INSERT INTO modifier_group (id, name, created_by) VALUES ('mg-topping', 'Topping thêm', 'u-admin')");
+  await pool.query(
+    "INSERT INTO modifier (id, modifier_group, name, price, created_by) VALUES ('mod-egg', 'mg-topping', 'Trứng chần', 10000, 'u-admin')",
   );
   await pool.query(
-    "INSERT INTO menu_menu_item (id, menu, menu_item, price, active) VALUES ('mmi-01', 'menu-lunch', 'mi-pho', 70000, 1)",
-  );
-  await pool.query("INSERT INTO modifier_group (id, name) VALUES ('mg-topping', 'Topping thêm')");
-  await pool.query(
-    "INSERT INTO modifier (id, modifier_group, name, price) VALUES ('mod-egg', 'mg-topping', 'Trứng chần', 10000)",
-  );
-  await pool.query(
-    "INSERT INTO menu_item_modifier_group (id, menu_item, modifier_group, is_required) VALUES ('mimg-01', 'mi-pho', 'mg-topping', 0)",
+    "INSERT INTO menu_item_modifier_group (id, menu_item, modifier_group, is_required, created_by) VALUES ('mimg-01', 'mi-pho', 'mg-topping', 0, 'u-admin')",
   );
 
   const [menuRows] = await pool.query(
-    `SELECT mi.name, mmi.price
+    `SELECT mi.name, mmi.price, m.created_by AS menu_creator
      FROM menu_menu_item mmi
+     JOIN menu m ON m.id = mmi.menu
      JOIN menu_item mi ON mi.id = mmi.menu_item
      WHERE mmi.menu = 'menu-lunch' AND mmi.active = 1`,
   );
-  assert.deepEqual(menuRows[0], { name: 'Phở bò đặc biệt 🍜', price: 70000 });
+  assert.deepEqual(menuRows[0], { name: 'Phở bò đặc biệt 🍜', price: 70000, menu_creator: 'u-admin' });
 });
 
 test('Bước 4.3: Quản lý nhà hàng — Kho nguyên liệu, định lượng món, nhập kho và xuất bếp', async () => {
@@ -238,20 +254,20 @@ test('Bước 4.3: Quản lý nhà hàng — Kho nguyên liệu, định lượn
   assert.equal(Number(purchaseCheck[0].total_amount), Number(purchaseCheck[0].sum_items));
 });
 
-test('Bước 4.4: Quản lý nhà hàng — Order, bếp chế biến, hủy món, thanh toán, hoàn tiền và kết ca', async () => {
+test('Bước 4.4: Quản lý nhà hàng — Order, bếp chế biến, hủy món, tạo thanh toán, hoàn tiền và kết ca tự động', async () => {
   await pool.query(
     `INSERT INTO payment_type (id, name, type) VALUES
      ('pt-cash', 'Tiền mặt', 'cash'),
      ('pt-transfer', 'Chuyển khoản QR', 'bank_transfer')`,
   );
   await pool.query(
-    `INSERT INTO \`order\` (id, order_number, \`table\`, order_type, user, created_by, cashier, customer_name, customer_phone, customer_type, covers, status, service_charge)
-     VALUES ('ord-01', 'ORD-001', 'tbl-101', 'ot-dinein', 'u-waiter1', 'u-waiter1', 'u-cashier', 'Nguyễn Văn Khách', '0911222333', 'walk_in', 2, 'open', 10000)`,
+    `INSERT INTO \`order\` (id, order_number, \`table\`, order_type, scheduled_shift, user, created_by, cashier, order_source, customer_name, customer_arrived_at, customer_type, covers, status, service_charge)
+     VALUES ('ord-01', 'ORD-001', 'tbl-101', 'ot-dinein', 'ss-02', 'u-waiter1', 'u-waiter1', 'u-cashier', 'pos', 'Nguyễn Văn Khách', '2026-12-03 11:10:00', 'walk_in', 2, 'open', 10000)`,
   );
   await pool.query(
-    `INSERT INTO order_item (id, \`order\`, item, kitchen, quantity, price, kitchen_status, created_by) VALUES
-     ('oi-01', 'ord-01', 'mi-pho', 'kit-hot', 2, 75000, 'pending', 'u-waiter1'),
-     ('oi-02', 'ord-01', 'mi-che', 'kit-hot', 1, 35000, 'cancelled', 'u-waiter1')`,
+    `INSERT INTO order_item (id, \`order\`, item, menu, kitchen, quantity, price, kitchen_status, created_by) VALUES
+     ('oi-01', 'ord-01', 'mi-pho', 'menu-lunch', 'kit-hot', 2, 70000, 'pending', 'u-waiter1'),
+     ('oi-02', 'ord-01', 'mi-che', NULL, 'kit-hot', 1, 35000, 'cancelled', 'u-waiter1')`,
   );
   await pool.query(
     "INSERT INTO order_item_modifier (id, order_item, modifier, price) VALUES ('oim-01', 'oi-01', 'mod-egg', 10000)",
@@ -262,34 +278,68 @@ test('Bước 4.4: Quản lý nhà hàng — Order, bếp chế biến, hủy m�
     "UPDATE order_item SET kitchen_status = 'served', prepared_by = 'u-chef1', served_by = 'u-waiter1', completed_at = NOW(3) WHERE id = 'oi-01'",
   );
 
-  // Ghi nhận hủy món & hoàn tiền
+  // Ghi nhận hủy món
   await pool.query(
     `INSERT INTO order_void (id, \`order\`, order_item, quantity, reason, voided_by, approved_by)
      VALUES ('void-01', 'ord-01', 'oi-02', 1, 'Khách hủy trước khi làm', 'u-waiter1', 'u-admin')`,
   );
 
-  // Thu ngân (u-cashier) thanh toán 2*75000 + 10000 topping + 10000 phí = 170000
-  await pool.query(
-    `INSERT INTO order_payment (id, \`order\`, payment_type, received_by, payer_name, payer_phone, amount) VALUES
-     ('pay-01', 'ord-01', 'pt-cash', 'u-cashier', 'Nguyễn Văn Khách', '0911222333', 100000),
-     ('pay-02', 'ord-01', 'pt-transfer', 'u-cashier', 'Nguyễn Văn Khách', '0911222333', 70000)`,
+  // Đầu bếp không có quyền tạo thanh toán hay thu tiền cho khách
+  await assert.rejects(
+    pool.query(
+      "CALL sp_create_order_payment('pay-bad', 'ord-01', 'pt-cash', 'u-chef1', 'u-cashier', 'Nguyễn Văn Khách', 10000, 'paid', '2026-12-03 12:00:00', NULL)",
+    ),
+    /không có quyền tạo thanh toán/i,
   );
-  await pool.query("UPDATE `order` SET status = 'completed', completed_at = NOW(3) WHERE id = 'ord-01'");
+  await assert.rejects(
+    pool.query(
+      "CALL sp_create_order_payment('pay-bad2', 'ord-01', 'pt-cash', 'u-waiter1', 'u-waiter1', 'Nguyễn Văn Khách', 10000, 'paid', '2026-12-03 12:00:00', NULL)",
+    ),
+    /quyền xác nhận thu tiền/i,
+  );
+
+  // Phục vụ (u-waiter1) tạo thanh toán, Thu ngân (u-cashier) xác nhận thu 2*70000 + 10000 topping + 10000 phí = 160000
+  await pool.query(
+    "CALL sp_create_order_payment('pay-01', 'ord-01', 'pt-cash', 'u-waiter1', 'u-cashier', 'Nguyễn Văn Khách', 90000, 'paid', '2026-12-03 12:00:00', 'Tiền mặt')",
+  );
+  await pool.query(
+    "CALL sp_create_order_payment('pay-02', 'ord-01', 'pt-transfer', 'u-waiter1', 'u-cashier', 'Nguyễn Văn Khách', 70000, 'paid', '2026-12-03 12:02:00', 'Chuyển khoản')",
+  );
+  await pool.query("UPDATE `order` SET status = 'completed', completed_at = '2026-12-03 12:02:00' WHERE id = 'ord-01'");
 
   await pool.query(
-    `INSERT INTO order_refund (id, \`order\`, order_item, amount, reason, created_by, approved_by)
-     VALUES ('ref-01', 'ord-01', 'oi-01', 10000, 'Hoàn lại tiền topping trứng', 'u-cashier', 'u-admin')`,
+    `INSERT INTO order_refund (id, \`order\`, order_item, order_payment, payment_type, amount, reason, created_by, approved_by, created_at)
+     VALUES ('ref-01', 'ord-01', 'oi-01', 'pay-01', 'pt-cash', 10000, 'Hoàn lại tiền topping trứng', 'u-cashier', 'u-admin', '2026-12-03 12:05:00')`,
   );
+
+  // Đầu bếp không được kết ca
+  await assert.rejects(
+    pool.query(
+      "CALL sp_close_day('dc-bad', 'shift-morning', 'ss-01', 'u-cashier', 'u-chef1', 'u-admin', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, NULL)",
+    ),
+    /quyền kết ca/i,
+  );
+
+  // Thu ngân kết ca, Admin duyệt, DB tự tổng hợp 90k tiền mặt, 70k chuyển khoản, 10k hoàn tiền mặt
   await pool.query(
-    `INSERT INTO day_closing (id, shift, opened_by, closed_by, approved_by, opening_balance, total_cash, total_other_payments, expenses, closing_balance, status, closed_at)
-     VALUES ('dc-01', 'shift-morning', 'u-cashier', 'u-cashier', 'u-admin', 1000000, 100000, 70000, 10000, 1160000, 'closed', NOW(3))`,
+    "CALL sp_close_day('dc-01', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-admin', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, 'Kết ca sáng')",
   );
 
   const [dcRows] = await pool.query(
-    `SELECT (opening_balance + total_cash + total_other_payments - expenses) AS expected_closing, closing_balance
+    `SELECT total_cash, total_other_payments, expenses, closing_balance, actual_cash, cash_variance
      FROM day_closing WHERE id = 'dc-01'`,
   );
-  assert.equal(Number(dcRows[0].expected_closing), Number(dcRows[0].closing_balance));
+  assert.deepEqual(dcRows[0], {
+    total_cash: 90000,
+    total_other_payments: 70000,
+    expenses: 10000,
+    closing_balance: 1150000,
+    actual_cash: 1080000,
+    cash_variance: 0,
+  });
+
+  const [linkedPays] = await pool.query("SELECT COUNT(*) AS cnt FROM order_payment WHERE day_closing = 'dc-01'");
+  assert.equal(linkedPays[0].cnt, 2);
 });
 
 test('Bước 4.5: Kiểm tra ràng buộc khóa ngoại và Transaction Rollback', async () => {
