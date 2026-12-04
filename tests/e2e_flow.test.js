@@ -15,7 +15,8 @@ before(async () => {
     `INSERT INTO user_role (id, name, description) VALUES
      ('role-cashier', 'Thu ngân', 'Lập hóa đơn và thu tiền'),
      ('role-waiter', 'Phục vụ', 'Nhận bàn và ghi order'),
-     ('role-chef', 'Đầu bếp', 'Chế biến món tại bếp')`,
+     ('role-chef', 'Đầu bếp', 'Chế biến món tại bếp'),
+     ('role-customer', 'Khách hàng', 'Tài khoản khách hàng thành viên')`,
   );
   await pool.query(
     `INSERT INTO shift (id, name, start_time, end_time) VALUES
@@ -136,9 +137,9 @@ test('Bước 3: Login kiểm tra tài khoản Admin và các tài khoản nhân
 
 test('Bước 4.1: Quản lý nhà hàng — Phân ca và chấm công nhân viên', async () => {
   await pool.query(
-    `INSERT INTO scheduled_shift (id, user, shift, work_date, start_at, end_at, status) VALUES
-     ('ss-01', 'u-cashier', 'shift-morning', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'completed'),
-     ('ss-02', 'u-waiter1', 'shift-morning', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'completed')`,
+    `INSERT INTO scheduled_shift (id, user, shift, created_by, work_date, start_at, end_at, status) VALUES
+     ('ss-01', 'u-cashier', 'shift-morning', 'u-admin', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'completed'),
+     ('ss-02', 'u-waiter1', 'shift-morning', 'u-admin', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'completed')`,
   );
   await pool.query(
     `INSERT INTO time_entry (id, user, scheduled_shift, clock_in, clock_out, late_minutes, status, approved_by) VALUES
@@ -170,14 +171,14 @@ test('Bước 4.2: Quản lý nhà hàng — Khu vực, bàn ăn, thực đơn, 
   );
   await pool.query("INSERT INTO order_type (id, name) VALUES ('ot-dinein', 'Tại bàn')");
   await pool.query("INSERT INTO kitchen (id, name, priority) VALUES ('kit-hot', 'Bếp nóng', 1)");
-  await pool.query("INSERT INTO category (id, name, priority) VALUES ('cat-main', 'Món chính', 1)");
+  await pool.query("INSERT INTO category (id, name, created_by, priority) VALUES ('cat-main', 'Món chính', 'u-admin', 1)");
   await pool.query(
-    `INSERT INTO menu_item (id, number, name, category, kitchen, price, cost) VALUES
-     ('mi-pho', 'M01', 'Phở bò đặc biệt 🍜', 'cat-main', 'kit-hot', 75000, 32000),
-     ('mi-che', 'M02', 'Chè khúc bạch', 'cat-main', 'kit-hot', 35000, 12000)`,
+    `INSERT INTO menu_item (id, number, name, category, kitchen, created_by, updated_by, price, cost) VALUES
+     ('mi-pho', 'M01', 'Phở bò đặc biệt 🍜', 'cat-main', 'kit-hot', 'u-chef1', 'u-admin', 75000, 32000),
+     ('mi-che', 'M02', 'Chè khúc bạch', 'cat-main', 'kit-hot', 'u-admin', 'u-admin', 35000, 12000)`,
   );
   await pool.query(
-    "INSERT INTO menu (id, name, start_from, end_time, active) VALUES ('menu-lunch', 'Thực đơn Trưa', '10:00:00', '14:00:00', 1)",
+    "INSERT INTO menu (id, name, created_by, start_from, end_time, active) VALUES ('menu-lunch', 'Thực đơn Trưa', 'u-admin', '10:00:00', '14:00:00', 1)",
   );
   await pool.query(
     "INSERT INTO menu_menu_item (id, menu, menu_item, price, active) VALUES ('mmi-01', 'menu-lunch', 'mi-pho', 70000, 1)",
@@ -244,8 +245,8 @@ test('Bước 4.4: Quản lý nhà hàng — Order, bếp chế biến, hủy m�
      ('pt-transfer', 'Chuyển khoản QR', 'bank_transfer')`,
   );
   await pool.query(
-    `INSERT INTO \`order\` (id, order_number, \`table\`, order_type, user, cashier, covers, status, service_charge)
-     VALUES ('ord-01', 'ORD-001', 'tbl-101', 'ot-dinein', 'u-waiter1', 'u-cashier', 2, 'open', 10000)`,
+    `INSERT INTO \`order\` (id, order_number, \`table\`, order_type, user, created_by, cashier, customer_name, customer_phone, customer_type, covers, status, service_charge)
+     VALUES ('ord-01', 'ORD-001', 'tbl-101', 'ot-dinein', 'u-waiter1', 'u-waiter1', 'u-cashier', 'Nguyễn Văn Khách', '0911222333', 'walk_in', 2, 'open', 10000)`,
   );
   await pool.query(
     `INSERT INTO order_item (id, \`order\`, item, kitchen, quantity, price, kitchen_status, created_by) VALUES
@@ -256,9 +257,9 @@ test('Bước 4.4: Quản lý nhà hàng — Order, bếp chế biến, hủy m�
     "INSERT INTO order_item_modifier (id, order_item, modifier, price) VALUES ('oim-01', 'oi-01', 'mod-egg', 10000)",
   );
 
-  // Đầu bếp (u-chef1) chế biến xong
+  // Đầu bếp (u-chef1) chế biến xong, phục vụ (u-waiter1) bưng lên bàn
   await pool.query(
-    "UPDATE order_item SET kitchen_status = 'served', prepared_by = 'u-chef1', completed_at = NOW(3) WHERE id = 'oi-01'",
+    "UPDATE order_item SET kitchen_status = 'served', prepared_by = 'u-chef1', served_by = 'u-waiter1', completed_at = NOW(3) WHERE id = 'oi-01'",
   );
 
   // Ghi nhận hủy món & hoàn tiền
@@ -269,9 +270,9 @@ test('Bước 4.4: Quản lý nhà hàng — Order, bếp chế biến, hủy m�
 
   // Thu ngân (u-cashier) thanh toán 2*75000 + 10000 topping + 10000 phí = 170000
   await pool.query(
-    `INSERT INTO order_payment (id, \`order\`, payment_type, amount) VALUES
-     ('pay-01', 'ord-01', 'pt-cash', 100000),
-     ('pay-02', 'ord-01', 'pt-transfer', 70000)`,
+    `INSERT INTO order_payment (id, \`order\`, payment_type, received_by, payer_name, payer_phone, amount) VALUES
+     ('pay-01', 'ord-01', 'pt-cash', 'u-cashier', 'Nguyễn Văn Khách', '0911222333', 100000),
+     ('pay-02', 'ord-01', 'pt-transfer', 'u-cashier', 'Nguyễn Văn Khách', '0911222333', 70000)`,
   );
   await pool.query("UPDATE `order` SET status = 'completed', completed_at = NOW(3) WHERE id = 'ord-01'");
 
@@ -280,8 +281,8 @@ test('Bước 4.4: Quản lý nhà hàng — Order, bếp chế biến, hủy m�
      VALUES ('ref-01', 'ord-01', 'oi-01', 10000, 'Hoàn lại tiền topping trứng', 'u-cashier', 'u-admin')`,
   );
   await pool.query(
-    `INSERT INTO day_closing (id, opened_by, closed_by, opening_balance, total_cash, total_other_payments, expenses, closing_balance, status, closed_at)
-     VALUES ('dc-01', 'u-cashier', 'u-admin', 1000000, 100000, 70000, 10000, 1160000, 'closed', NOW(3))`,
+    `INSERT INTO day_closing (id, shift, opened_by, closed_by, approved_by, opening_balance, total_cash, total_other_payments, expenses, closing_balance, status, closed_at)
+     VALUES ('dc-01', 'shift-morning', 'u-cashier', 'u-cashier', 'u-admin', 1000000, 100000, 70000, 10000, 1160000, 'closed', NOW(3))`,
   );
 
   const [dcRows] = await pool.query(

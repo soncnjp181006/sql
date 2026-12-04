@@ -44,19 +44,21 @@ test('toàn bộ 33 bảng đều có dữ liệu mẫu hợp lệ', async () =>
   }
 });
 
-test('file 004_queries.sql có đủ 12 truy vấn và đều chạy không lỗi', async () => {
-  assert.equal(queries.length, 12);
+test('file 004_queries.sql có đủ 14 truy vấn và đều chạy không lỗi', async () => {
+  assert.equal(queries.length, 14);
   for (let i = 0; i < queries.length; i += 1) {
     const [rows] = await pool.query(queries[i]);
     assert.ok(Array.isArray(rows) && rows.length > 0, `Query Q${i + 1} không trả về dòng nào`);
   }
 });
 
-test('Q1 & Q2: danh sách món ăn, lợi nhuận gộp và giá theo thực đơn', async () => {
+test('Q1 & Q2: danh sách món ăn, người tạo món, lợi nhuận gộp và giá theo thực đơn', async () => {
   const [q1] = await pool.query(queries[0]);
   assert.equal(q1.length, 7);
   const pho = q1.find((r) => r.ma_mon === 'M02');
   assert.equal(Number(pho.loi_nhuan_du_kien), 43000);
+  assert.equal(pho.nguoi_tao_mon, 'Phạm Quốc Bảo');
+  assert.equal(pho.nguoi_cap_nhat_mon, 'Nguyễn Minh Quân');
 
   const [q2] = await pool.query(queries[1]);
   assert.equal(q2.length, 9);
@@ -121,6 +123,23 @@ test('Q9, Q10, Q11 & Q12: cảnh báo tồn kho, định lượng món, nhập k
   assert.equal(q12.length, 3);
   const late = q12.find((r) => r.ma_nv === 'NV003');
   assert.equal(Number(late.phut_di_muon), 10);
+
+  const [q13] = await pool.query(queries[12]);
+  assert.ok(q13.length >= 4);
+  const ord1 = q13.find((r) => r.ma_don === 'ORD-20261203-01' && r.mon_goi === 'Phở bò đặc biệt');
+  assert.equal(ord1.khach_hang, 'Nguyễn Văn An');
+  assert.equal(ord1.nguoi_tao_don, 'Lê Hoàng Nam');
+  assert.equal(ord1.nguoi_order_mon, 'Lê Hoàng Nam');
+  assert.equal(ord1.dau_bep_che_bien, 'Phạm Quốc Bảo');
+  assert.equal(ord1.nguoi_phuc_vu_mon, 'Lê Hoàng Nam');
+  assert.equal(ord1.nguoi_thanh_toan, 'Nguyễn Văn An');
+  assert.equal(ord1.thu_ngan_nhan_tien, 'Trần Thu Hà');
+
+  const [q14] = await pool.query(queries[13]);
+  assert.equal(q14.length, 4);
+  const ss1 = q14.find((r) => r.nhan_vien === 'Trần Thu Hà');
+  assert.equal(ss1.nguoi_phan_ca, 'Nguyễn Minh Quân');
+  assert.ok(ss1.bat_dau_lam !== null);
 });
 
 test('khớp tổng tiền từng phiếu nhập và từng đơn thanh toán với chi tiết', async () => {

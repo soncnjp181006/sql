@@ -133,11 +133,11 @@ BEGIN
   INSERT INTO `user` (
     `id`, `employee_number`, `login`, `password`,
     `first_name`, `last_name`, `phone`, `email`,
-    `user_role`, `user_shift`, `hire_date`, `employment_status`
+    `user_role`, `user_shift`, `created_by`, `hire_date`, `employment_status`
   ) VALUES (
     p_id, p_employee_number, p_login, SHA2(p_password, 256),
     p_first_name, p_last_name, p_phone, p_email,
-    p_role_id, p_shift_id, CURRENT_DATE(), 'active'
+    p_role_id, p_shift_id, p_admin_id, CURRENT_DATE(), 'active'
   );
 END$$
 
