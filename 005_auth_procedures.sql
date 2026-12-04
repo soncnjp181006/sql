@@ -2280,7 +2280,7 @@ BEGIN
     ON te.`user` = u.id
     AND te.clock_in BETWEEN p_date_from AND p_date_to
   LEFT JOIN `scheduled_shift` ss ON ss.id = te.scheduled_shift
-  LEFT JOIN `shift` s ON s.id = ss.shift AND s.deleted_at IS NULL
+  LEFT JOIN `shift` s ON s.id = ss.shift
   WHERE u.deleted_at IS NULL
   GROUP BY u.id, u.employee_number, u.last_name, u.first_name, r.name, u.salary
   ORDER BY u.employee_number;

@@ -44,8 +44,8 @@ test('toàn bộ 34 bảng đều có dữ liệu mẫu hợp lệ', async () =>
   }
 });
 
-test('file 004_queries.sql có đủ 20 truy vấn và đều chạy không lỗi', async () => {
-  assert.equal(queries.length, 20);
+test('file 004_queries.sql có đủ 28 truy vấn và đều chạy không lỗi', async () => {
+  assert.equal(queries.length, 28);
   for (let i = 0; i < queries.length; i += 1) {
     const [rows] = await pool.query(queries[i]);
     assert.ok(Array.isArray(rows) && rows.length > 0, `Query Q${i + 1} không trả về dòng nào`);
@@ -192,6 +192,41 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
 
   assert.equal(Number(byEmp['NV004'].tong_phut_lam), 0);
   assert.equal(Number(byEmp['NV004'].tong_luong), 0);
+
+  // Q4 kiểm tra chi tiêu ròng khách hàng (cust-04 trả 90k, hoàn 55k -> ròng 35k)
+  const [q4] = await pool.query(queries[3]);
+  const custLan = q4.find((r) => r.ma_khach === 'cust-04');
+  assert.equal(Number(custLan.tong_da_hoan), 55000);
+  assert.equal(Number(custLan.chi_tieu_rong), 35000);
+
+  // Q11 kiểm tra không bị nhân dòng khi đơn có nhiều thanh toán (ord-01 có đúng 3 dòng món)
+  const [q11] = await pool.query(queries[10]);
+  const ord1Rows = q11.filter((r) => r.ma_don === 'ORD-20261203-01');
+  assert.equal(ord1Rows.length, 3);
+
+  // Q21–Q28: báo cáo mở rộng & kiểm soát vận hành
+  const [q21] = await pool.query(queries[20]);
+  assert.ok(q21.length >= 4);
+
+  const [q23] = await pool.query(queries[22]);
+  assert.equal(q23.length, 6);
+
+  const [q24] = await pool.query(queries[23]);
+  assert.equal(q24.length, 7);
+  const noRecipe = q24.filter((r) => r.trang_thai_dinh_luong === 'CHUA_CO_CONG_THUC').map((r) => r.ma_mon).sort();
+  assert.deepEqual(noRecipe, ['M01', 'M07']);
+
+  const [q25] = await pool.query(queries[24]);
+  assert.ok(q25.some((r) => r.ma_giao_dich === 'pay-05' && r.ky_ket_ca === null));
+
+  const [q27] = await pool.query(queries[26]);
+  assert.equal(q27.length, 3);
+
+  const [q28] = await pool.query(queries[27]);
+  assert.equal(q28.length, 4);
+  for (const row of q28) {
+    assert.equal(row.trang_thai, 'HOP_LE', `Bất thường tại ${row.hang_muc_kiem_tra}`);
+  }
 });
 
 test('khớp tổng tiền phiếu nhập, tổng thanh toán hóa đơn và cân đối tồn kho nhập - xuất', async () => {
