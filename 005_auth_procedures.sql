@@ -18,11 +18,11 @@
 --   17. sp_create_order_refund        : Lập & duyệt hoàn tiền cho khách
 --   18. sp_post_inventory_purchase    : Duyệt & ghi sổ phiếu nhập kho
 --   19. sp_post_inventory_issue       : Duyệt & ghi sổ phiếu xuất kho (kiểm tra đủ tồn)
---   20. sp_close_day                  : Kết ca / chốt quỹ & đối soát cuối ngày
+--   20. sp_close_day                  : Kết ca & đối soát doanh thu cuối ngày
 --   21. sp_admin_set_employee_salary  : Admin thiết lập hình thức & mức lương nhân viên
 --   22. sp_calculate_payroll          : Tính lương nhân viên theo công đã duyệt
 --   23. sp_settle_order_payment       : Thu ngân xác nhận thu tiền cho giao dịch pending
---   24. sp_open_day                   : Mở ca / nhận bàn giao quỹ đầu ca
+--   24. sp_open_day                   : Mở ca đầu ngày
 --   25. sp_approve_day_closing        : Quản lý duyệt phiếu kết ca pending_approval
 
 DROP PROCEDURE IF EXISTS `sp_login`;
@@ -1727,14 +1727,13 @@ BEGIN
   WHERE id = p_issue_id;
 END$$
 
--- 24. Mở ca & nhận tiền bàn giao từ ca trước
+-- 24. Mở ca đầu ngày
 CREATE PROCEDURE `sp_open_day`(
   IN p_closing_id VARCHAR(512),
   IN p_shift_id VARCHAR(512),
   IN p_scheduled_shift_id VARCHAR(512),
   IN p_opened_by VARCHAR(512),
   IN p_date_from DATETIME(3),
-  IN p_opening_balance DOUBLE,
   IN p_notes TEXT
 )
 BEGIN
@@ -1742,9 +1741,6 @@ BEGIN
   DECLARE v_shift_ok INT DEFAULT 0;
   DECLARE v_sched_shift VARCHAR(512);
   DECLARE v_open_cnt INT DEFAULT 0;
-  DECLARE v_prev_id VARCHAR(512);
-  DECLARE v_prev_handover DOUBLE DEFAULT 0;
-  DECLARE v_prev_handover_to VARCHAR(512);
   DECLARE v_start_at DATETIME(3);
 
   SET v_start_at = COALESCE(p_date_from, NOW(3));
@@ -1758,10 +1754,6 @@ BEGIN
 
   IF v_can_open = 0 THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chỉ Thu ngân, Quản lý hoặc Admin mới có quyền mở ca';
-  END IF;
-
-  IF COALESCE(p_opening_balance, 0) < 0 THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca không được âm';
   END IF;
 
   SELECT COUNT(*) INTO v_open_cnt FROM `day_closing` WHERE `status` = 'open';
@@ -1786,30 +1778,14 @@ BEGIN
     END IF;
   END IF;
 
-  SELECT `id`, `handover_cash`, `handover_to`
-  INTO v_prev_id, v_prev_handover, v_prev_handover_to
-  FROM `day_closing`
-  WHERE `status` = 'closed' AND `date_to` <= v_start_at
-  ORDER BY `date_to` DESC
-  LIMIT 1;
-
-  IF v_prev_id IS NOT NULL THEN
-    IF ABS(COALESCE(p_opening_balance, 0) - v_prev_handover) > 0.01 THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca phải khớp với tiền bàn giao của ca trước';
-    END IF;
-    IF v_prev_handover_to IS NOT NULL AND v_prev_handover_to <> p_opened_by THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Người mở ca không khớp với nhân viên nhận bàn giao ca trước';
-    END IF;
-  END IF;
-
   INSERT INTO `day_closing` (
-    `id`, `shift`, `scheduled_shift`, `opened_by`, `date_from`, `opening_balance`, `status`, `notes`
+    `id`, `shift`, `scheduled_shift`, `opened_by`, `date_from`, `status`, `notes`
   ) VALUES (
-    p_closing_id, p_shift_id, p_scheduled_shift_id, p_opened_by, v_start_at, COALESCE(p_opening_balance, 0), 'open', p_notes
+    p_closing_id, p_shift_id, p_scheduled_shift_id, p_opened_by, v_start_at, 'open', p_notes
   );
 END$$
 
--- 20. Kết ca / chốt quỹ cuối ngày (tách hoàn tiền mặt vs phi tiền mặt, kiểm tra chồng lấn & tiền bàn giao ca)
+-- 20. Kết ca cuối ngày (chỉ đối soát doanh thu, không còn quỹ tiền mặt)
 CREATE PROCEDURE `sp_close_day`(
   IN p_closing_id VARCHAR(512),
   IN p_shift_id VARCHAR(512),
@@ -1819,40 +1795,20 @@ CREATE PROCEDURE `sp_close_day`(
   IN p_approved_by VARCHAR(512),
   IN p_date_from DATETIME(3),
   IN p_date_to DATETIME(3),
-  IN p_opening_balance DOUBLE,
-  IN p_actual_cash DOUBLE,
-  IN p_cash_withdrawn DOUBLE,
-  IN p_handover_to VARCHAR(512),
   IN p_notes TEXT
 )
 BEGIN
   DECLARE v_can_close INT DEFAULT 0;
   DECLARE v_can_approve INT DEFAULT 0;
   DECLARE v_opener_ok INT DEFAULT 0;
-  DECLARE v_handover_ok INT DEFAULT 0;
   DECLARE v_approver_is_admin INT DEFAULT 0;
   DECLARE v_shift_ok INT DEFAULT 0;
   DECLARE v_sched_shift VARCHAR(512);
   DECLARE v_existing_status VARCHAR(32);
-  DECLARE v_existing_open_bal DOUBLE DEFAULT 0;
-  DECLARE v_existing_opened_by VARCHAR(512);
-  DECLARE v_existing_date_from DATETIME(3);
-  DECLARE v_prev_id VARCHAR(512);
-  DECLARE v_prev_handover DOUBLE DEFAULT 0;
-  DECLARE v_prev_handover_to VARCHAR(512);
   DECLARE v_overlap_cnt INT DEFAULT 0;
-  DECLARE v_total_cash DOUBLE DEFAULT 0;
-  DECLARE v_total_other DOUBLE DEFAULT 0;
-  DECLARE v_cash_refunds DOUBLE DEFAULT 0;
-  DECLARE v_other_refunds DOUBLE DEFAULT 0;
-  DECLARE v_expenses DOUBLE DEFAULT 0;
-  DECLARE v_opening_bal DOUBLE DEFAULT 0;
-  DECLARE v_closing_balance DOUBLE DEFAULT 0;
-  DECLARE v_expected_cash DOUBLE DEFAULT 0;
-  DECLARE v_actual_cash DOUBLE DEFAULT 0;
-  DECLARE v_withdrawn DOUBLE DEFAULT 0;
-  DECLARE v_handover_cash DOUBLE DEFAULT 0;
-  DECLARE v_variance DOUBLE DEFAULT 0;
+  DECLARE v_total_payments DOUBLE DEFAULT 0;
+  DECLARE v_total_refunds DOUBLE DEFAULT 0;
+  DECLARE v_net_revenue DOUBLE DEFAULT 0;
   DECLARE v_final_status VARCHAR(32);
 
   IF p_date_from IS NULL OR p_date_to IS NULL OR p_date_to <= p_date_from THEN
@@ -1883,16 +1839,6 @@ BEGIN
     WHERE u.id = p_opened_by AND u.employment_status = 'active' AND u.deleted_at IS NULL;
     IF v_opener_ok = 0 THEN
       SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên mở ca không hợp lệ hoặc đã ngừng hoạt động';
-    END IF;
-  END IF;
-
-  IF p_handover_to IS NOT NULL THEN
-    SELECT COUNT(*) INTO v_handover_ok
-    FROM `user` u
-    JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
-    WHERE u.id = p_handover_to AND u.employment_status = 'active' AND u.deleted_at IS NULL;
-    IF v_handover_ok = 0 THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên nhận bàn giao ca không hợp lệ hoặc đã ngừng hoạt động';
     END IF;
   END IF;
 
@@ -1937,42 +1883,14 @@ BEGIN
     END IF;
   END IF;
 
-  SELECT `status`, `opening_balance`, `opened_by`, `date_from`
-  INTO v_existing_status, v_existing_open_bal, v_existing_opened_by, v_existing_date_from
+  SELECT `status`
+  INTO v_existing_status
   FROM `day_closing`
   WHERE `id` = p_closing_id
   LIMIT 1;
 
   IF v_existing_status IS NOT NULL AND v_existing_status <> 'open' THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phiếu kết ca đã tồn tại và không ở trạng thái mở';
-  END IF;
-
-  IF v_existing_status = 'open' THEN
-    SET v_opening_bal = v_existing_open_bal;
-    IF p_opening_balance IS NOT NULL AND ABS(p_opening_balance - v_opening_bal) > 0.01 THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca không khớp với phiếu đã mở ca';
-    END IF;
-  ELSE
-    SET v_opening_bal = COALESCE(p_opening_balance, 0);
-    IF v_opening_bal < 0 THEN
-      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca không được âm';
-    END IF;
-
-    SELECT `id`, `handover_cash`, `handover_to`
-    INTO v_prev_id, v_prev_handover, v_prev_handover_to
-    FROM `day_closing`
-    WHERE `status` = 'closed' AND `date_to` <= p_date_from
-    ORDER BY `date_to` DESC
-    LIMIT 1;
-
-    IF v_prev_id IS NOT NULL THEN
-      IF ABS(v_opening_bal - v_prev_handover) > 0.01 THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Số dư đầu ca phải khớp với tiền bàn giao của ca trước';
-      END IF;
-      IF v_prev_handover_to IS NOT NULL AND COALESCE(p_opened_by, p_closed_by) <> v_prev_handover_to THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Người mở ca không khớp với nhân viên nhận bàn giao ca trước';
-      END IF;
-    END IF;
   END IF;
 
   SELECT COUNT(*) INTO v_overlap_cnt
@@ -1987,43 +1905,20 @@ BEGIN
       SET MESSAGE_TEXT = 'Khoảng thời gian này bị chồng lấn với ca đang mở hoặc phiếu kết ca khác';
   END IF;
 
-  SET v_withdrawn = COALESCE(p_cash_withdrawn, 0);
-  IF v_withdrawn < 0 THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tiền rút/nộp quỹ không được âm';
-  END IF;
-
-  SELECT
-    COALESCE(SUM(CASE WHEN pt.type = 'cash' THEN op.amount ELSE 0 END), 0),
-    COALESCE(SUM(CASE WHEN pt.type <> 'cash' THEN op.amount ELSE 0 END), 0)
-  INTO v_total_cash, v_total_other
+  SELECT COALESCE(SUM(op.amount), 0) INTO v_total_payments
   FROM `order_payment` op
-  JOIN `payment_type` pt ON pt.id = op.payment_type
   WHERE op.status = 'paid'
     AND op.day_closing IS NULL
     AND op.paid_at >= p_date_from
     AND op.paid_at < p_date_to;
 
-  SELECT
-    COALESCE(SUM(CASE WHEN pt.type = 'cash' OR rf.payment_type IS NULL THEN rf.amount ELSE 0 END), 0),
-    COALESCE(SUM(CASE WHEN pt.type <> 'cash' AND rf.payment_type IS NOT NULL THEN rf.amount ELSE 0 END), 0)
-  INTO v_cash_refunds, v_other_refunds
+  SELECT COALESCE(SUM(rf.amount), 0) INTO v_total_refunds
   FROM `order_refund` rf
-  LEFT JOIN `payment_type` pt ON pt.id = rf.payment_type
   WHERE rf.day_closing IS NULL
     AND rf.created_at >= p_date_from
     AND rf.created_at < p_date_to;
 
-  SET v_expenses = v_cash_refunds + v_other_refunds;
-  SET v_closing_balance = v_opening_bal + v_total_cash + v_total_other - v_expenses;
-  SET v_expected_cash = v_opening_bal + v_total_cash - v_cash_refunds;
-  SET v_actual_cash = COALESCE(p_actual_cash, v_expected_cash);
-  SET v_variance = v_actual_cash - v_expected_cash;
-
-  IF v_withdrawn > (v_actual_cash + 0.01) THEN
-    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tiền rút/nộp quỹ không được vượt quá tiền mặt thực kiểm';
-  END IF;
-
-  SET v_handover_cash = v_actual_cash - v_withdrawn;
+  SET v_net_revenue = v_total_payments - v_total_refunds;
   SET v_final_status = IF(p_approved_by IS NULL, 'pending_approval', 'closed');
 
   IF v_existing_status = 'open' THEN
@@ -2033,32 +1928,24 @@ BEGIN
         `opened_by` = COALESCE(p_opened_by, `opened_by`),
         `closed_by` = p_closed_by,
         `approved_by` = p_approved_by,
-        `handover_to` = p_handover_to,
         `date_from` = COALESCE(p_date_from, `date_from`),
         `date_to` = p_date_to,
-        `total_cash` = v_total_cash,
-        `total_other_payments` = v_total_other,
-        `expenses` = v_expenses,
-        `closing_balance` = v_closing_balance,
-        `actual_cash` = v_actual_cash,
-        `cash_variance` = v_variance,
-        `cash_withdrawn` = v_withdrawn,
-        `handover_cash` = v_handover_cash,
+        `total_payments` = v_total_payments,
+        `total_refunds` = v_total_refunds,
+        `net_revenue` = v_net_revenue,
         `status` = v_final_status,
         `notes` = COALESCE(p_notes, `notes`),
         `closed_at` = NOW(3)
     WHERE `id` = p_closing_id;
   ELSE
     INSERT INTO `day_closing` (
-      `id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `handover_to`,
-      `date_from`, `date_to`, `opening_balance`, `total_cash`, `total_other_payments`,
-      `expenses`, `closing_balance`, `actual_cash`, `cash_variance`,
-      `cash_withdrawn`, `handover_cash`, `status`, `notes`, `closed_at`
+      `id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`,
+      `date_from`, `date_to`, `total_payments`, `total_refunds`, `net_revenue`,
+      `status`, `notes`, `closed_at`
     ) VALUES (
-      p_closing_id, p_shift_id, p_scheduled_shift_id, COALESCE(p_opened_by, p_closed_by), p_closed_by, p_approved_by, p_handover_to,
-      p_date_from, p_date_to, v_opening_bal, v_total_cash, v_total_other,
-      v_expenses, v_closing_balance, v_actual_cash, v_variance,
-      v_withdrawn, v_handover_cash, v_final_status, p_notes, NOW(3)
+      p_closing_id, p_shift_id, p_scheduled_shift_id, COALESCE(p_opened_by, p_closed_by), p_closed_by, p_approved_by,
+      p_date_from, p_date_to, v_total_payments, v_total_refunds, v_net_revenue,
+      v_final_status, p_notes, NOW(3)
     );
   END IF;
 
@@ -2090,17 +1977,9 @@ BEGIN
   DECLARE v_closed_by VARCHAR(512);
   DECLARE v_date_from DATETIME(3);
   DECLARE v_date_to DATETIME(3);
-  DECLARE v_opening_bal DOUBLE DEFAULT 0;
-  DECLARE v_actual_cash DOUBLE DEFAULT 0;
-  DECLARE v_withdrawn DOUBLE DEFAULT 0;
-  DECLARE v_total_cash DOUBLE DEFAULT 0;
-  DECLARE v_total_other DOUBLE DEFAULT 0;
-  DECLARE v_cash_refunds DOUBLE DEFAULT 0;
-  DECLARE v_other_refunds DOUBLE DEFAULT 0;
-  DECLARE v_expenses DOUBLE DEFAULT 0;
-  DECLARE v_closing_balance DOUBLE DEFAULT 0;
-  DECLARE v_expected_cash DOUBLE DEFAULT 0;
-  DECLARE v_variance DOUBLE DEFAULT 0;
+  DECLARE v_total_payments DOUBLE DEFAULT 0;
+  DECLARE v_total_refunds DOUBLE DEFAULT 0;
+  DECLARE v_net_revenue DOUBLE DEFAULT 0;
 
   SELECT COUNT(*), MAX(IF(u.user_role = 'role-admin', 1, 0))
   INTO v_can_approve, v_approver_is_admin
@@ -2114,8 +1993,8 @@ BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chỉ Quản lý hoặc Admin mới có quyền duyệt kết ca';
   END IF;
 
-  SELECT `status`, `closed_by`, `date_from`, `date_to`, `opening_balance`, `actual_cash`, `cash_withdrawn`
-  INTO v_status, v_closed_by, v_date_from, v_date_to, v_opening_bal, v_actual_cash, v_withdrawn
+  SELECT `status`, `closed_by`, `date_from`, `date_to`
+  INTO v_status, v_closed_by, v_date_from, v_date_to
   FROM `day_closing`
   WHERE id = p_closing_id
   LIMIT 1;
@@ -2132,37 +2011,23 @@ BEGIN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhân viên không được tự duyệt phiếu kết ca của chính mình';
   END IF;
 
-  SELECT
-    COALESCE(SUM(CASE WHEN pt.type = 'cash' THEN op.amount ELSE 0 END), 0),
-    COALESCE(SUM(CASE WHEN pt.type <> 'cash' THEN op.amount ELSE 0 END), 0)
-  INTO v_total_cash, v_total_other
+  SELECT COALESCE(SUM(op.amount), 0) INTO v_total_payments
   FROM `order_payment` op
-  JOIN `payment_type` pt ON pt.id = op.payment_type
   WHERE op.status = 'paid' AND op.day_closing IS NULL
     AND op.paid_at >= v_date_from AND op.paid_at < v_date_to;
 
-  SELECT
-    COALESCE(SUM(CASE WHEN pt.type = 'cash' OR rf.payment_type IS NULL THEN rf.amount ELSE 0 END), 0),
-    COALESCE(SUM(CASE WHEN pt.type <> 'cash' AND rf.payment_type IS NOT NULL THEN rf.amount ELSE 0 END), 0)
-  INTO v_cash_refunds, v_other_refunds
+  SELECT COALESCE(SUM(rf.amount), 0) INTO v_total_refunds
   FROM `order_refund` rf
-  LEFT JOIN `payment_type` pt ON pt.id = rf.payment_type
   WHERE rf.day_closing IS NULL
     AND rf.created_at >= v_date_from AND rf.created_at < v_date_to;
 
-  SET v_expenses = v_cash_refunds + v_other_refunds;
-  SET v_closing_balance = v_opening_bal + v_total_cash + v_total_other - v_expenses;
-  SET v_expected_cash = v_opening_bal + v_total_cash - v_cash_refunds;
-  SET v_variance = v_actual_cash - v_expected_cash;
+  SET v_net_revenue = v_total_payments - v_total_refunds;
 
   UPDATE `day_closing`
   SET `approved_by` = p_approved_by,
-      `total_cash` = v_total_cash,
-      `total_other_payments` = v_total_other,
-      `expenses` = v_expenses,
-      `closing_balance` = v_closing_balance,
-      `cash_variance` = v_variance,
-      `handover_cash` = v_actual_cash - v_withdrawn,
+      `total_payments` = v_total_payments,
+      `total_refunds` = v_total_refunds,
+      `net_revenue` = v_net_revenue,
       `status` = 'closed'
   WHERE id = p_closing_id;
 

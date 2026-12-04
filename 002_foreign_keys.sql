@@ -99,6 +99,5 @@ ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_scheduled_shift_fk` FOREIG
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_opened_by_fk` FOREIGN KEY (`opened_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_closed_by_fk` FOREIGN KEY (`closed_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_approved_by_fk` FOREIGN KEY (`approved_by`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-ALTER TABLE `day_closing` ADD CONSTRAINT `day_closing_handover_to_fk` FOREIGN KEY (`handover_to`) REFERENCES `user` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -169,10 +169,11 @@ test('Q9–Q15: hóa đơn, bếp KDS, truy vết tác nhân, hủy/hoàn, doanh
 
   const [q14] = await pool.query(queries[13]);
   const byPay = Object.fromEntries(q14.map((r) => [r.hinh_thuc_thanh_toan, r]));
-  assert.equal(Number(byPay['Tiền mặt'].tong_tien_thu), 270000);
-  assert.equal(Number(byPay['Tiền mặt'].tong_tien_hoan), 55000);
-  assert.equal(Number(byPay['Tiền mặt'].doanh_thu_rong), 215000);
-  assert.equal(Number(byPay['Chuyển khoản QR'].tong_tien_thu), 198000);
+  assert.equal(byPay['Tiền mặt'], undefined);
+  assert.equal(Number(byPay['Chuyển khoản QR'].tong_tien_thu), 468000);
+  assert.equal(Number(byPay['Chuyển khoản QR'].tong_tien_hoan), 55000);
+  assert.equal(Number(byPay['Chuyển khoản QR'].doanh_thu_rong), 413000);
+  assert.equal(Number(byPay['Thẻ ATM / Visa'].tong_tien_thu), 90000);
 
   const [q15] = await pool.query(queries[14]);
   assert.equal(q15[0].ten_mon, 'Trà đào cam sả');
@@ -213,25 +214,23 @@ test('Q16–Q19: tồn kho cảnh báo, nhập kho, xuất kho bếp và đối 
 
   const [q19] = await pool.query(queries[18]);
   assert.equal(q19.length, 1);
-  assert.equal(Number(q19[0].quy_tinh_toan), Number(q19[0].quy_chot_ca));
-  assert.equal(Number(q19[0].quy_chot_ca), 1428000);
+  assert.equal(Number(q19[0].tong_thanh_toan_ghi_nhan), 483000);
+  assert.equal(Number(q19[0].tong_thanh_toan_thuc_te), 483000);
+  assert.equal(Number(q19[0].tong_hoan_ghi_nhan), 55000);
+  assert.equal(Number(q19[0].tong_hoan_thuc_te), 55000);
+  assert.equal(Number(q19[0].doanh_thu_thuan_ghi_nhan), 428000);
+  assert.equal(Number(q19[0].doanh_thu_thuan_thuc_te), 428000);
+  assert.equal(Number(q19[0].chenh_lech_doanh_thu_thuan), 0);
   assert.equal(Number(q19[0].so_giao_dich_da_chot), 4);
   assert.equal(Number(q19[0].so_phieu_hoan_da_chot), 1);
-  assert.equal(Number(q19[0].tien_nop_quy), 215000);
-  assert.equal(Number(q19[0].tien_ban_giao_ca), 1000000);
-  assert.equal(q19[0].nguoi_nhan_ban_giao, 'Trần Thu Hà');
-  assert.equal(Number(q19[0].tien_mat_thu_tu_giao_dich), 270000);
-  assert.equal(Number(q19[0].thanh_toan_khac_thu_tu_giao_dich), 213000);
-  assert.equal(Number(q19[0].hoan_tien_tu_giao_dich), 55000);
-  assert.equal(Number(q19[0].chenh_lech_quy_chot), 0);
 
   // Q19 phải phát hiện lệch khi giao dịch thực tế thay đổi
   try {
     await pool.query("UPDATE `order_payment` SET amount = amount - 10000 WHERE id = 'pay-01'");
     const [q19b] = await pool.query(queries[18]);
-    assert.equal(Number(q19b[0].chenh_lech_tien_mat), 10000);
-    assert.equal(Number(q19b[0].chenh_lech_quy_chot), 10000);
-    assert.equal(Number(q19b[0].quy_tinh_toan), 1418000);
+    assert.equal(Number(q19b[0].chenh_lech_thanh_toan), 10000);
+    assert.equal(Number(q19b[0].chenh_lech_doanh_thu_thuan), 10000);
+    assert.equal(Number(q19b[0].doanh_thu_thuan_thuc_te), 418000);
   } finally {
     await pool.query("UPDATE `order_payment` SET amount = amount + 10000 WHERE id = 'pay-01'");
   }

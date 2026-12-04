@@ -167,7 +167,6 @@ INSERT INTO `inventory_purchase_item` (`id`, `purchase`, `item`, `quantity`, `un
 
 -- 4. ĐƠN HÀNG, MÓN TRONG ĐƠN, TÙY CHỌN, THANH TOÁN, HỦY/HOÀN & KẾT CA
 INSERT INTO `payment_type` (`id`, `name`, `type`) VALUES
-  ('pt-cash', 'Tiền mặt', 'cash'),
   ('pt-transfer', 'Chuyển khoản QR', 'bank_transfer'),
   ('pt-card', 'Thẻ ATM / Visa', 'card');
 
@@ -213,13 +212,13 @@ INSERT INTO `inventory_issue_item` (`id`, `issue`, `item`, `quantity`, `unit_cos
   ('ii-05', 'iss-02', 'ing-milk', 2.0, 24000, 'Xuất quầy pha chế');
 
 -- 6. KẾT CA CA SÁNG (chèn trước order_payment & order_refund để liên kết khóa ngoại day_closing)
-INSERT INTO `day_closing` (`id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `handover_to`, `date_from`, `date_to`, `opening_balance`, `total_cash`, `total_other_payments`, `expenses`, `closing_balance`, `actual_cash`, `cash_variance`, `cash_withdrawn`, `handover_cash`, `status`, `notes`, `closed_at`) VALUES
-  ('dc-20261203', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', 'u-cashier', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 270000, 213000, 55000, 1428000, 1215000, 0, 215000, 1000000, 'closed', 'Kết ca sáng 03/12/2026: trừ 55k hoàn tiền mặt đơn 04, nộp quỹ 215k, bàn giao 1.000k cho ca chiều', '2026-12-03 15:10:00');
+INSERT INTO `day_closing` (`id`, `shift`, `scheduled_shift`, `opened_by`, `closed_by`, `approved_by`, `date_from`, `date_to`, `total_payments`, `total_refunds`, `net_revenue`, `status`, `notes`, `closed_at`) VALUES
+  ('dc-20261203', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 483000, 55000, 428000, 'closed', 'Kết ca sáng 03/12/2026: thu 483k, hoàn 55k đơn 04, doanh thu thuần 428k', '2026-12-03 15:10:00');
 
 INSERT INTO `order_payment` (`id`, `order`, `payment_type`, `day_closing`, `customer`, `created_by`, `received_by`, `payer_name`, `payer_phone`, `amount`, `status`, `paid_at`, `comments`) VALUES
-  ('pay-01', 'ord-01', 'pt-cash', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 'Nguyễn Văn An', '0912345001', 150000, 'paid', '2026-12-03 09:05:00', 'Tiền mặt'),
+  ('pay-01', 'ord-01', 'pt-transfer', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 'Nguyễn Văn An', '0912345001', 150000, 'paid', '2026-12-03 09:05:00', 'Chuyển khoản'),
   ('pay-02', 'ord-01', 'pt-transfer', 'dc-20261203', 'cust-01', 'u-waiter1', 'u-cashier', 'Nguyễn Văn An', '0912345001', 123000, 'paid', '2026-12-03 09:05:00', 'Chuyển khoản phần còn lại'),
-  ('pay-03', 'ord-03', 'pt-cash', 'dc-20261203', 'cust-02', 'u-cashier', 'u-cashier', 'Trần Thị Bình', '0912345002', 120000, 'paid', '2026-12-03 12:00:00', 'Thanh toán mang đi'),
+  ('pay-03', 'ord-03', 'pt-transfer', 'dc-20261203', 'cust-02', 'u-cashier', 'u-cashier', 'Trần Thị Bình', '0912345002', 120000, 'paid', '2026-12-03 12:00:00', 'Thanh toán mang đi'),
   ('pay-04', 'ord-04', 'pt-card', 'dc-20261203', 'cust-04', 'u-waiter1', 'u-cashier', 'Chị Lan', '0912345004', 90000, 'paid', '2026-12-03 12:45:00', 'Quẹt thẻ trước khi hoàn món'),
   ('pay-05', 'ord-05', 'pt-transfer', NULL, 'cust-05', 'u-cashier', 'u-cashier', 'Hoàng Quốc Việt', '0912345005', 75000, 'paid', '2026-12-03 15:35:00', 'Chuyển khoản đơn giao hàng ca chiều');
 
@@ -227,4 +226,4 @@ INSERT INTO `order_void` (`id`, `order`, `order_item`, `quantity`, `reason`, `vo
   ('void-01', 'ord-01', 'oi-03', 1, 'Khách đổi ý trước khi bếp chế biến', 'u-waiter1', 'u-mgr', '2026-12-03 08:25:00');
 
 INSERT INTO `order_refund` (`id`, `order`, `order_item`, `order_payment`, `payment_type`, `day_closing`, `amount`, `reason`, `created_by`, `approved_by`, `created_at`) VALUES
-  ('ref-01', 'ord-04', 'oi-07', 'pay-04', 'pt-cash', 'dc-20261203', 55000, 'Món ra chậm khách yêu cầu hoàn tiền mặt tại quầy', 'u-cashier', 'u-mgr', '2026-12-03 12:50:00');
+  ('ref-01', 'ord-04', 'oi-07', 'pay-04', 'pt-transfer', 'dc-20261203', 55000, 'Món ra chậm khách yêu cầu hoàn qua chuyển khoản', 'u-cashier', 'u-mgr', '2026-12-03 12:50:00');

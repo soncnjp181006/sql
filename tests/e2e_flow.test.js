@@ -338,7 +338,6 @@ test('Bước 4.3: Kho nguyên liệu — Định lượng, duyệt nhập kho c
 test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy/hoàn, thanh toán & kết ca tự động', async () => {
   await pool.query(
     `INSERT INTO payment_type (id, name, type) VALUES
-     ('pt-cash', 'Tiền mặt', 'cash'),
      ('pt-transfer', 'Chuyển khoản QR', 'bank_transfer')`,
   );
 
@@ -407,26 +406,26 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   // Đầu bếp không được tạo thanh toán; Phục vụ không được tự xác nhận thu tiền; Chặn thu vượt quá tổng đơn
   await assert.rejects(
     pool.query(
-      "CALL sp_create_order_payment('pay-bad', 'ord-01', 'pt-cash', NULL, 'u-chef1', 'u-cashier', NULL, NULL, 10000, 'paid', '2026-12-03 12:00:00', NULL)",
+      "CALL sp_create_order_payment('pay-bad', 'ord-01', 'pt-transfer', NULL, 'u-chef1', 'u-cashier', NULL, NULL, 10000, 'paid', '2026-12-03 12:00:00', NULL)",
     ),
     /không có quyền tạo thanh toán/i,
   );
   await assert.rejects(
     pool.query(
-      "CALL sp_create_order_payment('pay-bad2', 'ord-01', 'pt-cash', NULL, 'u-waiter1', 'u-waiter1', NULL, NULL, 10000, 'paid', '2026-12-03 12:00:00', NULL)",
+      "CALL sp_create_order_payment('pay-bad2', 'ord-01', 'pt-transfer', NULL, 'u-waiter1', 'u-waiter1', NULL, NULL, 10000, 'paid', '2026-12-03 12:00:00', NULL)",
     ),
     /quyền xác nhận thu tiền/i,
   );
   await assert.rejects(
     pool.query(
-      "CALL sp_create_order_payment('pay-over', 'ord-01', 'pt-cash', NULL, 'u-cashier', 'u-cashier', NULL, NULL, 999999, 'paid', '2026-12-03 12:00:00', NULL)",
+      "CALL sp_create_order_payment('pay-over', 'ord-01', 'pt-transfer', NULL, 'u-cashier', 'u-cashier', NULL, NULL, 999999, 'paid', '2026-12-03 12:00:00', NULL)",
     ),
     /vượt quá số tiền còn phải thu/i,
   );
 
   // Phục vụ tạo yêu cầu thanh toán pending 90k -> Thu ngân xác nhận thu 90k + thu thêm 70k CK = 160k => tự chốt đơn & trả bàn 101
   await pool.query(
-    "CALL sp_create_order_payment('pay-01', 'ord-01', 'pt-cash', NULL, 'u-waiter1', NULL, NULL, NULL, 90000, 'pending', '2026-12-03 11:59:00', 'Yêu cầu thu tiền mặt')",
+    "CALL sp_create_order_payment('pay-01', 'ord-01', 'pt-transfer', NULL, 'u-waiter1', NULL, NULL, NULL, 90000, 'pending', '2026-12-03 11:59:00', 'Yêu cầu thu tiền')",
   );
   await pool.query("CALL sp_settle_order_payment('pay-01', 'u-cashier', '2026-12-03 12:00:00')");
   await pool.query(
@@ -441,79 +440,65 @@ test('Bước 4.4: Lên đơn (POS & QR không login), bếp chế biến, hủy
   // Lập & duyệt hoàn tiền topping 10k (chặn hoàn vượt tổng đã thu)
   await assert.rejects(
     pool.query(
-      "CALL sp_create_order_refund('ref-bad', 'ord-01', 'oi-01', 'pay-01', 'pt-cash', 999999, 'Hoàn quá số thu', 'u-cashier', 'u-mgr', '2026-12-03 12:05:00')",
+      "CALL sp_create_order_refund('ref-bad', 'ord-01', 'oi-01', 'pay-01', 'pt-transfer', 999999, 'Hoàn quá số thu', 'u-cashier', 'u-mgr', '2026-12-03 12:05:00')",
     ),
     /vượt quá số tiền khách đã thanh toán/i,
   );
   await pool.query(
-    "CALL sp_create_order_refund('ref-01', 'ord-01', 'oi-01', 'pay-01', 'pt-cash', 10000, 'Hoàn lại tiền topping trứng', 'u-cashier', 'u-mgr', '2026-12-03 12:05:00')",
+    "CALL sp_create_order_refund('ref-01', 'ord-01', 'oi-01', 'pay-01', 'pt-transfer', 10000, 'Hoàn lại tiền topping trứng', 'u-cashier', 'u-mgr', '2026-12-03 12:05:00')",
   );
 
   // Đầu bếp không được kết ca
   await assert.rejects(
     pool.query(
-      "CALL sp_close_day('dc-bad', 'shift-morning', 'ss-01', 'u-cashier', 'u-chef1', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, 80000, 'u-cashier', NULL)",
+      "CALL sp_close_day('dc-bad', 'shift-morning', 'ss-01', 'u-cashier', 'u-chef1', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', NULL)",
     ),
     /quyền kết ca/i,
   );
 
-  // Thu ngân kết ca sáng, rút/nộp quỹ 80k, bàn giao lại két 1.000k cho u-cashier, Quản lý duyệt
+  // Thu ngân kết ca sáng, Quản lý duyệt
   await pool.query(
-    "CALL sp_close_day('dc-01', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 1000000, 1080000, 80000, 'u-cashier', 'Kết ca sáng')",
+    "CALL sp_close_day('dc-01', 'shift-morning', 'ss-01', 'u-cashier', 'u-cashier', 'u-mgr', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'Kết ca sáng')",
   );
 
   const [dcRows] = await pool.query(
-    `SELECT total_cash, total_other_payments, expenses, closing_balance, actual_cash, cash_variance, cash_withdrawn, handover_cash, handover_to, status
+    `SELECT total_payments, total_refunds, net_revenue, status
      FROM day_closing WHERE id = 'dc-01'`,
   );
   assert.deepEqual(dcRows[0], {
-    total_cash: 90000,
-    total_other_payments: 70000,
-    expenses: 10000,
-    closing_balance: 1150000,
-    actual_cash: 1080000,
-    cash_variance: 0,
-    cash_withdrawn: 80000,
-    handover_cash: 1000000,
-    handover_to: 'u-cashier',
+    total_payments: 160000,
+    total_refunds: 10000,
+    net_revenue: 150000,
     status: 'closed',
   });
 
-  // Kiểm tra bàn giao ca: mở ca chiều sai tiền bàn giao hoặc sai người nhận đều bị chặn
-  await assert.rejects(
-    pool.query("CALL sp_open_day('dc-02-bad', 'shift-afternoon', NULL, 'u-cashier', '2026-12-03 15:00:00', 500000, NULL)"),
-    /khớp với tiền bàn giao/i,
-  );
-  await assert.rejects(
-    pool.query("CALL sp_open_day('dc-02-bad2', 'shift-afternoon', NULL, 'u-mgr', '2026-12-03 15:00:00', 1000000, NULL)"),
-    /nhân viên nhận bàn giao/i,
-  );
-  await pool.query("CALL sp_open_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', '2026-12-03 15:00:00', 1000000, 'Nhận bàn giao ca chiều')");
+  // Mở ca chiều (không còn nghiệp vụ bàn giao quỹ tiền mặt)
+  await pool.query("CALL sp_open_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', '2026-12-03 15:00:00', 'Nhận bàn giao ca chiều')");
 
   // Chặn ghi nhận thanh toán lọt vào ca sáng đã chốt quỹ (13:00:00 < 15:00:00)
   await assert.rejects(
     pool.query(
-      "CALL sp_create_order_payment('pay-late', 'ord-qr', 'pt-cash', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 70000, 'paid', '2026-12-03 13:00:00', NULL)",
+      "CALL sp_create_order_payment('pay-late', 'ord-qr', 'pt-transfer', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 70000, 'paid', '2026-12-03 13:00:00', NULL)",
     ),
     /ca đã chốt quỹ kết ca/i,
   );
 
   // Thanh toán đơn QR đúng mốc 15:00:00 (thuộc ca chiều, không bị ca sáng chặn) và đóng/duyệt ca chiều 2 bước
   await pool.query(
-    "CALL sp_create_order_payment('pay-qr-afternoon', 'ord-qr', 'pt-cash', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 70000, 'paid', '2026-12-03 15:00:00', NULL)",
+    "CALL sp_create_order_payment('pay-qr-afternoon', 'ord-qr', 'pt-transfer', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 70000, 'paid', '2026-12-03 15:00:00', NULL)",
   );
   await pool.query(
-    "CALL sp_close_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', 'u-cashier', NULL, '2026-12-03 15:00:00', '2026-12-03 23:00:00', 1000000, 1070000, 70000, 'u-mgr', 'Chờ duyệt kết ca chiều')",
+    "CALL sp_close_day('dc-02', 'shift-afternoon', NULL, 'u-cashier', 'u-cashier', NULL, '2026-12-03 15:00:00', '2026-12-03 23:00:00', 'Chờ duyệt kết ca chiều')",
   );
   await pool.query("CALL sp_approve_day_closing('dc-02', 'u-mgr')");
 
-  const [[dc2]] = await pool.query("SELECT status, total_cash, handover_cash FROM day_closing WHERE id = 'dc-02'");
-  assert.deepEqual(dc2, { status: 'closed', total_cash: 70000, handover_cash: 1000000 });
+  const [[dc2]] = await pool.query("SELECT status, total_payments, net_revenue FROM day_closing WHERE id = 'dc-02'");
+  assert.deepEqual(dc2, { status: 'closed', total_payments: 70000, net_revenue: 70000 });
 
   // Chặn thu tiền thêm khi đơn đã completed
   await assert.rejects(
     pool.query(
-      "CALL sp_create_order_payment('pay-after-done', 'ord-qr', 'pt-cash', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 1000, 'paid', '2026-12-03 15:05:00', NULL)",
+      "CALL sp_create_order_payment('pay-after-done', 'ord-qr', 'pt-transfer', NULL, 'u-cashier', 'u-cashier', 'Khách bàn 102', NULL, 1000, 'paid', '2026-12-03 15:05:00', NULL)",
     ),
     /không ở trạng thái mở/i,
   );

@@ -638,7 +638,7 @@ ORDER BY iss.created_at, isi.id;
 -- NHÓM 6: KẾT CA, BÀN GIAO CA & BẢNG TÍNH LƯƠNG
 -- ============================================================================
 
--- Q19: Đối chiếu kết ca & bàn giao ca cuối ngày (tái đối chiếu trực tiếp từ order_payment paid & order_refund)
+-- Q19: Đối chiếu kết ca cuối ngày (tái đối chiếu trực tiếp từ order_payment paid & order_refund)
 SELECT
   dc.id AS ma_ket_ca,
   s.name AS ca_lam,
@@ -647,29 +647,15 @@ SELECT
   CONCAT(uo.last_name, ' ', uo.first_name) AS nguoi_mo_ca,
   CONCAT(uc.last_name, ' ', uc.first_name) AS nguoi_ket_ca,
   CONCAT(ua.last_name, ' ', ua.first_name) AS nguoi_duyet_ca,
-  CONCAT(uh.last_name, ' ', uh.first_name) AS nguoi_nhan_ban_giao,
-  dc.opening_balance AS quy_dau_ca,
-  dc.total_cash AS tien_mat_ghi_nhan,
-  COALESCE(pay_cnt.tien_mat, 0) AS tien_mat_thu_tu_giao_dich,
-  dc.total_other_payments AS thanh_toan_khac,
-  COALESCE(pay_cnt.thanh_toan_khac, 0) AS thanh_toan_khac_thu_tu_giao_dich,
-  dc.expenses AS chi_phi_ghi_nhan,
-  COALESCE(ref_cnt.hoan_tien, 0) AS hoan_tien_tu_giao_dich,
-  GREATEST(dc.expenses - COALESCE(ref_cnt.hoan_tien, 0), 0) AS chi_phi_khac,
-  (dc.opening_balance + COALESCE(pay_cnt.tien_mat, 0) + COALESCE(pay_cnt.thanh_toan_khac, 0)
-    - COALESCE(ref_cnt.hoan_tien, 0)
-    - GREATEST(dc.expenses - COALESCE(ref_cnt.hoan_tien, 0), 0)) AS quy_tinh_toan,
-  dc.closing_balance AS quy_chot_ca,
-  dc.actual_cash AS tien_mat_thuc_kiem,
-  dc.cash_variance AS chenh_lech_ket,
-  dc.cash_withdrawn AS tien_nop_quy,
-  dc.handover_cash AS tien_ban_giao_ca,
-  (dc.actual_cash - dc.cash_withdrawn - dc.handover_cash) AS chenh_lech_ban_giao,
-  (dc.total_cash - COALESCE(pay_cnt.tien_mat, 0)) AS chenh_lech_tien_mat,
-  (dc.total_other_payments - COALESCE(pay_cnt.thanh_toan_khac, 0)) AS chenh_lech_thanh_toan_khac,
-  (dc.closing_balance - (dc.opening_balance + COALESCE(pay_cnt.tien_mat, 0) + COALESCE(pay_cnt.thanh_toan_khac, 0)
-    - COALESCE(ref_cnt.hoan_tien, 0)
-    - GREATEST(dc.expenses - COALESCE(ref_cnt.hoan_tien, 0), 0))) AS chenh_lech_quy_chot,
+  dc.total_payments AS tong_thanh_toan_ghi_nhan,
+  COALESCE(pay_cnt.tong_thu, 0) AS tong_thanh_toan_thuc_te,
+  dc.total_refunds AS tong_hoan_ghi_nhan,
+  COALESCE(ref_cnt.tong_hoan, 0) AS tong_hoan_thuc_te,
+  dc.net_revenue AS doanh_thu_thuan_ghi_nhan,
+  (COALESCE(pay_cnt.tong_thu, 0) - COALESCE(ref_cnt.tong_hoan, 0)) AS doanh_thu_thuan_thuc_te,
+  (dc.total_payments - COALESCE(pay_cnt.tong_thu, 0)) AS chenh_lech_thanh_toan,
+  (dc.total_refunds - COALESCE(ref_cnt.tong_hoan, 0)) AS chenh_lech_hoan_tien,
+  (dc.net_revenue - (COALESCE(pay_cnt.tong_thu, 0) - COALESCE(ref_cnt.tong_hoan, 0))) AS chenh_lech_doanh_thu_thuan,
   COALESCE(pay_cnt.so_giao_dich, 0) AS so_giao_dich_da_chot,
   COALESCE(ref_cnt.so_phieu_hoan, 0) AS so_phieu_hoan_da_chot,
   dc.status AS trang_thai_ket_ca,
@@ -679,19 +665,14 @@ LEFT JOIN `shift` s ON s.id = dc.shift
 LEFT JOIN `user` uo ON uo.id = dc.opened_by
 LEFT JOIN `user` uc ON uc.id = dc.closed_by
 LEFT JOIN `user` ua ON ua.id = dc.approved_by
-LEFT JOIN `user` uh ON uh.id = dc.handover_to
 LEFT JOIN (
-  SELECT op.day_closing,
-    SUM(CASE WHEN pt.type = 'cash' THEN op.amount ELSE 0 END) AS tien_mat,
-    SUM(CASE WHEN pt.type <> 'cash' THEN op.amount ELSE 0 END) AS thanh_toan_khac,
-    COUNT(*) AS so_giao_dich
+  SELECT op.day_closing, SUM(op.amount) AS tong_thu, COUNT(*) AS so_giao_dich
   FROM `order_payment` op
-  JOIN `payment_type` pt ON pt.id = op.payment_type
   WHERE op.status = 'paid' AND op.day_closing IS NOT NULL
   GROUP BY op.day_closing
 ) pay_cnt ON pay_cnt.day_closing = dc.id
 LEFT JOIN (
-  SELECT day_closing, SUM(amount) AS hoan_tien, COUNT(*) AS so_phieu_hoan
+  SELECT day_closing, SUM(amount) AS tong_hoan, COUNT(*) AS so_phieu_hoan
   FROM `order_refund`
   WHERE day_closing IS NOT NULL
   GROUP BY day_closing
@@ -1092,17 +1073,15 @@ FROM (
     ) AS so_loi
   UNION ALL
   SELECT
-    'Ket ca vs Nop quy & Ban giao ca' AS hang_muc_kiem_tra,
+    'Ket ca vs Doanh thu thuan' AS hang_muc_kiem_tra,
     (
       SELECT COUNT(*)
       FROM `day_closing` dc
       WHERE dc.status = 'closed'
-        AND (
-          ABS(dc.closing_balance - (dc.opening_balance + dc.total_cash + dc.total_other_payments - dc.expenses)) > 0.01
-          OR ABS((dc.actual_cash - dc.cash_withdrawn) - dc.handover_cash) > 0.01
-        )
+        AND ABS(dc.net_revenue - (dc.total_payments - dc.total_refunds)) > 0.01
     ) AS so_loi
 ) chk;
+
 
 -- ============================================================================
 -- NHÓM 8: TRUY VẤN THEO VAI TRÒ (RBAC) & PHỦ ĐẦY ĐỦ FIELD (Q29 - Q39)
@@ -1233,7 +1212,7 @@ SELECT
   dc.id,
   dc.id,
   dc.date_from,
-  dc.closing_balance,
+  dc.net_revenue,
   dc.status,
   CONCAT(uc.last_name, ' ', uc.first_name),
   CONCAT(ua.last_name, ' ', ua.first_name)
@@ -1277,7 +1256,7 @@ LEFT JOIN `time_entry` te ON te.scheduled_shift = ss.id
 LEFT JOIN `user` ua ON ua.id = te.approved_by
 ORDER BY ss.work_date, s.start_time;
 
--- Q33: Thu ngân — đơn, hình thức thu, người thu, hoàn tiền và chênh lệch kết ca
+-- Q33: Thu ngân — đơn, hình thức thu, người thu, hoàn tiền và doanh thu thuần kết ca
 SELECT
   o.order_number AS ma_don,
   o.status AS trang_thai_don,
@@ -1304,7 +1283,7 @@ SELECT
   op.paid_at AS thoi_diem_thu,
   rf.amount AS so_tien_hoan,
   rf.reason AS ly_do_hoan,
-  dc.cash_variance AS chenh_lech_quy,
+  dc.net_revenue AS doanh_thu_thuan_ket_ca,
   dc.notes AS ghi_chu_ket_ca,
   o.row_created_at AS don_tao_luc,
   o.row_updated_at AS don_cap_nhat_luc
