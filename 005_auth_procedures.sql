@@ -24,6 +24,7 @@
 --   23. sp_settle_order_payment       : Thu ngân xác nhận thu tiền cho giao dịch pending
 --   24. sp_open_day                   : Mở ca đầu ngày
 --   25. sp_approve_day_closing        : Quản lý duyệt phiếu kết ca pending_approval
+--   26. sp_schedule_employee_shift    : Admin / Quản lý lập lịch làm việc cho nhân viên
 
 DROP PROCEDURE IF EXISTS `sp_login`;
 DROP PROCEDURE IF EXISTS `sp_bootstrap_admin`;
@@ -50,6 +51,7 @@ DROP PROCEDURE IF EXISTS `sp_calculate_payroll`;
 DROP PROCEDURE IF EXISTS `sp_settle_order_payment`;
 DROP PROCEDURE IF EXISTS `sp_open_day`;
 DROP PROCEDURE IF EXISTS `sp_approve_day_closing`;
+DROP PROCEDURE IF EXISTS `sp_schedule_employee_shift`;
 
 DELIMITER $$
 
@@ -302,6 +304,101 @@ BEGIN
   UPDATE `employee`
   SET `employment_status` = p_status
   WHERE id = p_target_user_id;
+END$$
+
+-- 26. Admin / Quản lý lập lịch làm việc cho nhân viên
+CREATE PROCEDURE `sp_schedule_employee_shift`(
+  IN p_actor_id VARCHAR(512),
+  IN p_scheduled_shift_id VARCHAR(512),
+  IN p_employee_id VARCHAR(512),
+  IN p_shift_id VARCHAR(512),
+  IN p_work_date DATE,
+  IN p_notes TEXT
+)
+BEGIN
+  DECLARE v_can_schedule INT DEFAULT 0;
+  DECLARE v_employee_ok INT DEFAULT 0;
+  DECLARE v_shift_ok INT DEFAULT 0;
+  DECLARE v_overlap_count INT DEFAULT 0;
+  DECLARE v_start_time TIME;
+  DECLARE v_end_time TIME;
+  DECLARE v_ends_next_day TINYINT DEFAULT 0;
+  DECLARE v_start_at DATETIME(3);
+  DECLARE v_end_at DATETIME(3);
+
+  SELECT COUNT(*) INTO v_can_schedule
+  FROM `v_actor` u
+  LEFT JOIN `user_role` r ON r.id = u.user_role AND r.deleted_at IS NULL
+  WHERE u.id = p_actor_id
+    AND u.employment_status = 'active'
+    AND u.deleted_at IS NULL
+    AND (
+      (u.is_admin = 1 OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('*')), 0) = 1)
+      OR COALESCE(JSON_CONTAINS(r.permissions, JSON_QUOTE('shift.schedule')), 0) = 1
+    );
+
+  IF v_can_schedule = 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Chỉ Admin hoặc Quản lý có quyền phân ca mới được lập lịch làm việc';
+  END IF;
+
+  IF p_scheduled_shift_id IS NULL OR p_work_date IS NULL THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Mã lịch và ngày làm việc không được để trống';
+  END IF;
+
+  SELECT COUNT(*) INTO v_employee_ok
+  FROM `employee` e
+  JOIN `account` a ON a.id = e.id
+  WHERE e.id = p_employee_id
+    AND e.employment_status = 'active'
+    AND a.deleted_at IS NULL;
+
+  IF v_employee_ok = 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Nhân viên được phân ca không tồn tại hoặc đã ngừng hoạt động';
+  END IF;
+
+  SELECT COUNT(*) INTO v_shift_ok
+  FROM `shift`
+  WHERE id = p_shift_id AND deleted_at IS NULL;
+
+  IF v_shift_ok = 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Ca làm không tồn tại hoặc đã ngừng sử dụng';
+  END IF;
+
+  SELECT start_time, end_time, ends_next_day
+  INTO v_start_time, v_end_time, v_ends_next_day
+  FROM `shift`
+  WHERE id = p_shift_id;
+
+  SET v_start_at = TIMESTAMP(p_work_date, v_start_time);
+  SET v_end_at = TIMESTAMP(DATE_ADD(p_work_date, INTERVAL v_ends_next_day DAY), v_end_time);
+
+  IF v_end_at <= v_start_at THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Giờ kết thúc ca phải sau giờ bắt đầu ca; kiểm tra ends_next_day';
+  END IF;
+
+  SELECT COUNT(*) INTO v_overlap_count
+  FROM `scheduled_shift`
+  WHERE `user` = p_employee_id
+    AND `status` <> 'cancelled'
+    AND `start_at` < v_end_at
+    AND `end_at` > v_start_at;
+
+  IF v_overlap_count > 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Lịch làm việc bị trùng với một ca khác của nhân viên';
+  END IF;
+
+  INSERT INTO `scheduled_shift` (
+    `id`, `user`, `shift`, `created_by`, `work_date`, `start_at`, `end_at`, `status`, `notes`
+  ) VALUES (
+    p_scheduled_shift_id, p_employee_id, p_shift_id, p_actor_id,
+    p_work_date, v_start_at, v_end_at, 'scheduled', p_notes
+  );
 END$$
 
 -- 6. Đổi mật khẩu

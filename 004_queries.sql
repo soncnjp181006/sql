@@ -1,4 +1,4 @@
--- Bộ 47 câu truy vấn nghiệp vụ, phân quyền, kiểm soát & phủ field cho toàn bộ 36 bảng Hệ thống quản lý nhà hàng (MySQL 8.0)
+-- Bộ 49 câu truy vấn nghiệp vụ, phân quyền, kiểm soát & phủ field cho toàn bộ 36 bảng Hệ thống quản lý nhà hàng (MySQL 8.0)
 
 -- ============================================================================
 -- NHÓM 1: NHÂN SỰ, PHÂN QUYỀN, PHÂN CA, CHẤM CÔNG & TÍNH LƯƠNG
@@ -1610,44 +1610,116 @@ ORDER BY bang;
 -- NHÓM 10: DOANH THU THEO THỜI ĐIỂM THU TIỀN & LƯƠNG THÁNG CHỌN ĐƯỢC (Q45 - Q47)
 -- ============================================================================
 
--- Q45: Doanh thu theo ngày phát sinh tiền (thu trừ hoàn); tiền pending chưa tính là doanh thu
-WITH `money_event` AS (
+-- Q45: Báo cáo ngày — đơn/lượt khách theo ngày tạo đơn; tiền thu/hoàn theo ngày giao dịch thực tế
+WITH `order_day` AS (
+  SELECT
+    DATE(o.created_at) AS ngay,
+    COUNT(*) AS so_don_tao,
+    SUM(o.covers) AS tong_luot_khach_dat,
+    SUM(o.status = 'completed') AS so_don_hoan_tat,
+    SUM(o.status = 'refunded') AS so_don_da_hoan,
+    SUM(o.status = 'open') AS so_don_dang_mo,
+    SUM(o.status = 'voided') AS so_don_huy
+  FROM `order` o
+  WHERE o.deleted_at IS NULL
+  GROUP BY DATE(o.created_at)
+),
+`money_event` AS (
   SELECT DATE(op.paid_at) AS ngay_phat_sinh, 'thu' AS loai, op.amount
   FROM `order_payment` op
   WHERE op.status = 'paid'
   UNION ALL
   SELECT DATE(rf.created_at) AS ngay_phat_sinh, 'hoan' AS loai, rf.amount
   FROM `order_refund` rf
+),
+`money_day` AS (
+  SELECT
+    ngay_phat_sinh AS ngay,
+    SUM(loai = 'thu') AS so_giao_dich_thu,
+    SUM(CASE WHEN loai = 'thu' THEN amount ELSE 0 END) AS tong_thuc_thu,
+    SUM(loai = 'hoan') AS so_giao_dich_hoan,
+    SUM(CASE WHEN loai = 'hoan' THEN amount ELSE 0 END) AS tong_hoan,
+    SUM(CASE WHEN loai = 'thu' THEN amount ELSE -amount END) AS doanh_thu_rong
+  FROM `money_event`
+  GROUP BY ngay_phat_sinh
+),
+`report_day` AS (
+  SELECT ngay FROM `order_day`
+  UNION
+  SELECT ngay FROM `money_day`
 )
 SELECT
-  ngay_phat_sinh AS ngay,
-  COUNT(CASE WHEN loai = 'thu' THEN 1 END) AS so_giao_dich_thu,
-  ROUND(SUM(CASE WHEN loai = 'thu' THEN amount ELSE 0 END), 0) AS tong_thuc_thu,
-  COUNT(CASE WHEN loai = 'hoan' THEN 1 END) AS so_giao_dich_hoan,
-  ROUND(SUM(CASE WHEN loai = 'hoan' THEN amount ELSE 0 END), 0) AS tong_hoan,
-  ROUND(SUM(CASE WHEN loai = 'thu' THEN amount ELSE -amount END), 0) AS doanh_thu_rong
-FROM `money_event`
-GROUP BY ngay_phat_sinh
+  d.ngay,
+  COALESCE(o.so_don_tao, 0) AS so_don_tao,
+  COALESCE(o.tong_luot_khach_dat, 0) AS tong_luot_khach_dat,
+  COALESCE(o.so_don_hoan_tat, 0) AS so_don_hoan_tat,
+  COALESCE(o.so_don_da_hoan, 0) AS so_don_da_hoan,
+  COALESCE(o.so_don_dang_mo, 0) AS so_don_dang_mo,
+  COALESCE(o.so_don_huy, 0) AS so_don_huy,
+  COALESCE(m.so_giao_dich_thu, 0) AS so_giao_dich_thu,
+  ROUND(COALESCE(m.tong_thuc_thu, 0), 0) AS tong_thuc_thu,
+  COALESCE(m.so_giao_dich_hoan, 0) AS so_giao_dich_hoan,
+  ROUND(COALESCE(m.tong_hoan, 0), 0) AS tong_hoan,
+  ROUND(COALESCE(m.doanh_thu_rong, 0), 0) AS doanh_thu_rong
+FROM `report_day` d
+LEFT JOIN `order_day` o ON o.ngay = d.ngay
+LEFT JOIN `money_day` m ON m.ngay = d.ngay
 ORDER BY ngay DESC;
 
--- Q46: Doanh thu theo tháng phát sinh tiền (thu trừ hoàn); dùng paid_at/created_at thay vì ngày tạo đơn
-WITH `money_event` AS (
+-- Q46: Báo cáo tháng — số đơn/lượt khách theo tháng tạo đơn; tiền thu/hoàn theo tháng phát sinh giao dịch
+WITH `order_month` AS (
+  SELECT
+    DATE_FORMAT(o.created_at, '%Y-%m') AS thang,
+    COUNT(*) AS so_don_tao,
+    SUM(o.covers) AS tong_luot_khach_dat,
+    SUM(o.status = 'completed') AS so_don_hoan_tat,
+    SUM(o.status = 'refunded') AS so_don_da_hoan,
+    SUM(o.status = 'open') AS so_don_dang_mo,
+    SUM(o.status = 'voided') AS so_don_huy
+  FROM `order` o
+  WHERE o.deleted_at IS NULL
+  GROUP BY DATE_FORMAT(o.created_at, '%Y-%m')
+),
+`money_event` AS (
   SELECT DATE(op.paid_at) AS ngay_phat_sinh, 'thu' AS loai, op.amount
   FROM `order_payment` op
   WHERE op.status = 'paid'
   UNION ALL
   SELECT DATE(rf.created_at) AS ngay_phat_sinh, 'hoan' AS loai, rf.amount
   FROM `order_refund` rf
+),
+`money_month` AS (
+  SELECT
+    DATE_FORMAT(ngay_phat_sinh, '%Y-%m') AS thang,
+    SUM(loai = 'thu') AS so_giao_dich_thu,
+    SUM(CASE WHEN loai = 'thu' THEN amount ELSE 0 END) AS tong_thuc_thu,
+    SUM(loai = 'hoan') AS so_giao_dich_hoan,
+    SUM(CASE WHEN loai = 'hoan' THEN amount ELSE 0 END) AS tong_hoan,
+    SUM(CASE WHEN loai = 'thu' THEN amount ELSE -amount END) AS doanh_thu_rong
+  FROM `money_event`
+  GROUP BY DATE_FORMAT(ngay_phat_sinh, '%Y-%m')
+),
+`report_month` AS (
+  SELECT thang FROM `order_month`
+  UNION
+  SELECT thang FROM `money_month`
 )
 SELECT
-  DATE_FORMAT(ngay_phat_sinh, '%Y-%m') AS thang,
-  COUNT(CASE WHEN loai = 'thu' THEN 1 END) AS so_giao_dich_thu,
-  ROUND(SUM(CASE WHEN loai = 'thu' THEN amount ELSE 0 END), 0) AS tong_thuc_thu,
-  COUNT(CASE WHEN loai = 'hoan' THEN 1 END) AS so_giao_dich_hoan,
-  ROUND(SUM(CASE WHEN loai = 'hoan' THEN amount ELSE 0 END), 0) AS tong_hoan,
-  ROUND(SUM(CASE WHEN loai = 'thu' THEN amount ELSE -amount END), 0) AS doanh_thu_rong
-FROM `money_event`
-GROUP BY DATE_FORMAT(ngay_phat_sinh, '%Y-%m')
+  d.thang,
+  COALESCE(o.so_don_tao, 0) AS so_don_tao,
+  COALESCE(o.tong_luot_khach_dat, 0) AS tong_luot_khach_dat,
+  COALESCE(o.so_don_hoan_tat, 0) AS so_don_hoan_tat,
+  COALESCE(o.so_don_da_hoan, 0) AS so_don_da_hoan,
+  COALESCE(o.so_don_dang_mo, 0) AS so_don_dang_mo,
+  COALESCE(o.so_don_huy, 0) AS so_don_huy,
+  COALESCE(m.so_giao_dich_thu, 0) AS so_giao_dich_thu,
+  ROUND(COALESCE(m.tong_thuc_thu, 0), 0) AS tong_thuc_thu,
+  COALESCE(m.so_giao_dich_hoan, 0) AS so_giao_dich_hoan,
+  ROUND(COALESCE(m.tong_hoan, 0), 0) AS tong_hoan,
+  ROUND(COALESCE(m.doanh_thu_rong, 0), 0) AS doanh_thu_rong
+FROM `report_month` d
+LEFT JOIN `order_month` o ON o.thang = d.thang
+LEFT JOIN `money_month` m ON m.thang = d.thang
 ORDER BY thang DESC;
 
 -- Q47: Bảng lương dự kiến cho tháng được chọn; thay 2026-12-01 bằng ngày đầu tháng cần tính
@@ -1704,3 +1776,142 @@ LEFT JOIN `approved_work` aw ON aw.`user` = e.id
 LEFT JOIN `unapproved_work` uw ON uw.`user` = e.id
 CROSS JOIN `pay_period` p
 ORDER BY e.employee_number;
+
+-- Q48: Danh sách nhân viên được phân vào ca, lịch giờ và tình trạng chấm vào/ra
+-- Lọc ss.work_date theo ngày cần xem; 'dang_cham_cong' là có clock_in nhưng chưa clock_out.
+SELECT
+  ss.work_date AS ngay_lam,
+  s.name AS ca_lam,
+  ss.start_at AS gio_bat_dau,
+  ss.end_at AS gio_ket_thuc,
+  IF(ss.start_at <= NOW(3) AND NOW(3) < ss.end_at, 1, 0) AS nam_trong_gio_ca_hien_tai,
+  e.employee_number AS ma_nv,
+  CONCAT(a.last_name, ' ', a.first_name) AS nhan_vien,
+  r.name AS vai_tro,
+  CONCAT(ac.last_name, ' ', ac.first_name) AS nguoi_phan_ca,
+  ss.status AS trang_thai_lich,
+  te.clock_in AS gio_cham_vao,
+  te.clock_out AS gio_cham_ra,
+  CASE
+    WHEN te.clock_in IS NOT NULL AND te.clock_out IS NULL THEN 'dang_cham_cong'
+    WHEN te.clock_in IS NOT NULL AND te.clock_out IS NOT NULL THEN 'da_cham_ra'
+    ELSE 'chua_cham_cong'
+  END AS trang_thai_cham_cong,
+  te.status AS trang_thai_duyet_cong,
+  CONCAT(ap.last_name, ' ', ap.first_name) AS nguoi_duyet_cong
+FROM `scheduled_shift` ss
+JOIN `employee` e ON e.id = ss.`user`
+JOIN `account` a ON a.id = e.id AND a.deleted_at IS NULL
+JOIN `shift` s ON s.id = ss.shift
+LEFT JOIN `user_role` r ON r.id = e.user_role AND r.deleted_at IS NULL
+LEFT JOIN `v_actor` ac ON ac.id = ss.created_by
+LEFT JOIN `time_entry` te ON te.scheduled_shift = ss.id
+LEFT JOIN `v_actor` ap ON ap.id = te.approved_by
+WHERE ss.status <> 'cancelled'
+ORDER BY ss.work_date, ss.start_at, e.employee_number;
+
+-- Q49: Chi tiết phiếu thanh toán theo đơn; mỗi dòng món là một dòng, thông tin tổng tiền được lặp lại
+-- Dữ liệu này dùng để dựng/in phiếu tại ứng dụng; schema chưa có hồ sơ cửa hàng hay số hóa đơn điện tử.
+WITH `voided_orders` AS (
+  SELECT id AS order_id
+  FROM `order`
+  WHERE status = 'voided'
+  UNION
+  SELECT DISTINCT `order` AS order_id
+  FROM `order_void`
+  WHERE order_item IS NULL
+),
+`line_receipt` AS (
+  SELECT
+    oi.id AS order_item_id,
+    oi.`order` AS order_id,
+    mi.number AS ma_mon,
+    mi.name AS ten_mon,
+    oi.quantity AS so_luong,
+    oi.price AS don_gia,
+    GROUP_CONCAT(
+      CONCAT(m.name, ' (+', FORMAT(oim.price, 0), ')')
+      ORDER BY m.name SEPARATOR ', '
+    ) AS tuy_chon,
+    CASE
+      WHEN oi.kitchen_status = 'cancelled' OR oi.quantity <= 0 OR vo.order_id IS NOT NULL THEN 0
+      ELSE oi.quantity * oi.price + COALESCE(SUM(oim.price), 0)
+    END AS thanh_tien_dong
+  FROM `order_item` oi
+  JOIN `menu_item` mi ON mi.id = oi.item
+  LEFT JOIN `voided_orders` vo ON vo.order_id = oi.`order`
+  LEFT JOIN `order_item_modifier` oim ON oim.order_item = oi.id
+  LEFT JOIN `modifier` m ON m.id = oim.modifier
+  WHERE oi.deleted_at IS NULL
+  GROUP BY oi.id, oi.`order`, mi.number, mi.name, oi.quantity, oi.price, oi.kitchen_status, vo.order_id
+),
+`order_total` AS (
+  SELECT
+    o.id AS order_id,
+    CASE
+      WHEN vo.order_id IS NOT NULL THEN 0
+      ELSE COALESCE(SUM(lr.thanh_tien_dong), 0) + o.service_charge
+    END AS tong_thanh_toan
+  FROM `order` o
+  LEFT JOIN `line_receipt` lr ON lr.order_id = o.id
+  LEFT JOIN `voided_orders` vo ON vo.order_id = o.id
+  GROUP BY o.id, vo.order_id, o.service_charge
+),
+`payment_summary` AS (
+  SELECT
+    op.`order` AS order_id,
+    SUM(CASE WHEN op.status = 'paid' THEN op.amount ELSE 0 END) AS da_thu,
+    SUM(CASE WHEN op.status = 'pending' THEN op.amount ELSE 0 END) AS cho_thu,
+    GROUP_CONCAT(
+      CONCAT(pt.name, ' ', FORMAT(op.amount, 0), ' [', op.status, ']')
+      ORDER BY op.paid_at SEPARATOR '; '
+    ) AS cac_giao_dich
+  FROM `order_payment` op
+  JOIN `payment_type` pt ON pt.id = op.payment_type
+  GROUP BY op.`order`
+),
+`refund_summary` AS (
+  SELECT `order` AS order_id, SUM(amount) AS da_hoan
+  FROM `order_refund`
+  GROUP BY `order`
+)
+SELECT
+  o.order_number AS so_phieu,
+  o.created_at AS tao_luc,
+  o.completed_at AS thanh_toan_luc,
+  o.status AS trang_thai_don,
+  ot.name AS loai_don,
+  o.order_source AS kenh_dat,
+  ft.name AS ban,
+  COALESCE(c.name, o.customer_name, 'Khách vãng lai') AS khach_hang,
+  COALESCE(c.phone, o.customer_phone) AS so_dien_thoai,
+  o.delivery_address AS dia_chi_giao,
+  o.covers AS so_khach,
+  lr.ma_mon,
+  lr.ten_mon,
+  lr.so_luong,
+  lr.don_gia,
+  lr.tuy_chon AS topping_tuy_chon,
+  lr.thanh_tien_dong,
+  IF(o.status = 'voided', 0, o.service_charge) AS phi_phuc_vu,
+  COALESCE(otot.tong_thanh_toan, 0) AS tong_thanh_toan,
+  COALESCE(ps.da_thu, 0) AS da_thu,
+  COALESCE(ps.cho_thu, 0) AS cho_thu,
+  COALESCE(rs.da_hoan, 0) AS da_hoan,
+  COALESCE(ps.da_thu, 0) - COALESCE(rs.da_hoan, 0) AS doanh_thu_rong,
+  GREATEST(
+    0,
+    (COALESCE(otot.tong_thanh_toan, 0) - COALESCE(rs.da_hoan, 0))
+      - GREATEST(COALESCE(ps.da_thu, 0) - COALESCE(rs.da_hoan, 0), 0)
+  ) AS con_phai_thu,
+  ps.cac_giao_dich
+FROM `order` o
+LEFT JOIN `order_type` ot ON ot.id = o.order_type
+LEFT JOIN `floor_table` ft ON ft.id = o.`table`
+LEFT JOIN `customer` c ON c.id = o.`customer`
+LEFT JOIN `line_receipt` lr ON lr.order_id = o.id
+LEFT JOIN `order_total` otot ON otot.order_id = o.id
+LEFT JOIN `payment_summary` ps ON ps.order_id = o.id
+LEFT JOIN `refund_summary` rs ON rs.order_id = o.id
+WHERE o.deleted_at IS NULL
+ORDER BY o.created_at, o.order_number, lr.ma_mon;

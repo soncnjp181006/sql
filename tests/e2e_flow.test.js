@@ -141,12 +141,25 @@ test('Bước 3: Login kiểm tra tài khoản Admin và các tài khoản nhân
 });
 
 test('Bước 4.1: Quản lý nhà hàng — Phân ca, chấm công và chặn tự duyệt / duyệt ca chưa clock-out', async () => {
-  await pool.query(
-    `INSERT INTO scheduled_shift (id, user, shift, created_by, work_date, start_at, end_at, status) VALUES
-     ('ss-01', 'u-cashier', 'shift-morning', 'u-mgr', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'scheduled'),
-     ('ss-02', 'u-waiter1', 'shift-morning', 'u-mgr', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'scheduled'),
-     ('ss-03', 'u-mgr', 'shift-morning', 'u-admin', '2026-12-03', '2026-12-03 07:00:00', '2026-12-03 15:00:00', 'scheduled')`,
+  await assert.rejects(
+    pool.query("CALL sp_schedule_employee_shift('u-waiter1', 'ss-no-permission', 'u-cashier', 'shift-morning', '2026-12-03', NULL)"),
+    /quyền phân ca/i,
   );
+  await pool.query("CALL sp_schedule_employee_shift('u-mgr', 'ss-01', 'u-cashier', 'shift-morning', '2026-12-03', 'Ca mở hàng sáng')");
+  await pool.query("CALL sp_schedule_employee_shift('u-mgr', 'ss-02', 'u-waiter1', 'shift-morning', '2026-12-03', 'Phụ trách bàn')");
+  await pool.query("CALL sp_schedule_employee_shift('u-admin', 'ss-03', 'u-mgr', 'shift-morning', '2026-12-03', 'Ca quản lý')");
+  await assert.rejects(
+    pool.query("CALL sp_schedule_employee_shift('u-mgr', 'ss-overlap', 'u-cashier', 'shift-morning', '2026-12-03', NULL)"),
+    /bị trùng/i,
+  );
+
+  const [[scheduled]] = await pool.query(
+    "SELECT work_date, start_at, end_at, created_by FROM scheduled_shift WHERE id = 'ss-01'",
+  );
+  assert.equal(String(scheduled.work_date).slice(0, 10), '2026-12-03');
+  assert.equal(String(scheduled.start_at).slice(0, 19), '2026-12-03 07:00:00');
+  assert.equal(String(scheduled.end_at).slice(0, 19), '2026-12-03 15:00:00');
+  assert.equal(scheduled.created_by, 'u-mgr');
 
   await pool.query("CALL sp_clock_in('te-01', 'u-cashier', 'ss-01', '2026-12-03 06:58:00', 'Đúng giờ')");
   await pool.query("CALL sp_clock_out('u-cashier', 'te-01', '2026-12-03 15:05:00', NULL)");
@@ -197,10 +210,12 @@ test('Bước 4.1: Quản lý nhà hàng — Phân ca, chấm công và chặn t
   });
 
   // Thiết lập lương và kiểm tra công thức tính lương: ca x số giờ làm việc x lương
-  await pool.query(
-    `INSERT INTO scheduled_shift (id, user, shift, created_by, work_date, start_at, end_at, status) VALUES
-     ('ss-04', 'u-chef1', 'shift-night', 'u-mgr', '2026-12-03', '2026-12-03 22:00:00', '2026-12-04 06:00:00', 'scheduled')`,
+  await pool.query("CALL sp_schedule_employee_shift('u-mgr', 'ss-04', 'u-chef1', 'shift-night', '2026-12-03', 'Ca đêm')");
+  const [[nightShift]] = await pool.query(
+    "SELECT start_at, end_at FROM scheduled_shift WHERE id = 'ss-04'",
   );
+  assert.equal(String(nightShift.start_at).slice(0, 19), '2026-12-03 22:00:00');
+  assert.equal(String(nightShift.end_at).slice(0, 19), '2026-12-04 06:00:00');
   await pool.query("CALL sp_clock_in('te-04', 'u-chef1', 'ss-04', '2026-12-03 22:00:00', NULL)");
   await pool.query("CALL sp_clock_out('u-chef1', 'te-04', '2026-12-04 06:00:00', NULL)");
   await pool.query("CALL sp_approve_time_entry('u-mgr', 'te-04', 'approved')");

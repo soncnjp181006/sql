@@ -4,7 +4,7 @@ import { prepareDatabase, dropDatabase, createTestPool } from './helpers.js';
 
 const EXPECTED_TABLES = 36;
 const EXPECTED_FOREIGN_KEYS = 87;
-const EXPECTED_PROCEDURES = 25;
+const EXPECTED_PROCEDURES = 26;
 
 const CORE_TABLES = [
   'user_role', 'account', 'employee', 'admin', 'shift', 'scheduled_shift', 'time_entry',
@@ -140,7 +140,7 @@ test('bảng employee có cột lương (salary) và bảng shift có hệ số 
   assert.ok(!dcColNames.includes('handover_cash'));
 });
 
-test('đủ 25 Stored Procedures xác thực, phân quyền và nghiệp vụ', async () => {
+test('đủ 26 Stored Procedures xác thực, phân quyền và nghiệp vụ', async () => {
   const [procs] = await pool.query(
     `SELECT routine_name AS name FROM information_schema.routines
      WHERE routine_schema = ? AND routine_type = 'PROCEDURE'`,
