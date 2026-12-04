@@ -1,4 +1,3 @@
--- Stored Procedures xử lý 100% trên MySQL cho toàn bộ nghiệp vụ & phân quyền:
 --   1.  sp_login                      : Đăng nhập (chỉ Admin & Nhân viên; khách hàng không login)
 --   2.  sp_bootstrap_admin            : Khởi tạo tài khoản Admin đầu tiên
 --   3.  sp_admin_create_employee      : Admin tạo tài khoản nhân viên
